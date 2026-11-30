@@ -56,8 +56,6 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
 
     //SRV
     D3D12_CPU_DESCRIPTOR_HANDLE cpu = EmpSystems::GetInstance()->GetCPUPtr(kInstanceSrvIndex_);
-    instancingSrvGpu_= EmpSystems::GetInstance()->GetGPUPtr(kInstanceSrvIndex_);
-
     D3D12_SHADER_RESOURCE_VIEW_DESC srv{};
     srv.Format = DXGI_FORMAT_UNKNOWN;
     srv.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;

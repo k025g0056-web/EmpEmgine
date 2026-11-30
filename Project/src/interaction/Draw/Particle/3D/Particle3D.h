@@ -26,7 +26,6 @@ class Particle3D :public Shape{
     UINT kInstanceSrvIndex_;//SRVヒープの空き番号
     Microsoft::WRL::ComPtr<ID3D12Resource> instancingResource_;
     ParticleForGPU* instancingData_ = nullptr;
-    D3D12_GPU_DESCRIPTOR_HANDLE instancingSrvGpu_{};
 
     inline static Pipeline* pipeline_ = nullptr;
 public:
