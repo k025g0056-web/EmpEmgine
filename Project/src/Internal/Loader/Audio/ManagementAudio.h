@@ -4,6 +4,7 @@
 #include<windows.h>
 #include"DataModel/SoundData.h"
 #include<vector>
+#include<string>
 
 class ManagementAudio{
 	Microsoft::WRL::ComPtr<IXAudio2>xAudio2;
@@ -12,11 +13,11 @@ class ManagementAudio{
 
 public:
 	void Initialize();
-	int SoundLoadWave(const char* filename);
+	int SoundLoadFile(const std::string& filename );
 
 	void SoundUnload(int soundData);
 
-	void SoundPlayWave(const int& soundData);
+	void PlaySoundMine(const int& soundData);
 
 	void Release();
 };

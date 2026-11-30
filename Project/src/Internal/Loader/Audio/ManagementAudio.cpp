@@ -1,7 +1,17 @@
 #include "ManagementAudio.h"
-#pragma comment(lib,"xaudio2.lib")
+#include"Log/ManagementLog.h"
+
 #include<fstream>
 #include<cassert>
+#include<mfapi.h>
+#include <mfidl.h>
+#include <mfobjects.h>
+#include <mfreadwrite.h>
+
+#pragma comment(lib,"xaudio2.lib")
+#pragma comment(lib,"mfplat.lib")
+#pragma comment(lib,"Mfreadwrite.lib")
+#pragma comment(lib,"mfuuid.lib")
 
 void ManagementAudio::Initialize() {
 	HRESULT hr = XAudio2Create(&xAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR);
@@ -10,84 +20,72 @@ void ManagementAudio::Initialize() {
 	hr = xAudio2->CreateMasteringVoice(&mastervoice);
 	assert(SUCCEEDED(hr));
 
+	hr = MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET);
+	assert(SUCCEEDED(hr));
 }
 
-int ManagementAudio::SoundLoadWave(const char* filename) {
+int ManagementAudio::SoundLoadFile(const std::string& filename) {
 	
 	//ファイル入力ストリームのインスタンス
 	std::ifstream file;
-	std::string str = std::string("resources/sound/") + filename;
+	std::string fullpath = std::string("resources/sound/") + filename;
+	std::wstring filePathW = ManagementLog::ConvertString(fullpath);
+	HRESULT hr;
+	Microsoft::WRL::ComPtr<IMFSourceReader> pReader;
+	hr = MFCreateSourceReaderFromURL(filePathW.c_str(), nullptr, &pReader);
 
-	//.wavファイルをバイナリモードで開く
-	file.open(str.c_str(), std::ios_base::binary);
+	Microsoft::WRL::ComPtr<IMFMediaType> pPCMType;
+	MFCreateMediaType(&pPCMType);
+	pPCMType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
+	pPCMType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
+	hr = pReader->SetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, nullptr, pPCMType.Get());
+	assert(SUCCEEDED(hr));
+	Microsoft::WRL::ComPtr<IMFMediaType> pOutType;
+	pReader->GetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, &pOutType);
 
-	//ファイルオープンを検出する
-	assert(file.is_open());
-
-	//RIFFヘッダーの読み込み
-	RiffHeader riff;
-	file.read((char*)&riff, sizeof(riff));
-
-	//ファイルがRIFFかチェックする
-	if (strncmp(riff.chunk.id,"RIFF",4)!=0) {
-		assert(0);
-	}
-
-	//タイプがWaveか調べる
-	if (strncmp(riff.type, "WAVE", 4) != 0) {
-		assert(0);
-	}
-
-	FormatChunk format = {};
-	//チャンクヘッダ―の確認
-	file.read((char*)&format, sizeof(ChunkHeader));
-	if (strncmp(format.chunk.id, "fmt ", 4) != 0) {
-		assert(0);
-	}
-
-	//チャンク本体の読み込み
-	assert(format.chunk.size <= sizeof(format.fmt));
-	file.read((char*)&format.fmt, format.chunk.size);
-
-	ChunkHeader data;
-	file.read((char*)&data, sizeof(data));
-	if (strncmp(data.id, "JUNK", 4) == 0) {
-
-		//読み取り位置をJUNKチャンクの終わりまで進める
-		file.seekg(data.size, std::ios_base::cur);
-
-		//再読み込み
-		file.read((char*)&data, sizeof(data));
-	}
-
-	if (strncmp(data.id, "data", 4) != 0) {
-		assert(0);
-	}
-
-	//Dataチャンクのデータ部(波形データ)の読み込み
-	char* pBuffer = new char[data.size] {};
-	file.read(pBuffer, data.size);
-
-	//Waveファイル
-	file.close();
+	WAVEFORMATEX* waveFormat = nullptr;
+	MFCreateWaveFormatExFromMFMediaType(pOutType.Get(), &waveFormat, nullptr);
 
 	SoundData soundData = {};
-	soundData.wfex = format.fmt;
-	soundData.pBuffer = reinterpret_cast<BYTE*>(pBuffer);
-	soundData.bufferSize = data.size;
+	soundData.wfex = *waveFormat;
+
+	CoTaskMemFree(waveFormat);
+
+	while (true){
+		Microsoft::WRL::ComPtr<IMFSample>pSample;
+		DWORD streamIndex = 0;
+		DWORD flags = 0;
+		LONGLONG llTimeStamp = 0;
+		hr = pReader->ReadSample(MF_SOURCE_READER_FIRST_AUDIO_STREAM, 0, &streamIndex, &flags, &llTimeStamp, &pSample);
+		if (flags&MF_SOURCE_READERF_ENDOFSTREAM) {
+			break;
+		}
+
+		if (pSample) {
+			Microsoft::WRL::ComPtr<IMFMediaBuffer>pBuffer;
+			pSample->ConvertToContiguousBuffer(&pBuffer);
+
+			BYTE* pData = nullptr;
+			DWORD maxLength = 0;
+			DWORD currentLength = 0;
+
+			pBuffer->Lock(&pData, &maxLength, &currentLength);
+			soundData.buffer.insert(soundData.buffer.end(), pData, pData + currentLength);
+			pBuffer->Unlock();
+
+		}
+	}
 
 	soundDatas_.push_back(soundData);
 	return static_cast<int>(soundDatas_.size() - 1);
 }
 
 void ManagementAudio::SoundUnload(int soundData) {
-	delete[]soundDatas_[soundData].pBuffer;
-	soundDatas_[soundData].pBuffer = 0;
-	soundDatas_[soundData].bufferSize = 0;
+	soundDatas_[soundData].buffer.clear();
 	soundDatas_[soundData].wfex = {};
 }
 
-void ManagementAudio::SoundPlayWave(const int& soundData) {
+void ManagementAudio::PlaySoundMine(const int& soundData) {
 	HRESULT result;
 
 	//波形フォーマットを元にSourceVoiceを生成する
@@ -97,8 +95,8 @@ void ManagementAudio::SoundPlayWave(const int& soundData) {
 
 	XAUDIO2_BUFFER buf{};
 
-	buf.pAudioData = soundDatas_[soundData].pBuffer;
-	buf.AudioBytes = soundDatas_[soundData].bufferSize;
+	buf.pAudioData = soundDatas_[soundData].buffer.data();
+	buf.AudioBytes = static_cast<UINT>(soundDatas_[soundData].buffer.size());
 	buf.Flags = XAUDIO2_END_OF_STREAM;
 
 	result = pSourceVoice->SubmitSourceBuffer(&buf);
@@ -108,4 +106,6 @@ void ManagementAudio::SoundPlayWave(const int& soundData) {
 void ManagementAudio::Release() {
 	xAudio2.Reset();
 	soundDatas_.clear();
+	HRESULT hr = MFShutdown();
+	assert(SUCCEEDED(hr));
 }

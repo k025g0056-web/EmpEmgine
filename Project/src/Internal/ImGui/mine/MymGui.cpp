@@ -90,8 +90,10 @@ void MymGui::MakeDockSpace() {
 
 }
 
-void MymGui::InitialD12(ID3D12Device* device,
-	DXGI_SWAP_CHAIN_DESC1 swapChainDesc, D3D12_RENDER_TARGET_VIEW_DESC rtvDesc,
+void MymGui::InitialD12(
+	ID3D12Device* device,
+	DXGI_SWAP_CHAIN_DESC1 swapChainDesc,
+	D3D12_RENDER_TARGET_VIEW_DESC rtvDesc,
 	ID3D12DescriptorHeap* srvDescriptorHeap) {
 #ifdef USE_IMGUI
 	const bool initialized = ImGui_ImplDX12_Init(
