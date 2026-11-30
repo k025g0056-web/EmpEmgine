@@ -49,7 +49,7 @@ public:
 	ID3D12DescriptorHeap* GetSrvDescriptorHeap() { return srvDescriptorHeap_.Get(); }
 	ID3D12DescriptorHeap* GetDsvDescriptorHeap() { return dsvDescriptorHeap_.Get(); }
 	void Release();
-	SrvSlot AllocateSrv();
+	SrvSlot AllocateSrv(ID3D12Device* device);
 	void UpdateDsv(ID3D12Device* device, ID3D12Resource* depthStencilResource);
 	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUPtr(UINT index);
 	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index);

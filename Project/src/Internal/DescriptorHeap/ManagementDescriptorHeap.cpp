@@ -89,10 +89,19 @@ void ManagementDescriptorHeap::UpdateDsv(ID3D12Device* device,ID3D12Resource* de
 	GenerateDsvDesc(device, depthStencilResource);
 }
 
-SrvSlot ManagementDescriptorHeap::AllocateSrv() {
+SrvSlot ManagementDescriptorHeap::AllocateSrv(ID3D12Device* device) {
 	if (nowHeap_>=heap) {
-		//後々増やす用の隙間
-		throw std::runtime_error("SRV full");
+		UINT newHeap = heap * 2;
+		D3D12_CPU_DESCRIPTOR_HANDLE newCpu = {};
+		device->CopyDescriptorsSimple(
+			heap,  // コピーする個数
+			newCpu,    // コピー先ヒープの先頭
+			srvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart(),     // コピー元ヒープの先頭
+			D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+
+
+
+		heap = newHeap;
 	}
 
 	UINT index = nowHeap_++;
