@@ -15,10 +15,10 @@ void ManagementDescriptorHeap::Initialize(ID3D12Device* device, ID3D12Resource* 
 void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, UINT heap,int view) {
 	switch (view){
 	case 0:
-		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false);
+		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false));
 		break;
 	case 1:
-		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true);
+		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true));
 		break;
 	}
 
@@ -98,7 +98,7 @@ void ManagementDescriptorHeap::UpdateDsv(ID3D12Device* device,ID3D12Resource* de
 }
 
 SrvSlot ManagementDescriptorHeap::AllocateSrv(ID3D12Device* device) {
-	if (nowHeap_ >= capacity) {
+	if (GetGrowUp()) {
 		GrowSRVHeap(device);
 	}
 
@@ -144,4 +144,8 @@ void ManagementDescriptorHeap::GrowSRVHeap(ID3D12Device* device) {
 		D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 	srvDescriptorHeap_.Swap(newHeap);
 	capacity = newCapacity;
+}
+
+bool ManagementDescriptorHeap::GetGrowUp() {
+	return nowHeap_ >= capacity;
 }

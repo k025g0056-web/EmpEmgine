@@ -226,5 +226,9 @@ void EmpSystems::ResizeWindow() {
 }
 
 SrvSlot EmpSystems::GetHeapId() {
+	if (managementDescriptHeap_.GetGrowUp()) {
+		managementCommand_.WaitForGPU();
+	}
+
 	return managementDescriptHeap_.AllocateSrv(managementDevice_.GetDevice()); 
 }

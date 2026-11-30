@@ -31,6 +31,7 @@ class ManagementDescriptorHeap {
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE,2> rtvHandles_{};
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTextureRtvHandle_{};
 	UINT srvDescriptorSize_ = 0;
+	bool growUp_ = false;
 
 	void GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,UINT heap, int view);
 	void GenerateSrvDescriptorHeap(ID3D12Device* device);
@@ -60,4 +61,5 @@ public:
 	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index);
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> GetRtvHandles() { return rtvHandles_; }
 	void RecreateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces);
+	bool GetGrowUp();
 };
