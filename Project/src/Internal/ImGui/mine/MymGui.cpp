@@ -94,29 +94,28 @@ void MymGui::InitialD12(ID3D12Device* device,
 	DXGI_SWAP_CHAIN_DESC1 swapChainDesc, D3D12_RENDER_TARGET_VIEW_DESC rtvDesc,
 	ID3D12DescriptorHeap* srvDescriptorHeap) {
 #ifdef USE_IMGUI
-	ImGui_ImplDX12_Init(device,
+	const bool initialized = ImGui_ImplDX12_Init(
+		device,
 		swapChainDesc.BufferCount,
 		rtvDesc.Format,
 		srvDescriptorHeap,
 		srvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
 		srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
-	ImGuiIO& io = ImGui::GetIO();
-	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-	io.Fonts->AddFontFromFileTTF(
-		"C:/Windows/Fonts/msgothic.ttc",
-		18.0f,
-		nullptr,
-		io.Fonts->GetGlyphRangesJapanese());
-	//こいつは最後♪
-	io.Fonts->Build();
-#endif // USE_IMGUI
 
+	assert(initialized);
+#endif
 }
 
 void MymGui::EndD12(ID3D12GraphicsCommandList* commnadList) {
 #ifdef USE_IMGUI
 	ImGui_ImplDX12_RenderDrawData(ImGui::GetDrawData(), commnadList);
+#endif // USE_IMGUI
+
+}
+
+void MymGui::ShutDownD12() {
+#ifdef USE_IMGUI
+	ImGui_ImplDX12_Shutdown();
 #endif // USE_IMGUI
 
 }
