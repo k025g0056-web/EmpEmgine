@@ -74,7 +74,6 @@ void Particle3D::Draw(
     const Camera3d& camera,
     const std::vector<Transform3d>& transform,
     const std::vector<Vector4>& color, int SpawnCount){
-    commandList->SetGraphicsRootDescriptorTable(1, EmpSystems::GetInstance()->GetGPUPtr(kInstanceSrvIndex_));
     commandList->SetGraphicsRootSignature(pipeline_->GetRootSignature());
     commandList->SetPipelineState(pipeline_->GetPSO(kBlendModeAdd));
 
@@ -90,7 +89,7 @@ void Particle3D::Draw(
 
     commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     commandList->SetGraphicsRootConstantBufferView(0, materialResource->GetGPUVirtualAddress());
-    commandList->SetGraphicsRootDescriptorTable(1, instancingSrvGpu_);
+    commandList->SetGraphicsRootDescriptorTable(1, EmpSystems::GetInstance()->GetGPUPtr(kInstanceSrvIndex_));
    
     for (size_t i = 0; i < modelData_.meshes.size(); ++i) {
         int mat = modelData_.meshes[i].materialIndex;

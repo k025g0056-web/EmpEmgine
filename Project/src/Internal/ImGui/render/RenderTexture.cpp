@@ -1,20 +1,15 @@
 #include "RenderTexture.h"
 #include<cassert>
+#include"core/internal/EmpSystems.h"
 
 void RenderTexture::Initialize(
     ID3D12Device* device,
     UINT width,
     UINT height,
 
-    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle,
-
-    D3D12_CPU_DESCRIPTOR_HANDLE srvCpu,
-
-    D3D12_GPU_DESCRIPTOR_HANDLE srvGpu)
-{
+    D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle, UINT handleNum){
     rtv_ = rtvHandle;
-    srvCPU_ = srvCpu;
-    srvGPU_ = srvGpu;
+    handleNum_ = handleNum;
 
     D3D12_RESOURCE_DESC desc{};
 
@@ -84,7 +79,7 @@ void RenderTexture::Initialize(
 
         &srv,
 
-        srvCPU_);
+        EmpSystems::GetInstance()->GetCPUPtr(handleNum_));
 }
 
 void RenderTexture::Begin(
@@ -211,7 +206,7 @@ void RenderTexture::Resize(ID3D12Device* device, UINT width, UINT height) {
     device->CreateShaderResourceView(
         texture_.Get(),
         &srvDesc,
-        srvCPU_);
+        EmpSystems::GetInstance()->GetCPUPtr(handleNum_));
 }
 
 void RenderTexture::Release() {
@@ -219,4 +214,9 @@ void RenderTexture::Release() {
         texture_.Reset();
         texture_ = nullptr;
     }
+}
+
+
+D3D12_GPU_DESCRIPTOR_HANDLE RenderTexture::GetSRV() const{
+    return EmpSystems::GetInstance()->GetGPUPtr(handleNum_);
 }

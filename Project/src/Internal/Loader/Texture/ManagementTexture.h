@@ -10,8 +10,6 @@ class Shape;
 struct TextureData {
 	Microsoft::WRL::ComPtr<ID3D12Resource> resource = nullptr;
 	DirectX::TexMetadata metadata{};
-	D3D12_CPU_DESCRIPTOR_HANDLE srvHandleCPU{};
-	D3D12_GPU_DESCRIPTOR_HANDLE srvHandleGPU{};
 	UINT srvNumber;
 };
 

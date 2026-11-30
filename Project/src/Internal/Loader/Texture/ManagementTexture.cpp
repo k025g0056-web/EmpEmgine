@@ -158,7 +158,6 @@ int ManagementTexture::Load( const std::string& filePath) {
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = BuildSrvDesc(metadata);
 	UINT index = EmpSystems::GetInstance()->GetHeapId().index;
 	D3D12_CPU_DESCRIPTOR_HANDLE handleCPU = EmpSystems::GetInstance()->GetCPUPtr(index);
-	D3D12_GPU_DESCRIPTOR_HANDLE handleGPU = EmpSystems::GetInstance()->GetGPUPtr(index);
 	device_->CreateShaderResourceView(textureResource.Get(), &srvDesc, handleCPU);
 
 	//リストを閉じる
@@ -187,8 +186,6 @@ int ManagementTexture::Load( const std::string& filePath) {
 	TextureData textureData{};
 	textureData.resource = textureResource;
 	textureData.metadata = metadata;
-	textureData.srvHandleCPU = handleCPU;
-	textureData.srvHandleGPU = handleGPU;
 	textureData.srvNumber = index;
 	textures_.push_back(textureData);
 	return static_cast<int>(textures_.size() - 1);

@@ -19,6 +19,7 @@ void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Micr
 		break;
 	case 1:
 		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true));
+		break;
 	case 2:
 		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, heap, false));
 		break;

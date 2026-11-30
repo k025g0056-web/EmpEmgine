@@ -39,9 +39,7 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 		managementDevice_.GetDevice(),
 		kWindowWidth,
 		kWindowHeight,
-		managementDescriptHeap_.GetRenderTextureRtvHandle(),
-		srv.cpu,
-		srv.gpu);
+		managementDescriptHeap_.GetRenderTextureRtvHandle(),srv.index);
 	loader_.Initialize(managementDevice_.GetDevice(),managementCommand_.GetCommandList(),managementCommand_.GetCommandQueue(),managementCommand_.GetCommandAllocator(),managementCommand_.GetFenceEvent(),managementCommand_.GetFenceValue(),managementCommand_.GetFence());
 	white1x1 = loader_.Texture().Load("white1x1.png");
 
