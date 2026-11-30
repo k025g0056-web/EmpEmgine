@@ -24,10 +24,9 @@ class ManagementDescriptorHeap {
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> srvDescriptorHeap_;
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvDescriptorHeap_;
 	D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc_{};
-	UINT heap = 128;
+	UINT capacity = 128;
 
 	UINT nowHeap_ = 1;//0番はImGuiように開けましょう
-	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> newHeap;
 	//RTVを二つ作るのでディスクリプタを二つ用意
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE,2> rtvHandles_{};
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTextureRtvHandle_{};

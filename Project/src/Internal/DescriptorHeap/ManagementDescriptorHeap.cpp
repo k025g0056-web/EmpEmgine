@@ -61,7 +61,7 @@ ID3D12DescriptorHeap* ManagementDescriptorHeap::CreateDescriptorHeap(ID3D12Devic
 }
 
 void ManagementDescriptorHeap::GenerateSrvDescriptorHeap(ID3D12Device* device) {
-	GenerateDescriptorHeap(device, srvDescriptorHeap_, heap,SRV);
+	GenerateDescriptorHeap(device, srvDescriptorHeap_, capacity,SRV);
 	srvDescriptorSize_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 }
 
@@ -98,9 +98,8 @@ void ManagementDescriptorHeap::UpdateDsv(ID3D12Device* device,ID3D12Resource* de
 }
 
 SrvSlot ManagementDescriptorHeap::AllocateSrv(ID3D12Device* device) {
-	if (nowHeap_>=heap) {
+	if (nowHeap_ >= capacity) {
 		GrowSRVHeap(device);
-		heap *=2;
 	}
 
 	UINT index = nowHeap_++;
@@ -135,12 +134,14 @@ void ManagementDescriptorHeap::RecreateRTV(ID3D12Device* device, std::array<Micr
 }
 
 void ManagementDescriptorHeap::GrowSRVHeap(ID3D12Device* device) {
-	GenerateDescriptorHeap(device, newHeap,heap*2,SRV);
+	UINT newCapacity = capacity * 2;
+	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> newHeap;
+	GenerateDescriptorHeap(device, newHeap,newCapacity,SRV);
 	device->CopyDescriptorsSimple(
 		nowHeap_,  // コピーする個数
 		newHeap->GetCPUDescriptorHandleForHeapStart(),    // コピー先ヒープの先頭
 		srvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart(),     // コピー元ヒープの先頭
 		D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
-	GenerateDescriptorHeap(device, srvDescriptorHeap_, heap * 2, SRV);
-	srvDescriptorHeap_ = newHeap;
+	srvDescriptorHeap_.Swap(newHeap);
+	capacity = newCapacity;
 }
