@@ -11,6 +11,11 @@ struct SrvSlot{
 	D3D12_GPU_DESCRIPTOR_HANDLE gpu;
 };
 
+enum {
+	RTV = 0,
+	SRV
+};
+
 class ManagementDescriptorHeap {
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> rtvDescriptorHeap_;
 	D3D12_DESCRIPTOR_HEAP_DESC rtvDescriptorHeapDesc_{};
@@ -28,7 +33,7 @@ class ManagementDescriptorHeap {
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTextureRtvHandle_{};
 	UINT srvDescriptorSize_ = 0;
 
-	void GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,UINT heap);
+	void GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,UINT heap, int view);
 	void GenerateSrvDescriptorHeap(ID3D12Device* device);
 	void GenerateDsvDescriptorHeap(ID3D12Device* device);
 	void GenerateRTV(ID3D12Device* device,std::array<Microsoft::WRL::ComPtr<ID3D12Resource>,2> swapChainResorces);

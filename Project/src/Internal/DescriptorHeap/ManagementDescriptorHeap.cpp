@@ -5,15 +5,23 @@
 #include <stdexcept>
 
 void ManagementDescriptorHeap::Initialize(ID3D12Device* device, ID3D12Resource* depthStencilResource, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces) {
-	GenerateDescriptorHeap(device,rtvDescriptorHeap_,3);
+	GenerateDescriptorHeap(device,rtvDescriptorHeap_,3,RTV);
 	GenerateRTV(device,swapChainResorces);
 	GenerateSrvDescriptorHeap(device);
 	GenerateDsvDescriptorHeap(device);
 	GenerateDsvDesc(device, depthStencilResource);
 }
 
-void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, UINT heap) {
-	descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false);
+void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, UINT heap,int view) {
+	switch (view){
+	case 0:
+		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false);
+		break;
+	case 1:
+		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true);
+		break;
+	}
+
 }
 
 void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources) {
@@ -53,7 +61,7 @@ ID3D12DescriptorHeap* ManagementDescriptorHeap::CreateDescriptorHeap(ID3D12Devic
 }
 
 void ManagementDescriptorHeap::GenerateSrvDescriptorHeap(ID3D12Device* device) {
-	GenerateDescriptorHeap(device, srvDescriptorHeap_, heap);
+	GenerateDescriptorHeap(device, srvDescriptorHeap_, heap,SRV);
 	srvDescriptorSize_ = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 }
 
@@ -127,10 +135,12 @@ void ManagementDescriptorHeap::RecreateRTV(ID3D12Device* device, std::array<Micr
 }
 
 void ManagementDescriptorHeap::GrowSRVHeap(ID3D12Device* device) {
-	GenerateDescriptorHeap(device, newHeap,heap*2);
+	GenerateDescriptorHeap(device, newHeap,heap*2,SRV);
 	device->CopyDescriptorsSimple(
 		nowHeap_,  // コピーする個数
 		newHeap->GetCPUDescriptorHandleForHeapStart(),    // コピー先ヒープの先頭
 		srvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart(),     // コピー元ヒープの先頭
 		D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+	GenerateDescriptorHeap(device, srvDescriptorHeap_, heap * 2, SRV);
+	srvDescriptorHeap_ = newHeap;
 }
