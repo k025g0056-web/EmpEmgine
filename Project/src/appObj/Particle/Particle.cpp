@@ -2,9 +2,10 @@
 #include "core/wrapper/EmpEngine.h"
 #include "externals/imgui/imgui.h"
 
-void Particle::Initialize(int count) {
+void Particle::Initialize(int count,std::string name) {
 	count_ = count;
     GeneParticle(count_);
+    name_ = name;
 }
 
 void Particle::Update() {
@@ -63,7 +64,8 @@ void Particle::PositionUpdate() {
 
 void Particle::GUI() {
 #ifdef USE_IMGUI
-    ImGui::Begin("Particle");
+    std::string name = name_ + "Particle";
+    ImGui::Begin(name.c_str());
     if (ImGui::SliderInt("Count", &count_, 1, 100000)) {
         AllDelete();
         GeneParticle(count_);

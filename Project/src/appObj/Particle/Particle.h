@@ -4,12 +4,13 @@
 #include"DataModel/ModelData.h"
 #include<vector>
 #include<d3d12.h>
+#include<string>
 
 class Particle{
 	std::vector<ParticleSet> particle_;
 	Emitter emit_;
 	int count_ = 0;
-
+	std::string name_;
 	void GUI();
 	void PositionUpdate();
 	void GeneParticle(int count);
@@ -18,7 +19,7 @@ class Particle{
 	bool infenity = false;
 
 public:
-	void Initialize(int count);
+	void Initialize(int count, std::string name);
 
 	void Update();
 

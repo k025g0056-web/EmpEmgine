@@ -18,7 +18,7 @@ void GameManager::Initialize() {
         SceneSystem::GetCamera()->GetCameraRotate());
     plane_ = EmpEngine::Resource().Model().LoadObjFile("plane", "plane.obj");
     myCharactorHandle_ = EmpEngine::Resource().Texture().Load("circle.png");
-    particle_.Initialize(parthicleCount);
+    particle_.Initialize(parthicleCount,"plane");
 }
                        
 void GameManager::Update() {
