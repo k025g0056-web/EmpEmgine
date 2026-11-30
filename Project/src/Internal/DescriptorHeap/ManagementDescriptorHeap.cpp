@@ -111,10 +111,6 @@ void ManagementDescriptorHeap::UpdateDsv(ID3D12Device* device,ID3D12Resource* de
 }
 
 SrvSlot ManagementDescriptorHeap::AllocateSrv(ID3D12Device* device) {
-	if (GetGrowUp()) {
-		GrowSRVHeap(device);
-	}
-
 	UINT index = nowHeap_++;
 
 	auto cpu = srvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();

@@ -38,7 +38,6 @@ class ManagementDescriptorHeap {
 	void GenerateDsvDescriptorHeap(ID3D12Device* device);
 	void GenerateRTV(ID3D12Device* device,std::array<Microsoft::WRL::ComPtr<ID3D12Resource>,2> swapChainResorces);
 	void GenerateDsvDesc(ID3D12Device* device, ID3D12Resource* depthStencilResource);
-	void GrowSRVHeap(ID3D12Device* device);
 public:
 	void Initialize(ID3D12Device* device, ID3D12Resource* depthStencilResource, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces);
 	static ID3D12DescriptorHeap* CreateDescriptorHeap(ID3D12Device* device,
@@ -62,4 +61,5 @@ public:
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> GetRtvHandles() { return rtvHandles_; }
 	void RecreateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces);
 	bool GetGrowUp();
+	void GrowSRVHeap(ID3D12Device* device);
 };
