@@ -22,17 +22,18 @@ class ManagementDescriptorHeap {
 	UINT heap = 128;
 
 	UINT nowHeap_ = 1;//0番はImGuiように開けましょう
-
+	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> newHeap;
 	//RTVを二つ作るのでディスクリプタを二つ用意
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE,2> rtvHandles_{};
 	D3D12_CPU_DESCRIPTOR_HANDLE renderTextureRtvHandle_{};
 	UINT srvDescriptorSize_ = 0;
 
-	void GenerateRtvDescriptorHeap(ID3D12Device* device);
+	void GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,UINT heap);
 	void GenerateSrvDescriptorHeap(ID3D12Device* device);
 	void GenerateDsvDescriptorHeap(ID3D12Device* device);
 	void GenerateRTV(ID3D12Device* device,std::array<Microsoft::WRL::ComPtr<ID3D12Resource>,2> swapChainResorces);
 	void GenerateDsvDesc(ID3D12Device* device, ID3D12Resource* depthStencilResource);
+	void GrowSRVHeap(ID3D12Device* device);
 public:
 	void Initialize(ID3D12Device* device, ID3D12Resource* depthStencilResource, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces);
 	static ID3D12DescriptorHeap* CreateDescriptorHeap(ID3D12Device* device,

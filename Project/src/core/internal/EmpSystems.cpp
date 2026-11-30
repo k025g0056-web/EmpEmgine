@@ -34,7 +34,7 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 		managementSwapChain_.GetSwapChainDesc(), managementDescriptHeap_.GetRtvDesc(),
 		managementDescriptHeap_.GetSrvDescriptorHeap());
 #endif // USE_IMGUI
-	SrvSlot srv = managementDescriptHeap_.AllocateSrv();
+	SrvSlot srv = managementDescriptHeap_.AllocateSrv(managementDevice_.GetDevice());
 	renderTexture_.Initialize(
 		managementDevice_.GetDevice(),
 		kWindowWidth,
@@ -223,4 +223,8 @@ void EmpSystems::ResizeWindow() {
 	managementDescriptHeap_.UpdateDsv(managementDevice_.GetDevice(),managementViewPort_.GetDepthStencilResource());
 	renderTexture_.Resize(managementDevice_.GetDevice(), width, height);
 
+}
+
+SrvSlot EmpSystems::GetHeapId() {
+	return managementDescriptHeap_.AllocateSrv(managementDevice_.GetDevice()); 
 }
