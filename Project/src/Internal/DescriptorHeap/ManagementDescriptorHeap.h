@@ -13,7 +13,8 @@ struct SrvSlot{
 
 enum {
 	RTV = 0,
-	SRV
+	SRV,
+	DSV
 };
 
 class ManagementDescriptorHeap {
@@ -25,7 +26,6 @@ class ManagementDescriptorHeap {
 	Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> dsvDescriptorHeap_;
 	D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc_{};
 	UINT capacity = 128;
-
 	UINT nowHeap_ = 1;//0番はImGuiように開けましょう
 	//RTVを二つ作るのでディスクリプタを二つ用意
 	std::array<D3D12_CPU_DESCRIPTOR_HANDLE,2> rtvHandles_{};

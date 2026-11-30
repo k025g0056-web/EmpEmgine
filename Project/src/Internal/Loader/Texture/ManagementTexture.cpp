@@ -217,5 +217,5 @@ void ManagementTexture::Release() {
 
 D3D12_GPU_DESCRIPTOR_HANDLE ManagementTexture::GetHandle(int id)const {
 	assert(id >= 0 && id < static_cast<int>(textures_.size()));
-	return textures_[id].srvHandleGPU;
+	return EmpSystems::GetInstance()->GetGPUPtr(textures_[id].srvNumber);
 }

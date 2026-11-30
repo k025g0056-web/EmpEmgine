@@ -19,6 +19,8 @@ void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Micr
 		break;
 	case 1:
 		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true));
+	case 2:
+		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, heap, false));
 		break;
 	}
 
@@ -45,6 +47,16 @@ void ManagementDescriptorHeap::Release() {
 		rtvDescriptorHeap_.Reset();
 		rtvDescriptorHeap_ = nullptr;
 	}
+
+	if (srvDescriptorHeap_) {
+		srvDescriptorHeap_.Reset();
+		srvDescriptorHeap_ = nullptr;
+	}
+
+	if (dsvDescriptorHeap_) {
+		dsvDescriptorHeap_.Reset();
+		dsvDescriptorHeap_ = nullptr;
+	}
 	
 }
 
@@ -66,7 +78,7 @@ void ManagementDescriptorHeap::GenerateSrvDescriptorHeap(ID3D12Device* device) {
 }
 
 void ManagementDescriptorHeap::GenerateDsvDescriptorHeap(ID3D12Device* device) {
-	dsvDescriptorHeap_ = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, 1, false);
+	GenerateDescriptorHeap(device, dsvDescriptorHeap_, 1, DSV);
 }
 
 void ManagementDescriptorHeap::GenerateDsvDesc(ID3D12Device*device,ID3D12Resource* depthStencilResource) {
