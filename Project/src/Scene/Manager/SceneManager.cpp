@@ -22,6 +22,7 @@ void SceneManager::Initialize(int windowWidth, int windowHeight, SceneName scene
 	windowWidth_ = windowWidth;
 	windowHeight_ = windowHeight;
 	camera_->Initialize();
+	SetScene();
 	BookingScene(scene);
 }
 
@@ -43,7 +44,9 @@ bool SceneManager::EndManagement() {
 }
 
 void SceneManager::BookingScene(SceneName scene) {
-	next_ = scene;
+	if (scene<SceneName::Max&&scene>=SceneName::Title) {
+		next_ = scene;
+	}
 }
 
 void SceneManager::Gui() {

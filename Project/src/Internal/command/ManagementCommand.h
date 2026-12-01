@@ -16,17 +16,20 @@ class ManagementCommand {
 	D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle_{};
 
 	Microsoft::WRL::ComPtr<ID3D12CommandQueue> commandQueue_;
-	Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator_;
 	Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList> commandList_;
 	Microsoft::WRL::ComPtr<ID3D12Fence> fence_;
-	uint64_t fenceValue_ = 0;
 	HANDLE fenceEvent_ = nullptr;
+	UINT backBufferIndex = 0;
+
+	std::array<Microsoft::WRL::ComPtr<ID3D12CommandAllocator>, 2> frameAllocators_;
+	std::array<uint64_t, 2> frameFenceValues_{};
+	uint64_t nextFenceValue_ = 0;
 
 	float clearColor_[4] = { 0.1f,0.25f,0.5f,1.0f };
 	int isVsnc_ = 1;
 
 	void GenerateCommandQueue(ID3D12Device* device);
-	void GenerateCommandAllocator(ID3D12Device* device);
+	void GenerateCommandAllocator(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator);
 	void GenerateCommandList(ID3D12Device* device);
 	void PutUpABarrier(const SCR& swapChainResources, unsigned int index);
 	void PutUpReBarrier();
@@ -38,10 +41,10 @@ public:
 
 	void Initialize(ID3D12Device* device);
 	ID3D12CommandQueue* GetCommandQueue() const{ return commandQueue_.Get(); }
-	ID3D12CommandAllocator* GetCommandAllocator()const { return commandAllocator_.Get(); }
+	ID3D12CommandAllocator* GetCommandAllocator()const { return frameAllocators_[backBufferIndex].Get(); }
 	ID3D12GraphicsCommandList* GetCommandList()const { return commandList_.Get(); }
 	HANDLE GetFenceEvent() { return fenceEvent_; }
-	uint64_t& GetFenceValue() { return fenceValue_; }
+	uint64_t& GetFenceValue() { return frameFenceValues_[backBufferIndex]; }
 	ID3D12Fence* GetFence() { return fence_.Get(); }
 	void LoadCommand(IDXGISwapChain4* swapChain, const RTV& rtvHandles, const SCR& swapChainResources,ID3D12DescriptorHeap* dsvDescriptorHeap);
 	void SetRenderTarget(D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle, D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle);
