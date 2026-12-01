@@ -20,7 +20,7 @@ void ManagementCommand::GenerateCommandQueue(ID3D12Device* device) {
 	assert(SUCCEEDED(hr_));
 }
 
-void ManagementCommand::GenerateCommandAllocator(ID3D12Device* device,Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator) {
+void ManagementCommand::GenerateCommandAllocator(ID3D12Device* device,Microsoft::WRL::ComPtr<ID3D12CommandAllocator>& commandAllocator) {
 	HRESULT hr_ = device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT,
 		IID_PPV_ARGS(&commandAllocator));
 	//コマンドアロケーターの生成がうまくいかなかったので生成できない
@@ -37,7 +37,7 @@ void ManagementCommand::GenerateCommandList(ID3D12Device* device) {
 void ManagementCommand::LoadCommand(IDXGISwapChain4* swapChain, const RTV& rtvHandles, const SCR& swapChainResources, ID3D12DescriptorHeap* dsvDescriptorHeap) {
 	
 	//これから書き込むバックバッファのインデックスを取得
-	UINT backBufferIndex = swapChain->GetCurrentBackBufferIndex();
+	backBufferIndex = swapChain->GetCurrentBackBufferIndex();
 	//バリアを張る
 
 	PutUpABarrier(swapChainResources, backBufferIndex);

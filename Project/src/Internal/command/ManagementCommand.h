@@ -29,7 +29,7 @@ class ManagementCommand {
 	int isVsnc_ = 1;
 
 	void GenerateCommandQueue(ID3D12Device* device);
-	void GenerateCommandAllocator(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12CommandAllocator> commandAllocator);
+	void GenerateCommandAllocator(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12CommandAllocator>& commandAllocator);
 	void GenerateCommandList(ID3D12Device* device);
 	void PutUpABarrier(const SCR& swapChainResources, unsigned int index);
 	void PutUpReBarrier();
