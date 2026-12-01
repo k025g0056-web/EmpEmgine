@@ -35,7 +35,8 @@ void ManagementCommand::GenerateCommandList(ID3D12Device* device) {
 }
 
 void ManagementCommand::LoadCommand(IDXGISwapChain4* swapChain, const RTV& rtvHandles, const SCR& swapChainResources, ID3D12DescriptorHeap* dsvDescriptorHeap) {
-	
+	frameFenceValues_[backBufferIndex] = nextFenceValue_;
+
 	//これから書き込むバックバッファのインデックスを取得
 	backBufferIndex = swapChain->GetCurrentBackBufferIndex();
 	//バリアを張る
@@ -103,7 +104,7 @@ void ManagementCommand::PutUpReBarrier() {
 }
 
 void ManagementCommand::GenerateFence(ID3D12Device* device) {
-	HRESULT hr = device->CreateFence(frameFenceValues_[backBufferIndex], D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence_));
+	HRESULT hr = device->CreateFence(nextFenceValue_, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence_));
 	assert(SUCCEEDED(hr));
 
 	fenceEvent_ = CreateEvent(NULL, FALSE, FALSE, NULL);
@@ -112,17 +113,17 @@ void ManagementCommand::GenerateFence(ID3D12Device* device) {
 
 void ManagementCommand::SendSignal() {
 	//Fenceの値を更新
-	frameFenceValues_[backBufferIndex]++;
+	nextFenceValue_++;
 	//GPUがここまでたどりついたときにFenceの値を指定した値に代入するようにSignalを送る
-	commandQueue_->Signal(fence_.Get(), frameFenceValues_[backBufferIndex]);
+	commandQueue_->Signal(fence_.Get(),nextFenceValue_);
 }
 
 void ManagementCommand::WaitingGPU() {
 	//Fenceの値が指定したSignal値にたどりついてるか確認する
 	//GetCompletedValueの初期値はFence作成時に渡した初期値
-	if (fence_->GetCompletedValue()<frameFenceValues_[backBufferIndex]) {
+	if (fence_->GetCompletedValue()<nextFenceValue_) {
 		//指定したSignalにたどりついていないので、たどりつくまで待つようにイベントを設定する
-		fence_->SetEventOnCompletion(frameFenceValues_[backBufferIndex], fenceEvent_);
+		fence_->SetEventOnCompletion(nextFenceValue_, fenceEvent_);
 		//イベントを待つ
 		WaitForSingleObject(fenceEvent_, INFINITE);
 	}
@@ -168,9 +169,9 @@ void ManagementCommand::SetDescriptorHeaps(ID3D12DescriptorHeap* srvDescriptorHe
 
 void ManagementCommand::WaitCompleteCommand() {
 	SendSignal();
-	if (fence_.Get()->GetCompletedValue()!=frameFenceValues_[backBufferIndex]) {
+	if (fence_.Get()->GetCompletedValue()!=nextFenceValue_) {
 		HANDLE event = CreateEvent(nullptr, false, false, nullptr);
-		fence_.Get()->SetEventOnCompletion(frameFenceValues_[backBufferIndex], event);
+		fence_.Get()->SetEventOnCompletion(nextFenceValue_, event);
 		if (event!=0) {
 			WaitForSingleObject(event, INFINITE);
 			CloseHandle(event);
