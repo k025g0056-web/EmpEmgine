@@ -18,8 +18,8 @@ void Model::Initialize(ID3D12Device* device, const int& modelData) {
     meshWvpData_.resize(meshCount);
 
     for (int i = 0; i < meshCount;i++) {
-        meshWvpResource_[i].Attach(DX12Mechanics::CreateBufferResource(
-            device, sizeof(TransformationMatrix), 256).Get());//書き込むためのアドレスを取得
+        meshWvpResource_[i] = DX12Mechanics::CreateBufferResource(
+            device, sizeof(TransformationMatrix), 256);
         meshWvpResource_[i]->Map(0, nullptr, reinterpret_cast<void**>(&meshWvpData_[i]));
 
         //単位行列を書き込む
@@ -47,8 +47,8 @@ void Model::Initialize(ID3D12Device* device, const int& modelData) {
 
         // CreateBufferResourceは参照カウント1の生ポインタを返すので
         // Attach()で所有権だけ引き継ぐ(operator=だとAddRefされてリークする)
-        vertexResources_[i].Attach(DX12Mechanics::CreateBufferResource(
-            device, sizeof(VertexData) * vertexCount).Get());
+        vertexResources_[i] = DX12Mechanics::CreateBufferResource(
+            device, sizeof(VertexData) * vertexCount);
 
         // ComPtrは生ポインタへの暗黙変換を持たないのでGet()で取り出す
         vertexBufferViews_[i] = DX12Mechanics::GenerateVertexBufferView<VertexData>(
