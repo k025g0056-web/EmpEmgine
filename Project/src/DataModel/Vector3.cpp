@@ -34,8 +34,8 @@ Vector3 Normalize(const Vector3& v) {
 
 Vector3 Clamp(const Vector3& vec, float min,float  max) {
 	Vector3 vector;
-	vector.x = std::clamp(vec.y, min, max);
+	vector.x = std::clamp(vec.x, min, max);
 	vector.y = std::clamp(vec.y, min, max);
-	vector.y = std::clamp(vec.y, min, max);
+	vector.z = std::clamp(vec.z, min, max);
 	return vector;
 }

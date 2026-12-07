@@ -45,8 +45,7 @@ void Particle::GeneParticle(int count) {
         Transform3d transform{};
         transform.scale = { 1.0f,1.0f,1.0f };
         transform.rotate = { 0.0f,0.0f,0.0f };
-        transform.translate = { distribution(EmpEngine::GetRandom()),distribution(EmpEngine::GetRandom()) ,distribution(EmpEngine::GetRandom()) };
-        transform.translate = emit_.transform.translate;
+        transform.translate = Vector3{ distribution(EmpEngine::GetRandom()),distribution(EmpEngine::GetRandom()) ,distribution(EmpEngine::GetRandom()) } + emit_.transform.translate;
         Vector3 velo = { distribution(EmpEngine::GetRandom()),distribution(EmpEngine::GetRandom()) ,distribution(EmpEngine::GetRandom()) };
         Vector4 col= { distColor(EmpEngine::GetRandom()),distColor(EmpEngine::GetRandom()) ,distColor(EmpEngine::GetRandom()),1.0f };
         particle_.push_back({ transform ,velo,col,distTime(EmpEngine::GetRandom()),0.0f});
