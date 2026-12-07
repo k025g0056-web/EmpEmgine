@@ -14,6 +14,18 @@ void Model::Initialize(ID3D12Device* device, const int& modelData) {
     isCompressing_ = false;
 
     size_t meshCount = modelData_.meshes.size();
+    meshWvpResource_.reserve(meshCount);
+    meshWvpData_.reserve(meshCount);
+
+    for (int i = 0; i < meshCount;i++) {
+        meshWvpResource_[i] = DX12Mechanics::CreateBufferResource(device, sizeof(TransformationMatrix), 256);
+        //書き込むためのアドレスを取得
+        meshWvpResource_[i]->Map(0, nullptr, reinterpret_cast<void**>(&wvpData));
+
+        //単位行列を書き込む
+        meshWvpData_[i]->WVP = MakeIdentity4x4();
+        meshWvpData_[i]->world = MakeIdentity4x4();
+    }
 
     // ← デバッグ用に追加
     char buf[256];
@@ -170,17 +182,19 @@ void Model::Draw(
 
     if (isTransformDirty_ || camera.IsDirty()) {
         for (int i = 0; i < modelData_.meshes.size();i++) {
-            wvpData->WVP = modelData_.meshes[i].rootNode.localMatrix*camera.GetWvp(transform3d_);
-            wvpData->world = modelData_.meshes[i].rootNode.localMatrix * Affine(transform3d_);
+            meshWvpData_[i]->WVP = modelData_.meshes[i].rootNode.localMatrix * camera.GetWvp(transform3d_);
+            meshWvpData_[i]->world = modelData_.meshes[i].rootNode.localMatrix * Affine(transform3d_);
             isTransformDirty_ = false;
         }
     }
 
-    SetColor(color);
+    materialData->color = color;
 
-    SetUpCommonDrawState(commandList);
-
+    commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    commandList->SetGraphicsRootConstantBufferView(0, materialResource->GetGPUVirtualAddress());
+   
     for (size_t i = 0; i < modelData_.meshes.size(); ++i) {
+        commandList->SetGraphicsRootConstantBufferView(1,meshWvpResource_[i]->GetGPUVirtualAddress());
         int mat = modelData_.meshes[i].materialIndex;
         int tex = modelData_.materials[mat].texHandle;
         commandList->SetGraphicsRootDescriptorTable(2, ResolveTexture(tex));

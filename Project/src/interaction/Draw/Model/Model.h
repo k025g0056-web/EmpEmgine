@@ -31,6 +31,8 @@ class Model : public Shape {
     ModelData   workVertices_;
 
     // メッシュごとに頂点バッファを持つ
+    std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> meshWvpResource_;
+    std::vector<TransformationMatrix*>meshWvpData_;
     std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> vertexResources_;
     std::vector<D3D12_VERTEX_BUFFER_VIEW> vertexBufferViews_;
     std::vector<VertexData*> vertexDataPtrs_; // Map済みポインタをメッシュごとに保持
@@ -62,6 +64,8 @@ public:
             r.Reset();
         }
 
+        meshWvpData_.clear();
+        meshWvpResource_.clear();
         vertexResources_.clear();
 
     }
