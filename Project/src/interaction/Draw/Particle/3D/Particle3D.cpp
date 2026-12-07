@@ -32,8 +32,8 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
 
         // CreateBufferResourceは参照カウント1の生ポインタを返すので
         // Attach()で所有権だけ引き継ぐ(operator=だとAddRefされてリークする)
-        vertexResources_[i].Attach(DX12Mechanics::CreateBufferResource(
-            device, sizeof(VertexData) * vertexCount));
+        vertexResources_[i] = DX12Mechanics::CreateBufferResource(
+            device, sizeof(VertexData) * vertexCount);
 
         // ComPtrは生ポインタへの暗黙変換を持たないのでGet()で取り出す
         vertexBufferViews_[i] = DX12Mechanics::GenerateVertexBufferView<VertexData>(
@@ -46,8 +46,8 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
             sizeof(VertexData) * vertexCount);
     }
 
-    instancingResource_.Attach(DX12Mechanics::CreateBufferResource(device,
-        sizeof(ParticleForGPU)*kMaxInstance));
+    instancingResource_ = DX12Mechanics::CreateBufferResource(device,
+        sizeof(ParticleForGPU) * kMaxInstance);
     instancingResource_->Map(0, nullptr, reinterpret_cast<void**>(&instancingData_));
     for (uint32_t i = 0; i < kMaxInstance;++i) {
         instancingData_[i].WVP = MakeIdentity4x4();

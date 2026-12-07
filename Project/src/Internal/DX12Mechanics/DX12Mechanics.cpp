@@ -2,11 +2,11 @@
 #include<cassert> 
 #include <cstdio>   // または <cwchar>
 
-ID3D12Resource* DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t sizeInBytes) {
+Microsoft::WRL::ComPtr<ID3D12Resource> DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t sizeInBytes) {
 	return CreateBufferResource(device, sizeInBytes, 1);
 }
 
-ID3D12Resource* DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t sizeInBytes, size_t alignment) {
+Microsoft::WRL::ComPtr<ID3D12Resource>DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t sizeInBytes, size_t alignment) {
 	ID3D12Resource* resource = nullptr;
 	D3D12_HEAP_PROPERTIES heapProps{};
 	heapProps.Type = D3D12_HEAP_TYPE_UPLOAD;//UploadHeapを使う
@@ -50,7 +50,7 @@ ID3D12Resource* DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t
 	return resource;
 }
 
-ID3D12Resource* DX12Mechanics::CreateDepthStencilTextureResource(ID3D12Device* device, int32_t width, int32_t height) {
+Microsoft::WRL::ComPtr<ID3D12Resource> DX12Mechanics::CreateDepthStencilTextureResource(ID3D12Device* device, int32_t width, int32_t height) {
 	//生成するResourceの設定
 	D3D12_RESOURCE_DESC resourceDesc{};
 	resourceDesc.Width = width;//Textureの幅

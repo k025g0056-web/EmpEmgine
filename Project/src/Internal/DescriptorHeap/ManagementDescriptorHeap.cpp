@@ -15,13 +15,13 @@ void ManagementDescriptorHeap::Initialize(ID3D12Device* device, ID3D12Resource* 
 void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap, UINT heap,int view) {
 	switch (view){
 	case 0:
-		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false));
+		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_RTV, heap, false);
 		break;
 	case 1:
-		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true));
+		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, heap, true);
 		break;
 	case 2:
-		descriptorHeap.Attach(CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, heap, false));
+		descriptorHeap = CreateDescriptorHeap(device, D3D12_DESCRIPTOR_HEAP_TYPE_DSV, heap, false);
 		break;
 	}
 
@@ -61,7 +61,7 @@ void ManagementDescriptorHeap::Release() {
 	
 }
 
-ID3D12DescriptorHeap* ManagementDescriptorHeap::CreateDescriptorHeap(ID3D12Device* device, 
+Microsoft::WRL::ComPtr<ID3D12Resource> ManagementDescriptorHeap::CreateDescriptorHeap(ID3D12Device* device,
 	D3D12_DESCRIPTOR_HEAP_TYPE heapType, UINT numDescriptors, bool shaderVisible) {
 	ID3D12DescriptorHeap* descriptorHeap = nullptr;
 	D3D12_DESCRIPTOR_HEAP_DESC descriptorHeapDesc{};

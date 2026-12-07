@@ -74,7 +74,7 @@ DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& file
 	return mipImages;
 }
 
-ID3D12Resource* ManagementTexture::CreateTextureResource(const DirectX::TexMetadata& metadata) {
+Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::CreateTextureResource(const DirectX::TexMetadata& metadata) {
 	//1.metadetaを基にResourceの設定
 	D3D12_RESOURCE_DESC resourceDesc{};
 	BuildResourceDesc(resourceDesc, metadata);
@@ -82,7 +82,7 @@ ID3D12Resource* ManagementTexture::CreateTextureResource(const DirectX::TexMetad
 	D3D12_HEAP_PROPERTIES heapProperties{};
 	SettingHeap(heapProperties);
 	//3.Resourceの精製
-	ID3D12Resource* resource = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12Resource> resource = nullptr;
 	CreateCommittedResource(resource, resourceDesc, heapProperties);
 	return resource;
 }
@@ -110,7 +110,7 @@ void ManagementTexture::SettingHeap(D3D12_HEAP_PROPERTIES& heapProperties) {
 	heapProperties.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN;
 }
 
-void ManagementTexture::CreateCommittedResource(ID3D12Resource*& resource, D3D12_RESOURCE_DESC& resourceDesc,
+void ManagementTexture::CreateCommittedResource(Microsoft::WRL::ComPtr<ID3D12Resource>& resource, D3D12_RESOURCE_DESC& resourceDesc,
 	D3D12_HEAP_PROPERTIES& heapProperties) {
 
 	HRESULT hr = device_->CreateCommittedResource(
@@ -119,30 +119,35 @@ void ManagementTexture::CreateCommittedResource(ID3D12Resource*& resource, D3D12
 		&resourceDesc,
 		D3D12_RESOURCE_STATE_COPY_DEST,
 		nullptr,
-		IID_PPV_ARGS(&resource));
+		IID_PPV_ARGS(resource.GetAddressOf()));
+
+	assert(SUCCEEDED(hr));
+	if (FAILED(hr)) {
+		return;
+	}
 
 	assert(SUCCEEDED(hr));
 }
 
 [[nodiscard]]
-ID3D12Resource* ManagementTexture::UploadTextureData(ID3D12Resource* texture, const DirectX::ScratchImage& mipImages) {
+Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::UploadTextureData(Microsoft::WRL::ComPtr<ID3D12Resource> texture, const DirectX::ScratchImage& mipImages) {
 	std::vector<D3D12_SUBRESOURCE_DATA>subResources;
 	DirectX::PrepareUpload(device_, mipImages.GetImages(), mipImages.GetImageCount(), mipImages.GetMetadata(), subResources);
 	
-	uint64_t intermediateSize = GetRequiredIntermediateSize(texture, 0, UINT(subResources.size()));
-	ID3D12Resource* intermediateResource = DX12Mechanics::CreateBufferResource(device_, intermediateSize);
-	UpdateSubresources(commandList_, texture, intermediateResource, 0, 0, UINT(subResources.size()), subResources.data());
+	uint64_t intermediateSize = GetRequiredIntermediateSize(texture.Get(), 0, UINT(subResources.size()));
+	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResource = DX12Mechanics::CreateBufferResource(device_, intermediateSize);
+	UpdateSubresources(commandList_, texture.Get(), intermediateResource.Get(), 0, 0, UINT(subResources.size()), subResources.data());
 	//Textureへの転送後は利用できるよう、D3D12_RESOURCE_STATE_COPYから
 	//D3D12_RESOURCE_STATE_GENERIC_READへResourceStateを変更する
 	D3D12_RESOURCE_BARRIER barrier{};
 	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
 	barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-	barrier.Transition.pResource = texture;
+	barrier.Transition.pResource = texture.Get();
 	barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
 	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_DEST;
 	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_GENERIC_READ;
 	commandList_->ResourceBarrier(1, &barrier);
-	return intermediateResource;
+	return intermediateResource.Get();
 }
 
 int ManagementTexture::Load( const std::string& filePath) {
@@ -153,7 +158,7 @@ int ManagementTexture::Load( const std::string& filePath) {
 	mipImages = LoadTextureFile(filePath);
 	metadata = mipImages.GetMetadata();
 	textureResource = CreateTextureResource(metadata);
-	ID3D12Resource* intermediateResource=UploadTextureData(textureResource.Get(), mipImages);
+	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResource=UploadTextureData(textureResource, mipImages);
 	
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = BuildSrvDesc(metadata);
 	UINT index = EmpSystems::GetInstance()->GetHeapId().index;
@@ -178,7 +183,7 @@ int ManagementTexture::Load( const std::string& filePath) {
 
 	//解放したり、コマンド積めるようにしたり
 	//----------------------------------------------//
-	intermediateResource->Release();
+	intermediateResource.Reset();
 	commandAllocator_->Reset();
 	commandList_->Reset(commandAllocator_, nullptr);
 	//----------------------------------------------//

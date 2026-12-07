@@ -38,11 +38,11 @@ private:
 
 	void BuildResourceDesc(D3D12_RESOURCE_DESC& resourceDesc,const DirectX::TexMetadata& metadata);
 	void SettingHeap(D3D12_HEAP_PROPERTIES& heapProperties);
-	void CreateCommittedResource(ID3D12Resource*& resource, D3D12_RESOURCE_DESC& resourceDesc,D3D12_HEAP_PROPERTIES& heapProperties);
+	void CreateCommittedResource(Microsoft::WRL::ComPtr<ID3D12Resource>& resource, D3D12_RESOURCE_DESC& resourceDesc,D3D12_HEAP_PROPERTIES& heapProperties);
 	DirectX::ScratchImage LoadTextureFile(const std::string& filePath);
-	ID3D12Resource* CreateTextureResource( const DirectX::TexMetadata& metadata);
+	Microsoft::WRL::ComPtr<ID3D12Resource> CreateTextureResource( const DirectX::TexMetadata& metadata);
 	[[nodiscard]]
-	ID3D12Resource* UploadTextureData(ID3D12Resource* texture, const DirectX::ScratchImage& mipImages);
+	Microsoft::WRL::ComPtr<ID3D12Resource> UploadTextureData(Microsoft::WRL::ComPtr<ID3D12Resource> texture, const DirectX::ScratchImage& mipImages);
 	D3D12_SHADER_RESOURCE_VIEW_DESC BuildSrvDesc(DirectX::TexMetadata metadata);
 	std::vector<TextureData> textures_;
 
