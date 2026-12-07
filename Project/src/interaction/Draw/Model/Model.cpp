@@ -46,7 +46,6 @@ void Model::Initialize(ID3D12Device* device, const int& modelData) {
         size_t vertexCount = mesh.vertices.size();
 
         // CreateBufferResourceは参照カウント1の生ポインタを返すので
-        // Attach()で所有権だけ引き継ぐ(operator=だとAddRefされてリークする)
         vertexResources_[i] = DX12Mechanics::CreateBufferResource(
             device, sizeof(VertexData) * vertexCount);
 
@@ -181,7 +180,7 @@ void Model::Draw(
     ChangeTransform(transform); // isTransformDirty_ 更新
 
     if (isTransformDirty_ || camera.IsDirty()) {
-        for (int i = 0; i < modelData_.meshes.size();i++) {
+        for (size_t i = 0; i < modelData_.meshes.size();i++) {
             meshWvpData_[i]->WVP = modelData_.meshes[i].rootNode.localMatrix * camera.GetWvp(transform3d_);
             meshWvpData_[i]->world = modelData_.meshes[i].rootNode.localMatrix * Affine(transform3d_);
             isTransformDirty_ = false;

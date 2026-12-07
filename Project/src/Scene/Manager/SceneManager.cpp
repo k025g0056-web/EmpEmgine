@@ -22,8 +22,8 @@ void SceneManager::Initialize(int windowWidth, int windowHeight, SceneName scene
 	windowWidth_ = windowWidth;
 	windowHeight_ = windowHeight;
 	camera_->Initialize();
-	SetScene();
 	BookingScene(scene);
+	SetScene();
 }
 
 void SceneManager::Update() {
