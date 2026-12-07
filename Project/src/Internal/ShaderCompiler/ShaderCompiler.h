@@ -5,10 +5,10 @@
 #include <dxcapi.h>
 
 class ShaderCompiler{
-	void LoadingFile(const std::wstring& filePath, const wchar_t* profile, IDxcBlobEncoding*& shaderSource, DxcBuffer& shaderSourceBuffer);
-	void Compiling(const std::wstring& filePath, const wchar_t* profile, DxcBuffer& shaderSourceBuffer, IDxcResult*& shaderResult);
-	void CheckingError(IDxcResult*& shaderResult, IDxcBlobUtf8*& shaderError);
-	void ReturnResult(const std::wstring& filePath, const wchar_t* profile, IDxcResult*& shaderResult, IDxcBlob*& shaderBlob, IDxcBlobEncoding*& shaderSource);
+	void LoadingFile(const std::wstring& filePath, const wchar_t* profile, Microsoft::WRL::ComPtr<IDxcBlobEncoding>& shaderSource, DxcBuffer& shaderSourceBuffer);
+	void Compiling(const std::wstring& filePath, const wchar_t* profile, DxcBuffer& shaderSourceBuffer, Microsoft::WRL::ComPtr<IDxcResult>& shaderResult);
+	void CheckingError(Microsoft::WRL::ComPtr<IDxcResult>& shaderResult, Microsoft::WRL::ComPtr<IDxcBlobUtf8>& shaderError);
+	void ReturnResult(const std::wstring& filePath, const wchar_t* profile, Microsoft::WRL::ComPtr<IDxcResult>& shaderResult, Microsoft::WRL::ComPtr<IDxcBlob>& shaderBlob, Microsoft::WRL::ComPtr<IDxcBlobEncoding>& shaderSource);
 	void GenerateInstance();
 	void SettingHandler();
 

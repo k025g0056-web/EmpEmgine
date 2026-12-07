@@ -17,7 +17,7 @@ void ManagementAudio::Initialize() {
 	HRESULT hr = XAudio2Create(&xAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR);
 	assert(SUCCEEDED(hr));
 
-	hr = xAudio2->CreateMasteringVoice(&mastervoice);
+	hr = xAudio2->CreateMasteringVoice(&voices_.mastervoice);
 	assert(SUCCEEDED(hr));
 
 	hr = MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET);
@@ -89,8 +89,8 @@ void ManagementAudio::PlaySoundMine(const int& soundData) {
 	HRESULT result;
 
 	//波形フォーマットを元にSourceVoiceを生成する
-	IXAudio2SourceVoice* pSourceVoice = nullptr;
-	result = xAudio2.Get()->CreateSourceVoice(&pSourceVoice, &soundDatas_[soundData].wfex);
+	VoicesMastSorce sorce;
+	result = xAudio2.Get()->CreateSourceVoice(&sorce.pSourceVoice, &soundDatas_[soundData].wfex);
 	assert(SUCCEEDED(result));
 
 	XAUDIO2_BUFFER buf{};
@@ -99,11 +99,13 @@ void ManagementAudio::PlaySoundMine(const int& soundData) {
 	buf.AudioBytes = static_cast<UINT>(soundDatas_[soundData].buffer.size());
 	buf.Flags = XAUDIO2_END_OF_STREAM;
 
-	result = pSourceVoice->SubmitSourceBuffer(&buf);
-	result = pSourceVoice->Start();
+	result = sorce.pSourceVoice->SubmitSourceBuffer(&buf);
+	result = sorce.pSourceVoice->Start();
+	sorce.deleter();
 }
 
 void ManagementAudio::Release() {
+	voices_.deleter();
 	xAudio2.Reset();
 	soundDatas_.clear();
 	HRESULT hr = MFShutdown();

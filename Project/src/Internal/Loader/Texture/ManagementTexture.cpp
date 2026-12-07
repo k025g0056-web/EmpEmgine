@@ -147,7 +147,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::UploadTextureData(Micr
 	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_DEST;
 	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_GENERIC_READ;
 	commandList_->ResourceBarrier(1, &barrier);
-	return intermediateResource.Get();
+	return intermediateResource;
 }
 
 int ManagementTexture::Load( const std::string& filePath) {

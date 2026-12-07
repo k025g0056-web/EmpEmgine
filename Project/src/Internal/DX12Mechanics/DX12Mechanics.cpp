@@ -7,7 +7,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> DX12Mechanics::CreateBufferResource(ID3D1
 }
 
 Microsoft::WRL::ComPtr<ID3D12Resource>DX12Mechanics::CreateBufferResource(ID3D12Device* device, size_t sizeInBytes, size_t alignment) {
-	ID3D12Resource* resource = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12Resource> resource;
 	D3D12_HEAP_PROPERTIES heapProps{};
 	heapProps.Type = D3D12_HEAP_TYPE_UPLOAD;//UploadHeapを使う
 
@@ -37,8 +37,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource>DX12Mechanics::CreateBufferResource(ID3D12
 		&desc,
 		D3D12_RESOURCE_STATE_GENERIC_READ,
 		nullptr,
-		IID_PPV_ARGS(&resource)
-	);
+		IID_PPV_ARGS(resource.GetAddressOf()));
 	assert(SUCCEEDED(hr));
 	if (FAILED(hr)) {
 		HRESULT reason = device->GetDeviceRemovedReason();
@@ -72,14 +71,14 @@ Microsoft::WRL::ComPtr<ID3D12Resource> DX12Mechanics::CreateDepthStencilTextureR
 	depthClearValue.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;//フォーマット。Resourceと合わせる。
 
 	//Resourceの設定
-	ID3D12Resource* resource = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12Resource> resource;
 	HRESULT hr = device->CreateCommittedResource(
 		&heapProperties,//Heapの設定
 		D3D12_HEAP_FLAG_NONE,//Heapの特殊な設定。特になし
 		&resourceDesc,//Resourceの設定
 		D3D12_RESOURCE_STATE_DEPTH_WRITE,//深度値を書き込む状態にしておく
 		&depthClearValue,//Clear最適値
-		IID_PPV_ARGS(&resource));//作成するResourceポインタへのポインタ
+		IID_PPV_ARGS(resource.GetAddressOf()));//作成するResourceポインタへのポインタ
 	assert(SUCCEEDED(hr));
 	return resource;
 }

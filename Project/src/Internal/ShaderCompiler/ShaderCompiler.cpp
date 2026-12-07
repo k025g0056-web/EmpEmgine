@@ -10,11 +10,11 @@ void ShaderCompiler::Initialize() {
 }
 
 Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileShader(const std::wstring& filePath, const wchar_t* profile) {
-	IDxcBlobEncoding* shaderSource = nullptr;
+	Microsoft::WRL::ComPtr<IDxcBlobEncoding> shaderSource = nullptr;
 	DxcBuffer shaderSourceBuffer{};
-	IDxcResult* shaderResult = nullptr;
-	IDxcBlobUtf8* shaderError = nullptr;
-	IDxcBlob* shaderBlob = nullptr;
+	Microsoft::WRL::ComPtr<IDxcResult> shaderResult = nullptr;
+	Microsoft::WRL::ComPtr<IDxcBlobUtf8> shaderError = nullptr;
+	Microsoft::WRL::ComPtr<IDxcBlob> shaderBlob = nullptr;
 
 	std::wstring file = L"resources/shader/" + filePath;
 
@@ -30,11 +30,11 @@ Microsoft::WRL::ComPtr<IDxcBlob> ShaderCompiler::CompileShader(const std::wstrin
 	return shaderBlob;
 }
 
-void ShaderCompiler::LoadingFile(const std::wstring& filePath, const wchar_t* profile, IDxcBlobEncoding*& shaderSource, DxcBuffer& shaderSourceBuffer) {
+void ShaderCompiler::LoadingFile(const std::wstring& filePath, const wchar_t* profile, Microsoft::WRL::ComPtr<IDxcBlobEncoding>& shaderSource, DxcBuffer& shaderSourceBuffer) {
 	//これからシェーダーをコンパイルする旨をログに出す
 	ManagementLog::Log(ManagementLog::ConvertToUTF8(std::format(L"Begin CompileShader,path:{},profile:{}\n", filePath, profile)));
 	//hlslファイルを読む
-	HRESULT hr = dxcUtils_->LoadFile(filePath.c_str(), nullptr, &shaderSource);
+	HRESULT hr = dxcUtils_->LoadFile(filePath.c_str(), nullptr, shaderSource.GetAddressOf());
 	//読めなかったら止める
 	assert(SUCCEEDED(hr));
 	//読み込んだファイルの内容を設定する
@@ -43,7 +43,7 @@ void ShaderCompiler::LoadingFile(const std::wstring& filePath, const wchar_t* pr
 	shaderSourceBuffer.Encoding = DXC_CP_UTF8;
 }
 
-void ShaderCompiler::Compiling(const std::wstring& filePath, const wchar_t* profile, DxcBuffer& shaderSourceBuffer, IDxcResult*& shaderResult) {
+void ShaderCompiler::Compiling(const std::wstring& filePath, const wchar_t* profile, DxcBuffer& shaderSourceBuffer, Microsoft::WRL::ComPtr<IDxcResult>& shaderResult) {
 	LPCWSTR arguments[] = {
 		filePath.c_str(),//コンパイル対象のhlslファイル名
 		L"-E",L"main",//エントリーポイントの指定。基本的にmain以外にはしない
@@ -59,14 +59,14 @@ void ShaderCompiler::Compiling(const std::wstring& filePath, const wchar_t* prof
 		arguments,//コンパイルオプション
 		_countof(arguments),//コンパイルオプションの数
 		includeHandler_.Get(),//インクルードが含まれた諸々
-		IID_PPV_ARGS(&shaderResult)//コンパイル結果
+		IID_PPV_ARGS(shaderResult.GetAddressOf())//コンパイル結果
 	);
 
 	//コンパイルエラーではなくdxcが起動できないなど致命的な状況
 	assert(SUCCEEDED(hr));
 }
 
-void ShaderCompiler::CheckingError(IDxcResult*& shaderResult, IDxcBlobUtf8*& shaderError) {
+void ShaderCompiler::CheckingError(Microsoft::WRL::ComPtr<IDxcResult>& shaderResult, Microsoft::WRL::ComPtr<IDxcBlobUtf8>& shaderError) {
 	shaderResult->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&shaderError), nullptr);
 	if (shaderError != nullptr && shaderError->GetStringLength() != 0) {
 		ManagementLog::Log(shaderError->GetStringPointer());
@@ -74,14 +74,14 @@ void ShaderCompiler::CheckingError(IDxcResult*& shaderResult, IDxcBlobUtf8*& sha
 	}
 }
 
-void ShaderCompiler::ReturnResult(const std::wstring& filePath, const wchar_t* profile, IDxcResult*& shaderResult, IDxcBlob*& shaderBlob, IDxcBlobEncoding*& shaderSource) {
+void ShaderCompiler::ReturnResult(const std::wstring& filePath, const wchar_t* profile, Microsoft::WRL::ComPtr<IDxcResult>& shaderResult, Microsoft::WRL::ComPtr<IDxcBlob>& shaderBlob, Microsoft::WRL::ComPtr<IDxcBlobEncoding>& shaderSource) {
 	HRESULT hr = shaderResult->GetOutput(DXC_OUT_OBJECT, IID_PPV_ARGS(&shaderBlob), nullptr);
 	assert(SUCCEEDED(hr));
 	//成功したらログを出す
 	ManagementLog::Log(ManagementLog::ConvertToUTF8(std::format(L"Compile Succeeded,path:{},profile:{}\n", filePath, profile)));
 	//もう使わないリソースを解放
-	shaderSource->Release();
-	shaderResult->Release();
+	shaderSource.Reset();
+	shaderResult.Reset();
 }
 
 void ShaderCompiler::GenerateInstance() {

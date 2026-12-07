@@ -6,9 +6,25 @@
 #include<vector>
 #include<string>
 
+struct VoicesMast {
+	IXAudio2MasteringVoice* mastervoice = nullptr;
+
+	void deleter() {
+		mastervoice->DestroyVoice();
+	}
+};
+
+struct VoicesMastSorce {
+	IXAudio2SourceVoice* pSourceVoice = nullptr;
+
+	void deleter() {
+		pSourceVoice->DestroyVoice();
+	}
+};
+
 class ManagementAudio{
 	Microsoft::WRL::ComPtr<IXAudio2>xAudio2;
-	IXAudio2MasteringVoice* mastervoice = nullptr;
+	VoicesMast voices_;
 	std::vector<SoundData> soundDatas_;
 
 public:

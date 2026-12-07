@@ -57,5 +57,5 @@ private:
 	/// <summary>
 	/// インプットの変数です
 	/// </summary>
-	IDirectInput8* directInput_ = nullptr;
+	Microsoft::WRL::ComPtr<IDirectInput8>directInput_ = nullptr;
 };
