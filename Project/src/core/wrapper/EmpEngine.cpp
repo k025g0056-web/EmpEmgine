@@ -20,6 +20,7 @@ void EmpEngine::SetWindowSize(unsigned int index,int windowWidth,int windowHeigh
 }
 
 void EmpEngine::Begin() {
+	SceneManager::GetInstance()->SetScene();
 	EmpSystems::GetInstance()->Begin();
 }
 
@@ -56,8 +57,6 @@ DrawManager& EmpEngine::Draw() {
 void EmpEngine::DrawLight() {
 	EmpSystems::GetInstance()->DrawLight();
 }
-
-ID3D12Device* EmpEngine::GetDevice() { return EmpSystems::GetInstance()->GetDevice(); }
 
 int EmpEngine::GetWhite1x1() {
 	return EmpSystems::GetInstance()->GetWhite1x1();

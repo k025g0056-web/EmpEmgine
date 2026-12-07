@@ -23,11 +23,9 @@ class Particle3D :public Shape{
 
     uint32_t kMaxInstance = 100000;//後々10Bまで増やす
 
-    static constexpr uint32_t kInstanceSrvIndex = 126;//SRVヒープの空き番号
-    inline static ID3D12DescriptorHeap* srvHeap_ = nullptr;
+    UINT kInstanceSrvIndex_;//SRVヒープの空き番号
     Microsoft::WRL::ComPtr<ID3D12Resource> instancingResource_;
     ParticleForGPU* instancingData_ = nullptr;
-    D3D12_GPU_DESCRIPTOR_HANDLE instancingSrvGpu_{};
 
     inline static Pipeline* pipeline_ = nullptr;
 public:
@@ -48,7 +46,6 @@ public:
         vertexResources_.clear();
     }
 
-    static void SetSrvHeap(ID3D12DescriptorHeap* heap) { srvHeap_ = heap; }
     static void SetPipeline(Pipeline* pipeline) { pipeline_ = pipeline; }
 };
 

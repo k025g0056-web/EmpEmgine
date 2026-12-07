@@ -4,7 +4,8 @@
 
 void ManagementCommand::Initialize(ID3D12Device* device) {
 	GenerateCommandQueue(device);
-	GenerateCommandAllocator(device);
+	GenerateCommandAllocator(device,frameAllocators_[0]);
+	GenerateCommandAllocator(device, frameAllocators_[1]);
 	GenerateCommandList(device);
 	GenerateFence(device);
 }
@@ -19,26 +20,28 @@ void ManagementCommand::GenerateCommandQueue(ID3D12Device* device) {
 	assert(SUCCEEDED(hr_));
 }
 
-void ManagementCommand::GenerateCommandAllocator(ID3D12Device* device) {
+void ManagementCommand::GenerateCommandAllocator(ID3D12Device* device,Microsoft::WRL::ComPtr<ID3D12CommandAllocator>& commandAllocator) {
 	HRESULT hr_ = device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT,
-		IID_PPV_ARGS(&commandAllocator_));
+		IID_PPV_ARGS(&commandAllocator));
 	//コマンドアロケーターの生成がうまくいかなかったので生成できない
 	assert(SUCCEEDED(hr_));
 }
 
 void ManagementCommand::GenerateCommandList(ID3D12Device* device) {
 	HRESULT hr_ = device->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT,
-		commandAllocator_.Get(), nullptr, IID_PPV_ARGS(&commandList_));
+		frameAllocators_[0].Get(), nullptr, IID_PPV_ARGS(&commandList_));
 	//コマンドリストの生成が上手く行かなかったので起動できない
 	assert(SUCCEEDED(hr_));
 }
 
-void ManagementCommand::LoadCommand(IDXGISwapChain4* swapChain,D3D12_CPU_DESCRIPTOR_HANDLE* rtvHandles, ID3D12Resource** swapChainResources_, ID3D12DescriptorHeap* dsvDescriptorHeap) {
-	
+void ManagementCommand::LoadCommand(IDXGISwapChain4* swapChain, const RTV& rtvHandles, const SCR& swapChainResources, ID3D12DescriptorHeap* dsvDescriptorHeap) {
+	frameFenceValues_[backBufferIndex] = nextFenceValue_;
+
 	//これから書き込むバックバッファのインデックスを取得
-	UINT backBufferIndex = swapChain->GetCurrentBackBufferIndex();
+	backBufferIndex = swapChain->GetCurrentBackBufferIndex();
 	//バリアを張る
-	PutUpABarrier(swapChainResources_, backBufferIndex);
+
+	PutUpABarrier(swapChainResources, backBufferIndex);
 
 	SettingDsvHandle(dsvDescriptorHeap, rtvHandles, backBufferIndex);
 
@@ -69,19 +72,19 @@ void ManagementCommand::KickCommand(IDXGISwapChain4* swapChain) {
 	//GPUとOSに画面の交換を行うように通知する
 	Present(swapChain);
 	//次フレーム用のコマンドリストを準備
-	hr = commandAllocator_->Reset();
+	hr = frameAllocators_[backBufferIndex]->Reset();
 	assert(SUCCEEDED(hr));
-	hr = commandList_->Reset(commandAllocator_.Get(), nullptr);
+	hr = commandList_->Reset(frameAllocators_[backBufferIndex].Get(), nullptr);
 	assert(SUCCEEDED(hr));
 }
 
-void ManagementCommand::PutUpABarrier(ID3D12Resource* swapChainResources_[], unsigned int index) {
+void ManagementCommand::PutUpABarrier(const SCR& swapChainResources, unsigned int index) {
 	//今回のバリアはTransition
 	barrier_.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
 	//Noneにしておく
 	barrier_.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
 	//バリアを張る対象のリソース。現在のバックバッファに対して行う
-	barrier_.Transition.pResource = swapChainResources_[index];
+	barrier_.Transition.pResource = swapChainResources[index].Get();
 	//遷移前（現在）のResourceState
 	barrier_.Transition.StateBefore = D3D12_RESOURCE_STATE_PRESENT;
 	//遷移後のResource
@@ -101,7 +104,7 @@ void ManagementCommand::PutUpReBarrier() {
 }
 
 void ManagementCommand::GenerateFence(ID3D12Device* device) {
-	HRESULT hr = device->CreateFence(fenceValue_, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence_));
+	HRESULT hr = device->CreateFence(nextFenceValue_, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence_));
 	assert(SUCCEEDED(hr));
 
 	fenceEvent_ = CreateEvent(NULL, FALSE, FALSE, NULL);
@@ -110,17 +113,17 @@ void ManagementCommand::GenerateFence(ID3D12Device* device) {
 
 void ManagementCommand::SendSignal() {
 	//Fenceの値を更新
-	fenceValue_++;
+	nextFenceValue_++;
 	//GPUがここまでたどりついたときにFenceの値を指定した値に代入するようにSignalを送る
-	commandQueue_->Signal(fence_.Get(), fenceValue_);
+	commandQueue_->Signal(fence_.Get(),nextFenceValue_);
 }
 
 void ManagementCommand::WaitingGPU() {
 	//Fenceの値が指定したSignal値にたどりついてるか確認する
 	//GetCompletedValueの初期値はFence作成時に渡した初期値
-	if (fence_->GetCompletedValue()<fenceValue_) {
+	if (fence_->GetCompletedValue()<nextFenceValue_) {
 		//指定したSignalにたどりついていないので、たどりつくまで待つようにイベントを設定する
-		fence_->SetEventOnCompletion(fenceValue_, fenceEvent_);
+		fence_->SetEventOnCompletion(nextFenceValue_, fenceEvent_);
 		//イベントを待つ
 		WaitForSingleObject(fenceEvent_, INFINITE);
 	}
@@ -133,11 +136,12 @@ void ManagementCommand::FenceRelease() {
 
 void ManagementCommand::CommandRelease() {
 	commandList_.Reset();
-	commandAllocator_.Reset();
+	frameAllocators_[0].Reset();
+	frameAllocators_[1].Reset();
 	commandQueue_.Reset();
 }
 
-void ManagementCommand::SettingDsvHandle(ID3D12DescriptorHeap* dsvDescriptorHeap, D3D12_CPU_DESCRIPTOR_HANDLE* rtvHandle,UINT backBufferIndex) {
+void ManagementCommand::SettingDsvHandle(ID3D12DescriptorHeap* dsvDescriptorHeap, const RTV&rtvHandle,UINT backBufferIndex) {
 	dsvHandle_ = dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
 	commandList_->OMSetRenderTargets(1, &rtvHandle[backBufferIndex], false, &dsvHandle_);
 }
@@ -165,9 +169,9 @@ void ManagementCommand::SetDescriptorHeaps(ID3D12DescriptorHeap* srvDescriptorHe
 
 void ManagementCommand::WaitCompleteCommand() {
 	SendSignal();
-	if (fence_.Get()->GetCompletedValue()!=fenceValue_) {
+	if (fence_.Get()->GetCompletedValue()!=nextFenceValue_) {
 		HANDLE event = CreateEvent(nullptr, false, false, nullptr);
-		fence_.Get()->SetEventOnCompletion(fenceValue_, event);
+		fence_.Get()->SetEventOnCompletion(nextFenceValue_, event);
 		if (event!=0) {
 			WaitForSingleObject(event, INFINITE);
 			CloseHandle(event);

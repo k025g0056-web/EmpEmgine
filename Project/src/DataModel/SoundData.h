@@ -1,6 +1,7 @@
 #pragma once
 #include<windows.h>
 #include<cstdint>
+#include<vector>
 
 //チャンクヘッダ
 struct ChunkHeader {
@@ -24,8 +25,6 @@ struct FormatChunk {
 struct SoundData {
 	//波形データ
 	WAVEFORMATEX wfex;
-	//バッファの先頭アドレス
-	BYTE* pBuffer;
-	//バッファサイズ
-	unsigned int bufferSize;
+	//バッファ
+	std::vector<BYTE> buffer;
 };

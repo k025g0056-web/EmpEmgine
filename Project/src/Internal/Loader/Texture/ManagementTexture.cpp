@@ -4,10 +4,11 @@
 #include"Internal/DX12Mechanics/DX12Mechanics.h"
 #include"externals//DirectXTex/d3dx12.h"
 #include<cassert>
+#include"core/Internal/EmpSystems.h"
 
 void ManagementTexture::Initialize(ID3D12Device* device,ID3D12GraphicsCommandList* commandList,
 	ID3D12CommandQueue* commandQueue,ID3D12CommandAllocator* commandAllocator,HANDLE fenceEvent,
-	uint64_t fenceValue,ID3D12Fence* fence,ID3D12DescriptorHeap* srvDescriptorHeap) {
+	uint64_t fenceValue,ID3D12Fence* fence) {
 	device_ = device;
 	commandList_ = commandList;
 	commandQueue_ = commandQueue;
@@ -15,7 +16,6 @@ void ManagementTexture::Initialize(ID3D12Device* device,ID3D12GraphicsCommandLis
 	fenceEvent_ = fenceEvent;
 	fence_ = fence;
 	fenceValue_ = fenceValue;
-	srvDescriptorHeap_ = srvDescriptorHeap;
 }
 
 DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& filepath) {
@@ -74,7 +74,7 @@ DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& file
 	return mipImages;
 }
 
-ID3D12Resource* ManagementTexture::CreateTextureResource(const DirectX::TexMetadata& metadata) {
+Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::CreateTextureResource(const DirectX::TexMetadata& metadata) {
 	//1.metadetaを基にResourceの設定
 	D3D12_RESOURCE_DESC resourceDesc{};
 	BuildResourceDesc(resourceDesc, metadata);
@@ -82,7 +82,7 @@ ID3D12Resource* ManagementTexture::CreateTextureResource(const DirectX::TexMetad
 	D3D12_HEAP_PROPERTIES heapProperties{};
 	SettingHeap(heapProperties);
 	//3.Resourceの精製
-	ID3D12Resource* resource = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12Resource> resource = nullptr;
 	CreateCommittedResource(resource, resourceDesc, heapProperties);
 	return resource;
 }
@@ -110,7 +110,7 @@ void ManagementTexture::SettingHeap(D3D12_HEAP_PROPERTIES& heapProperties) {
 	heapProperties.MemoryPoolPreference = D3D12_MEMORY_POOL_UNKNOWN;
 }
 
-void ManagementTexture::CreateCommittedResource(ID3D12Resource*& resource, D3D12_RESOURCE_DESC& resourceDesc,
+void ManagementTexture::CreateCommittedResource(Microsoft::WRL::ComPtr<ID3D12Resource>& resource, D3D12_RESOURCE_DESC& resourceDesc,
 	D3D12_HEAP_PROPERTIES& heapProperties) {
 
 	HRESULT hr = device_->CreateCommittedResource(
@@ -119,25 +119,30 @@ void ManagementTexture::CreateCommittedResource(ID3D12Resource*& resource, D3D12
 		&resourceDesc,
 		D3D12_RESOURCE_STATE_COPY_DEST,
 		nullptr,
-		IID_PPV_ARGS(&resource));
+		IID_PPV_ARGS(resource.GetAddressOf()));
+
+	assert(SUCCEEDED(hr));
+	if (FAILED(hr)) {
+		return;
+	}
 
 	assert(SUCCEEDED(hr));
 }
 
 [[nodiscard]]
-ID3D12Resource* ManagementTexture::UploadTextureData(ID3D12Resource* texture, const DirectX::ScratchImage& mipImages) {
+Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::UploadTextureData(Microsoft::WRL::ComPtr<ID3D12Resource> texture, const DirectX::ScratchImage& mipImages) {
 	std::vector<D3D12_SUBRESOURCE_DATA>subResources;
 	DirectX::PrepareUpload(device_, mipImages.GetImages(), mipImages.GetImageCount(), mipImages.GetMetadata(), subResources);
 	
-	uint64_t intermediateSize = GetRequiredIntermediateSize(texture, 0, UINT(subResources.size()));
-	ID3D12Resource* intermediateResource = DX12Mechanics::CreateBufferResource(device_, intermediateSize);
-	UpdateSubresources(commandList_, texture, intermediateResource, 0, 0, UINT(subResources.size()), subResources.data());
+	uint64_t intermediateSize = GetRequiredIntermediateSize(texture.Get(), 0, UINT(subResources.size()));
+	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResource = DX12Mechanics::CreateBufferResource(device_, intermediateSize);
+	UpdateSubresources(commandList_, texture.Get(), intermediateResource.Get(), 0, 0, UINT(subResources.size()), subResources.data());
 	//Textureへの転送後は利用できるよう、D3D12_RESOURCE_STATE_COPYから
 	//D3D12_RESOURCE_STATE_GENERIC_READへResourceStateを変更する
 	D3D12_RESOURCE_BARRIER barrier{};
 	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
 	barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
-	barrier.Transition.pResource = texture;
+	barrier.Transition.pResource = texture.Get();
 	barrier.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
 	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_COPY_DEST;
 	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_GENERIC_READ;
@@ -153,16 +158,12 @@ int ManagementTexture::Load( const std::string& filePath) {
 	mipImages = LoadTextureFile(filePath);
 	metadata = mipImages.GetMetadata();
 	textureResource = CreateTextureResource(metadata);
-	ID3D12Resource* intermediateResource=UploadTextureData(textureResource.Get(), mipImages);
+	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResource=UploadTextureData(textureResource, mipImages);
 	
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = BuildSrvDesc(metadata);
-	const uint32_t descriptorSizeSRV = device_->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
-	const uint32_t descriptorSizeRTV = device_->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
-	const uint32_t descriptorSizeDSV = device_->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_DSV);
-	D3D12_CPU_DESCRIPTOR_HANDLE handleCPU = GetCPUDescriptorHandle(srvDescriptorHeap_, descriptorSizeSRV, nextTextureIndex_);
-	D3D12_GPU_DESCRIPTOR_HANDLE handleGPU = GetGPUDescriptorHandle(srvDescriptorHeap_, descriptorSizeSRV, nextTextureIndex_);
+	UINT index = EmpSystems::GetInstance()->GetHeapId().index;
+	D3D12_CPU_DESCRIPTOR_HANDLE handleCPU = EmpSystems::GetInstance()->GetCPUPtr(index);
 	device_->CreateShaderResourceView(textureResource.Get(), &srvDesc, handleCPU);
-	nextTextureIndex_++;
 
 	//リストを閉じる
 	commandList_->Close();
@@ -182,7 +183,7 @@ int ManagementTexture::Load( const std::string& filePath) {
 
 	//解放したり、コマンド積めるようにしたり
 	//----------------------------------------------//
-	intermediateResource->Release();
+	intermediateResource.Reset();
 	commandAllocator_->Reset();
 	commandList_->Reset(commandAllocator_, nullptr);
 	//----------------------------------------------//
@@ -190,22 +191,9 @@ int ManagementTexture::Load( const std::string& filePath) {
 	TextureData textureData{};
 	textureData.resource = textureResource;
 	textureData.metadata = metadata;
-	textureData.srvHandleCPU = handleCPU;
-	textureData.srvHandleGPU = handleGPU;
+	textureData.srvNumber = index;
 	textures_.push_back(textureData);
 	return static_cast<int>(textures_.size() - 1);
-}
-
-D3D12_CPU_DESCRIPTOR_HANDLE ManagementTexture::GetCPUDescriptorHandle(ID3D12DescriptorHeap* descriptorheap, uint32_t descriptorSize, uint32_t index) {
-	D3D12_CPU_DESCRIPTOR_HANDLE handleCPU = descriptorheap->GetCPUDescriptorHandleForHeapStart();
-	handleCPU.ptr += (descriptorSize * index);
-	return handleCPU;
-}
-
-D3D12_GPU_DESCRIPTOR_HANDLE ManagementTexture::GetGPUDescriptorHandle(ID3D12DescriptorHeap* descriptorheap, uint32_t descriptorSize, uint32_t index) {
-	D3D12_GPU_DESCRIPTOR_HANDLE handleGPU = descriptorheap->GetGPUDescriptorHandleForHeapStart();
-	handleGPU.ptr += (descriptorSize * index);
-	return handleGPU;
 }
 
 D3D12_SHADER_RESOURCE_VIEW_DESC ManagementTexture::BuildSrvDesc(DirectX::TexMetadata metadata) {
@@ -227,10 +215,9 @@ void ManagementTexture::Release() {
 	}
 
 	textures_.clear();
-	nextTextureIndex_ = 1;
 }
 
 D3D12_GPU_DESCRIPTOR_HANDLE ManagementTexture::GetHandle(int id)const {
 	assert(id >= 0 && id < static_cast<int>(textures_.size()));
-	return textures_[id].srvHandleGPU;
+	return EmpSystems::GetInstance()->GetGPUPtr(textures_[id].srvNumber);
 }

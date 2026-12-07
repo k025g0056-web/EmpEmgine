@@ -4,13 +4,14 @@
 #include "DataModel/Matrix4x4.h"
 #include <cmath>
 #include <algorithm>
+#include"core/internal/EmpSystems.h"
 
 void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
     Shape::Initialize(device, true);
     modelData_ = ResolveModel(modelData);
     workVertices_ = ResolveModel(modelData);
     size_t meshCount = modelData_.meshes.size();
-
+    kInstanceSrvIndex_ = EmpSystems::GetInstance()->GetHeapId().index;
     // ← デバッグ用に追加
     char buf[256];
     sprintf_s(buf, "MeshCount=%zu\n", meshCount);
@@ -31,8 +32,8 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
 
         // CreateBufferResourceは参照カウント1の生ポインタを返すので
         // Attach()で所有権だけ引き継ぐ(operator=だとAddRefされてリークする)
-        vertexResources_[i].Attach(DX12Mechanics::CreateBufferResource(
-            device, sizeof(VertexData) * vertexCount));
+        vertexResources_[i] = DX12Mechanics::CreateBufferResource(
+            device, sizeof(VertexData) * vertexCount);
 
         // ComPtrは生ポインタへの暗黙変換を持たないのでGet()で取り出す
         vertexBufferViews_[i] = DX12Mechanics::GenerateVertexBufferView<VertexData>(
@@ -45,8 +46,8 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
             sizeof(VertexData) * vertexCount);
     }
 
-    instancingResource_.Attach(DX12Mechanics::CreateBufferResource(device,
-        sizeof(ParticleForGPU)*kMaxInstance));
+    instancingResource_ = DX12Mechanics::CreateBufferResource(device,
+        sizeof(ParticleForGPU) * kMaxInstance);
     instancingResource_->Map(0, nullptr, reinterpret_cast<void**>(&instancingData_));
     for (uint32_t i = 0; i < kMaxInstance;++i) {
         instancingData_[i].WVP = MakeIdentity4x4();
@@ -54,12 +55,7 @@ void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
     }
 
     //SRV
-    const UINT size = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
-    D3D12_CPU_DESCRIPTOR_HANDLE cpu = srvHeap_->GetCPUDescriptorHandleForHeapStart();
-    cpu.ptr += size * kInstanceSrvIndex;
-    instancingSrvGpu_ = srvHeap_->GetGPUDescriptorHandleForHeapStart();
-    instancingSrvGpu_.ptr += size * kInstanceSrvIndex;
-
+    D3D12_CPU_DESCRIPTOR_HANDLE cpu = EmpSystems::GetInstance()->GetCPUPtr(kInstanceSrvIndex_);
     D3D12_SHADER_RESOURCE_VIEW_DESC srv{};
     srv.Format = DXGI_FORMAT_UNKNOWN;
     srv.ViewDimension = D3D12_SRV_DIMENSION_BUFFER;
@@ -76,7 +72,6 @@ void Particle3D::Draw(
     const Camera3d& camera,
     const std::vector<Transform3d>& transform,
     const std::vector<Vector4>& color, int SpawnCount){
-
     commandList->SetGraphicsRootSignature(pipeline_->GetRootSignature());
     commandList->SetPipelineState(pipeline_->GetPSO(kBlendModeAdd));
 
@@ -92,7 +87,7 @@ void Particle3D::Draw(
 
     commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     commandList->SetGraphicsRootConstantBufferView(0, materialResource->GetGPUVirtualAddress());
-    commandList->SetGraphicsRootDescriptorTable(1, instancingSrvGpu_);
+    commandList->SetGraphicsRootDescriptorTable(1, EmpSystems::GetInstance()->GetGPUPtr(kInstanceSrvIndex_));
    
     for (size_t i = 0; i < modelData_.meshes.size(); ++i) {
         int mat = modelData_.meshes[i].materialIndex;

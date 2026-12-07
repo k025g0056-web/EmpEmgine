@@ -2,15 +2,16 @@
 #include<Windows.h>
 #include"MouseButton.h"
 #include<dinput.h>
+#include<wrl.h>
 class Mouse {
 
-	IDirectInputDevice8* mouse_ = nullptr;
+	Microsoft::WRL::ComPtr<IDirectInputDevice8> mouse_ = nullptr;
 	DIMOUSESTATE2 mouseState_{};
 	DIMOUSESTATE2 preMouseState_{};
 	int wheelDelta_ = 0;
 public:
 	static Mouse* GetInstance();
-	void Initialize(HWND hwnd, IDirectInput8* directInput);
+	void Initialize(HWND hwnd, Microsoft::WRL::ComPtr<IDirectInput8> directInput);
 	void Update();
 	void Finalize();
 	int GetMouseWheel()const { return wheelDelta_; }

@@ -6,8 +6,8 @@ Mouse* Mouse::GetInstance() {
 	return &instance;
 }
 
-void Mouse::Initialize(HWND hwnd,IDirectInput8* directInput) {
-	directInput->CreateDevice(GUID_SysMouse, &mouse_, nullptr);
+void Mouse::Initialize(HWND hwnd, Microsoft::WRL::ComPtr<IDirectInput8> directInput) {
+	directInput->CreateDevice(GUID_SysMouse, mouse_.GetAddressOf(), nullptr);
 
 	HRESULT hr = mouse_->SetDataFormat(&c_dfDIMouse2);
 	assert(SUCCEEDED(hr));
@@ -31,7 +31,7 @@ void Mouse::Update() {
 void Mouse::Finalize() {
 	if (mouse_) {
 		mouse_->Unacquire();
-		mouse_->Release();
+		mouse_.Reset();
 		mouse_ = nullptr;
 	}
 }

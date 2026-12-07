@@ -29,7 +29,7 @@ void Input::Finalize() {
 	GetKeyBoard()->Finalize();
 	GetMouse()->Finalize();
 	if (directInput_) {
-		directInput_->Release();
+		directInput_.Reset();
 		directInput_ = nullptr;
 	}
 

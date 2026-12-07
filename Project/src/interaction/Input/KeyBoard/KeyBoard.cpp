@@ -6,7 +6,7 @@ KeyBoard* KeyBoard::GetInstance() {
 	return &instance;
 }
 
-IDirectInput8* KeyBoard::Initialize(HWND hwnd, IDirectInput8* directInput) {
+Microsoft::WRL::ComPtr<IDirectInput8> KeyBoard::Initialize(HWND hwnd, Microsoft::WRL::ComPtr<IDirectInput8> directInput) {
 	DirectInput8Create(
 		GetModuleHandle(nullptr),
 		DIRECTINPUT_VERSION,

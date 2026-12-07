@@ -2,12 +2,13 @@
 #include <d3d12.h>
 #include<cstdint>
 #include <type_traits>
+#include<wrl.h>
 
 class DX12Mechanics {
 public:
-	static ID3D12Resource* CreateBufferResource(ID3D12Device* device, size_t sizeInBytes);
-	static ID3D12Resource* CreateBufferResource(ID3D12Device* device, size_t sizeInBytes,size_t alignment);
-	static ID3D12Resource* CreateDepthStencilTextureResource(ID3D12Device* device, int32_t width, int32_t height);
+	static Microsoft::WRL::ComPtr<ID3D12Resource> CreateBufferResource(ID3D12Device* device, size_t sizeInBytes);
+	static Microsoft::WRL::ComPtr<ID3D12Resource> CreateBufferResource(ID3D12Device* device, size_t sizeInBytes,size_t alignment);
+	static Microsoft::WRL::ComPtr<ID3D12Resource> CreateDepthStencilTextureResource(ID3D12Device* device, int32_t width, int32_t height);
 	template<typename T>
 	static D3D12_VERTEX_BUFFER_VIEW GenerateVertexBufferView(ID3D12Resource* vertexResource, size_t vertexCount) {
 		D3D12_VERTEX_BUFFER_VIEW vertexBufferView{};

@@ -28,27 +28,25 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 	managementCommand_.Initialize(managementDevice_.GetDevice());
 	managementSwapChain_.Initialize(kWindowWidth, kWindowHeight, managementCommand_.GetCommandQueue(), managementWindow_.GetHwnd(0), managementDXGIFactory_.GetDXGIFactory());
 	managementViewPort_.Initialize(managementDevice_.GetDevice(), kWindowWidth, kWindowHeight);
-	managementDescriptHeap_.Initialize(managementDevice_.GetDevice(), managementSwapChain_.GetSwapChain(),managementViewPort_.GetDepthStencilResource());
+	managementDescriptHeap_.Initialize(managementDevice_.GetDevice(),managementViewPort_.GetDepthStencilResource(),managementSwapChain_.GetSwapChainResources());
 #ifdef USE_IMGUI
 	mymGui_.Initialize(managementWindow_.GetHwnd(0), managementDevice_.GetDevice(),
 		managementSwapChain_.GetSwapChainDesc(), managementDescriptHeap_.GetRtvDesc(),
 		managementDescriptHeap_.GetSrvDescriptorHeap());
 #endif // USE_IMGUI
+	SrvSlot srv = managementDescriptHeap_.AllocateSrv(managementDevice_.GetDevice());
 	renderTexture_.Initialize(
 		managementDevice_.GetDevice(),
 		kWindowWidth,
 		kWindowHeight,
-		managementDescriptHeap_.GetRenderTextureRtvHandle(),
-		managementDescriptHeap_.GetRenderTextureSrvHandleCPU(),
-		managementDescriptHeap_.GetRenderTextureSrvHandleGPU());
-	loader_.Initialize(managementDevice_.GetDevice(),managementCommand_.GetCommandList(),managementCommand_.GetCommandQueue(),managementCommand_.GetCommandAllocator(),managementCommand_.GetFenceEvent(),managementCommand_.GetFenceValue(),managementCommand_.GetFence(),managementDescriptHeap_.GetSrvDescriptorHeap());
+		managementDescriptHeap_.GetRenderTextureRtvHandle(),srv.index);
+	loader_.Initialize(managementDevice_.GetDevice(),managementCommand_.GetCommandList(),managementCommand_.GetCommandQueue(),managementCommand_.GetCommandAllocator(),managementCommand_.GetFenceEvent(),managementCommand_.GetFenceValue(),managementCommand_.GetFence());
 	white1x1 = loader_.Texture().Load("white1x1.png");
 
 	managementLighting_.Initialize(managementDevice_.GetDevice());
 	drawManager_.Initialize(managementDevice_.GetDevice());
 	drawManager_.SetPostDrawFunc([this]() {PostDraw(); });
 	framerate_.Initialize();
-	Particle3D::SetSrvHeap(managementDescriptHeap_.GetSrvDescriptorHeap());
 	pipelinecontainer_.Initialize(managementDevice_.GetDevice());
 	Particle3D::SetPipeline(&pipelinecontainer_.GetPartoclePipe());
 	std::random_device seedGenerator;
@@ -83,15 +81,11 @@ void EmpSystems::SetWindowSize(unsigned int index, int windowWidth, int windowHe
 void EmpSystems::Begin() {
 	Input::GetInstance()->InputAllUpdate();
 	ResizeWindow();
-	ID3D12Resource* resources[] = {
-	managementDescriptHeap_.GetSwapChainResources(0),
-	managementDescriptHeap_.GetSwapChainResources(1)
-	};
 	drawManager_.ResetUsedCount();
 	managementCommand_.LoadCommand(
 		managementSwapChain_.GetSwapChain(), 
 		managementDescriptHeap_.GetRtvHandles(),
-		resources,
+		managementSwapChain_.GetSwapChainResources(),
 		managementDescriptHeap_.GetDsvDescriptorHeap());
 
 #ifdef USE_IMGUI
@@ -111,7 +105,7 @@ void EmpSystems::End() {
 
 	UINT backBufferIndex = managementSwapChain_.GetSwapChain()->GetCurrentBackBufferIndex();
 	managementCommand_.SetRenderTarget(
-		managementDescriptHeap_.GetRtvHandles(backBufferIndex),
+		managementDescriptHeap_.GetRtvHandles()[backBufferIndex],
 		managementDescriptHeap_.GetDsvHandle());
 	ImGuiViewport* viewport = ImGui::GetMainViewport();
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
@@ -151,6 +145,8 @@ void EmpSystems::Release() {
 	managementDXGIFactory_.Release();
 	managementDebug_.Release();
 	managementWindow_.Release();
+	pipelinecontainer_.Release();
+	renderTexture_.Release();
 }
 
 
@@ -217,11 +213,36 @@ void EmpSystems::ResizeWindow() {
 
 	managementCommand_.WaitForGPU();
 
-	managementDescriptHeap_.ReleaseSwapChainBuffers();
+	managementSwapChain_.ReleaseSwapChainBuffers();
 	managementSwapChain_.Resize(width, height);
-	managementDescriptHeap_.RecreateSwapChainBuffers(managementDevice_.GetDevice(),managementSwapChain_.GetSwapChain());
+	managementSwapChain_.PullTheSwapChain();
+	managementDescriptHeap_.RecreateRTV(managementDevice_.GetDevice(), managementSwapChain_.GetSwapChainResources());
 	managementViewPort_.Resize(managementDevice_.GetDevice(), width, height);
 	managementDescriptHeap_.UpdateDsv(managementDevice_.GetDevice(),managementViewPort_.GetDepthStencilResource());
 	renderTexture_.Resize(managementDevice_.GetDevice(), width, height);
 
+}
+
+SrvSlot EmpSystems::GetHeapId() {
+	if (managementDescriptHeap_.GetGrowUp()) {
+		managementCommand_.WaitForGPU();
+
+#ifdef USE_IMGUI
+		mymGui_.ShutDownD12();
+#endif
+
+		managementDescriptHeap_.GrowSRVHeap(
+			managementDevice_.GetDevice());
+
+#ifdef USE_IMGUI
+		mymGui_.InitialD12(
+			managementDevice_.GetDevice(),
+			managementSwapChain_.GetSwapChainDesc(),
+			managementDescriptHeap_.GetRtvDesc(),
+			managementDescriptHeap_.GetSrvDescriptorHeap());
+#endif
+	}
+
+	return managementDescriptHeap_.AllocateSrv(
+		managementDevice_.GetDevice());
 }

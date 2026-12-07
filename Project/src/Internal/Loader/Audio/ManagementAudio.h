@@ -3,19 +3,37 @@
 #include<wrl.h>
 #include<windows.h>
 #include"DataModel/SoundData.h"
+#include<vector>
+#include<string>
+
+struct VoicesMast {
+	IXAudio2MasteringVoice* mastervoice = nullptr;
+
+	void deleter() {
+		mastervoice->DestroyVoice();
+	}
+};
+
+struct VoicesMastSorce {
+	IXAudio2SourceVoice* pSourceVoice = nullptr;
+
+	void deleter() {
+		pSourceVoice->DestroyVoice();
+	}
+};
 
 class ManagementAudio{
 	Microsoft::WRL::ComPtr<IXAudio2>xAudio2;
-	IXAudio2MasteringVoice* mastervoice = nullptr;
+	VoicesMast voices_;
+	std::vector<SoundData> soundDatas_;
 
 public:
 	void Initialize();
+	int SoundLoadFile(const std::string& filename );
 
-	SoundData SoundLoadWave(const char* filename);
+	void SoundUnload(int soundData);
 
-	void SoundUnload(SoundData* soundData);
-
-	void SoundPlayWave(const SoundData& soundData);
+	void PlaySoundMine(const int& soundData);
 
 	void Release();
 };
