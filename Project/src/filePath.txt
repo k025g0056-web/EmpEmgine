@@ -8,3 +8,5 @@ Intraction/
 core/wrapper/
 Internal/ImGui
 #include"externals/imgui/imgui.h"
+#include"appObj/Field/Base/Field.h"
+#include"appObj/Field/talent/Wind/WindField.h"

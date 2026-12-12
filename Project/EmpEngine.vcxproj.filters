@@ -182,6 +182,10 @@
     <ClCompile Include="src\DataModel\Vector3.cpp">
       <Filter>Engine\DataModel\Vector\3</Filter>
     </ClCompile>
+    <ClCompile Include="src\appObj\Field\Base\Field.cpp" />
+    <ClCompile Include="src\appObj\Field\Manager\FieldManager.cpp" />
+    <ClCompile Include="src\appObj\Field\talent\Wind\WindField.cpp" />
+    <ClCompile Include="src\ColisionLib\ColisionLib.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -642,6 +646,11 @@
     <ClInclude Include="src\DataModel\VertexData.h">
       <Filter>Engine\DataModel</Filter>
     </ClInclude>
+    <ClInclude Include="src\appObj\Field\Base\Field.h" />
+    <ClInclude Include="src\DataModel\AABB.h" />
+    <ClInclude Include="src\appObj\Field\Manager\FieldManager.h" />
+    <ClInclude Include="src\appObj\Field\talent\Wind\WindField.h" />
+    <ClInclude Include="src\ColisionLib\ColisionLib.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">

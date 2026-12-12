@@ -1,6 +1,7 @@
 #include "Particle.h"
 #include "core/wrapper/EmpEngine.h"
 #include "externals/imgui/imgui.h"
+#include"ColisionLib/ColisionLib.h"
 
 void Particle::Initialize(int count,std::string name) {
 	count_ = count;
@@ -8,7 +9,7 @@ void Particle::Initialize(int count,std::string name) {
     name_ = name;
 }
 
-void Particle::Update() {
+void Particle::Update(const Field& field) {
     GUI();
 
     if (infenity) {
@@ -16,7 +17,7 @@ void Particle::Update() {
     }
 
     Erase();
-    PositionUpdate();
+    PositionUpdate(field);
 }
 
 void Particle::Draw(const int& model) {
@@ -52,10 +53,15 @@ void Particle::GeneParticle(int count) {
     }
 }
 
-void Particle::PositionUpdate() {
+void Particle::PositionUpdate(const Field& field) {
     for (int i = 0; i < particle_.size(); i++) {
         particle_[i].currentTime += EmpEngine::DeltaTime();
         particle_[i].color.w = 1.0f - particle_[i].currentTime / particle_[i].lifeTime;
+        if (ColisionLib::IsCollision(field.GetArea(), particle_[i].transform.translate)) {
+            field.Update(particle_[i].velocity, EmpEngine::DeltaTime());
+        }
+
+
         particle_[i].transform.translate += particle_[i].velocity * EmpEngine::DeltaTime();
         particle_[i].transform.rotate = SceneSystem::GetCamera()->GetCameraRotate();
     }
