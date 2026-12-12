@@ -10,6 +10,7 @@
 #include"DataModel/ModelData.h"
 #include"DataModel/SoundData.h"
 #include"DataModel/Vector2.h"
+#include"appObj/Field/Manager/FieldManager.h"
 
 class GameManager :public Scene {
 	int plane_{};
@@ -18,6 +19,7 @@ class GameManager :public Scene {
 	std::vector<Vector3> velo_{};
 	int parthicleCount = 10;
 	Particle particle_;
+	FieldManager fieldManager_;
 public:
 
 	void Initialize() override;

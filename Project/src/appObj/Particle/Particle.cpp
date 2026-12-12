@@ -9,7 +9,7 @@ void Particle::Initialize(int count,std::string name) {
     name_ = name;
 }
 
-void Particle::Update(const Field& field) {
+void Particle::Update(Field* field) {
     GUI();
 
     if (infenity) {
@@ -47,18 +47,18 @@ void Particle::GeneParticle(int count) {
         transform.scale = { 1.0f,1.0f,1.0f };
         transform.rotate = { 0.0f,0.0f,0.0f };
         transform.translate = Vector3{ distribution(EmpEngine::GetRandom()),distribution(EmpEngine::GetRandom()) ,distribution(EmpEngine::GetRandom()) } + emit_.transform.translate;
-        Vector3 velo = { distribution(EmpEngine::GetRandom()),distribution(EmpEngine::GetRandom()) ,distribution(EmpEngine::GetRandom()) };
+        Vector3 velo = {};
         Vector4 col= { distColor(EmpEngine::GetRandom()),distColor(EmpEngine::GetRandom()) ,distColor(EmpEngine::GetRandom()),1.0f };
         particle_.push_back({ transform ,velo,col,distTime(EmpEngine::GetRandom()),0.0f});
     }
 }
 
-void Particle::PositionUpdate(const Field& field) {
+void Particle::PositionUpdate(Field* field) {
     for (int i = 0; i < particle_.size(); i++) {
         particle_[i].currentTime += EmpEngine::DeltaTime();
         particle_[i].color.w = 1.0f - particle_[i].currentTime / particle_[i].lifeTime;
-        if (ColisionLib::IsCollision(field.GetArea(), particle_[i].transform.translate)) {
-            field.Update(particle_[i].velocity, EmpEngine::DeltaTime());
+        if (field && ColisionLib::IsCollision(field->GetArea(), particle_[i].transform.translate)) {
+            field->Update(particle_[i].velocity, EmpEngine::DeltaTime());
         }
 
 

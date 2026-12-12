@@ -1,7 +1,10 @@
 #include "FieldManager.h"
 
 void FieldManager::Initialize() {
-	wind_ = std::make_unique<WindField>(Vector3{ 15.0f,0.0f,0.0f }, AABB{ { -1.0f,-1.0f,-1.0f },{ 1.0f,1.0f,1.0f } });
+	wind_ = std::make_unique<WindField>();
+	wind_->Initialize(
+		Vector3{ 15.0f, 0.0f, 0.0f },
+		AABB{ { -1.0f, -1.0f, -1.0f },{ 1.0f, 1.0f, 1.0f } });
 }
 
 void FieldManager::ResetField(std::unique_ptr<Field>& field) {

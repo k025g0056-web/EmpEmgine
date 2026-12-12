@@ -5,9 +5,9 @@ class WindField :public Field{
 
 
 public:
-	void Initialize(Vec3 acceleration, AB area);
+	void Initialize(Vec3 acceleration, AB area) override;
 
-	void Update(Vector3& velocity, float deltaTime);
+	void Update(Vector3& velocity, float deltaTime)override;
 
 };
 

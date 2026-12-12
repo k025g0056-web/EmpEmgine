@@ -13,7 +13,7 @@ class Particle{
 	int count_ = 0;
 	std::string name_;
 	void GUI();
-	void PositionUpdate(const Field& field);
+	void PositionUpdate(Field* field);
 	void GeneParticle(int count);
 	void Erase();
 	void AllDelete();
@@ -22,7 +22,7 @@ class Particle{
 public:
 	void Initialize(int count, std::string name);
 
-	void Update(const Field& field);
+	void Update(Field* field = nullptr);
 
 	void Draw(const int& model);
 };

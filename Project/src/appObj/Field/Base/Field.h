@@ -10,9 +10,9 @@ protected:
 	AABB area_;
 
 public:
-	void Initialize(Vec3 acceleration,AB area);
+	virtual void Initialize(Vec3 acceleration,AB area);
 
-	void Update(Vector3& velocity,float deltaTime);
+	virtual void Update(Vector3& velocity,float deltaTime);
 
 	Vector3 GetAcceleration() const{ return acceleration_; }
 	AABB GetArea() const { return area_; }
