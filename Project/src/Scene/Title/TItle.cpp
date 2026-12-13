@@ -1,7 +1,7 @@
 #include"Title.h"
 #include"interaction/Input/Input.h"
 #include"Scene/wrapper/SceneSystem.h"
-#include "Scene/Manager/SceneManager.h"
+#include "DataModel/SceneName.h"
 #include "core/wrapper/EmpEngine.h"
 Title::Title() {}
 

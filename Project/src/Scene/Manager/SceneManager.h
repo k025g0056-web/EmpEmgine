@@ -3,14 +3,7 @@
 #include"Scene/Base/SceneBase.h"
 #include<memory>
 #include"appObj/Camera/Camera3d/Camera3d.h"
-
-enum class SceneName {
-	Title,
-	Play,
-	Clear,
-	over,
-	Max
-};
+#include"DataModel/SceneName.h"
 
 class SceneManager {
 	std::unique_ptr<Scene> scene_;
