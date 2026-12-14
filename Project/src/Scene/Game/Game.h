@@ -2,7 +2,6 @@
 #include"Scene/Base/SceneBase.h"
 #include<memory>//どうせ後々使うので入れておく
 #include<d3d12.h>
-#include"GameScene.h"
 #include"appObj/Camera/Controller/CameraController.h"
 #include"appObj/Particle/Particle.h"
 #include"DataModel/TransForm3d.h"
