@@ -6,28 +6,22 @@
 #include"externals/imgui/imgui.h"
 #include"Log/ManagementLog.h"
 
-std::unique_ptr<Scene> SceneFactory::CrateScene(SceneName scene) {
-	switch (scene) {
-	case SceneName::Title:
+std::unique_ptr<Scene> SceneFactory::CreateScene(const std::string& sceneName) {
+
+	if (sceneName== "Title") {
 		ManagementLog::Log("Title");
 		return std::make_unique<Title>();
-		break;
-	case SceneName::Play:
-		ManagementLog::Log("play");
+	}else if ("Play") {
+		ManagementLog::Log("Play");
 		return std::make_unique<GameManager>();
-		break;
-	case SceneName::Clear:
-		ManagementLog::Log("clear");
+	}else if ("Clear") {
+		ManagementLog::Log("Clear");
 		return std::make_unique<Clear>();
-		break;
-	case SceneName::over:
-		ManagementLog::Log("over");
+	}else if ("Over") {
+		ManagementLog::Log("Over");
 		return std::make_unique<Over>();
-		break;
-	default:
-		ManagementLog::Log("Scene null");
-		return nullptr;
-		break;
 	}
 
+	ManagementLog::Log("Scene null");
+	return nullptr;
 }

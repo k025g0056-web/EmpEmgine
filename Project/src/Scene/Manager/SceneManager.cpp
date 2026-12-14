@@ -14,11 +14,11 @@ SceneManager::SceneManager() {
 	camera_ = std::make_unique<Camera3d>();
 }
 
-void SceneManager::Initialize(int windowWidth, int windowHeight, SceneName scene) {
+void SceneManager::Initialize(int windowWidth, int windowHeight, const std::string& sceneName) {
 	windowWidth_ = windowWidth;
 	windowHeight_ = windowHeight;
 	camera_->Initialize();
-	BookingScene(scene);
+	BookingScene(sceneName);
 	SetScene();
 }
 
@@ -39,18 +39,16 @@ bool SceneManager::EndManagement() {
 	return (Input::GetInstance()->GetKeyBoard()->IsReleaseVk(MDK_ESCAPE));
 }
 
-void SceneManager::BookingScene(SceneName scene) {
-	if (scene<SceneName::Max&&scene>=SceneName::Title) {
-		next_ = scene;
-	}
+void SceneManager::BookingScene(const std::string& sceneName) {
+	next_ = sceneName;
 }
 
 void SceneManager::Gui() {
 #ifdef USE_IMGUI
 	ImGui::Begin("SceneChange");
 
-	if (ImGui::Combo("Scene", &sceneName_, table, 4)) {
-		BookingScene(static_cast<SceneName>(sceneName_));
+	if (ImGui::Combo("Scene", &sceneName_, table.data()->name, 4)) {
+		BookingScene(table[sceneName_].name);
 	}
 
 	ImGui::End();
@@ -63,11 +61,21 @@ void SceneManager::SetScene() {
 	}
 
 	now_ = next_;
-	sceneName_ = static_cast<int>(now_);
-	scene_ = SceneFactory::CrateScene(now_);
+	sceneName_ = TranslateName(now_);
+	scene_ = SceneFactory::CreateScene(now_);
 	scene_->SetWindowWidth(windowWidth_);
 	scene_->SetWindowHeight(windowHeight_);
 	scene_->Initialize();
 	EmpSystems::GetInstance()->RebindRenderTarget();
 	ManagementLog::Log("Online");
+}
+
+int SceneManager::TranslateName(std::string str) {
+	for (int i = 0; i < 4;i++) {
+		if (table[i].name==str.c_str()) {
+			return table[i].num;
+		}
+	}
+
+	return 0;
 }

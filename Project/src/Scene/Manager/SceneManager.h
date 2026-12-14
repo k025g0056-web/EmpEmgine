@@ -3,20 +3,24 @@
 #include"Scene/Base/SceneBase.h"
 #include<memory>
 #include"appObj/Camera/Camera3d/Camera3d.h"
-#include"DataModel/SceneName.h"
+#include<string>
 
 class SceneManager {
-	std::unique_ptr<Scene> scene_;
-	SceneName now_ = SceneName::Title;
-	SceneName next_ = SceneName::Max;
-	std::unique_ptr<Camera3d> camera_;
-	int sceneName_ = 1;
-	const char* table[4]{
-		"title",
-		"play",
-		"Clear",
-		"over"
+	struct Scenetable {
+		const char* name;
+		int num;
 	};
+	std::unique_ptr<Scene> scene_;
+	std::unique_ptr<Camera3d> camera_;
+	std::string now_;
+	std::string next_;
+	int sceneName_ = 1;
+	std::array<Scenetable, 4> table{ {
+		{ "Title", 0 },
+		{ "Play", 1 },
+		{ "Clear", 2 },
+		{ "Over", 3 }
+	} };
 
 	void Gui();
 
@@ -27,11 +31,12 @@ class SceneManager {
 
 	SceneManager();
 	~SceneManager() = default;
+	int TranslateName(std::string str);
 public:
 	
 	static SceneManager* GetInstance();
 
-	void Initialize(int windowWidth, int windowHeight,SceneName scene);
+	void Initialize(int windowWidth, int windowHeight,const std::string& sceneName);
 
 
 	bool EndManagement();
@@ -40,7 +45,7 @@ public:
 
 	void Draw();
 
-	void BookingScene(SceneName scene);
+	void BookingScene(const std::string& sceneName);
 
 	void SetScene();
 
