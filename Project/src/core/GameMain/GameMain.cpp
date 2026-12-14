@@ -2,11 +2,12 @@
 #include"Scene/Manager/SceneManager.h"
 #include"DataModel/SceneName.h"
 
+constexpr WindowConfig kWindowConfig{ 1280,720 };
 
-void GameMain::Initialize() {
-	windowWidth = 1280;
-	windowHeight = 720;
-	SceneManager::GetInstance()->Initialize(windowWidth, windowHeight,SceneName::Play);
+GameMain::GameMain():FrameWork(kWindowConfig){}
+
+void GameMain::Initialize(const WindowConfig& config) {
+	SceneManager::GetInstance()->Initialize(config.width,config.height,SceneName::Play);
 }
 
 void GameMain::Update() {

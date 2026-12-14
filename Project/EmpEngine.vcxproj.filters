@@ -656,6 +656,7 @@
     <ClInclude Include="src\core\FrameWork\FrameWork.h" />
     <ClInclude Include="src\core\GameMain\GameMain.h" />
     <ClInclude Include="src\DataModel\SceneName.h" />
+    <ClInclude Include="src\DataModel\WindowConfig.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">

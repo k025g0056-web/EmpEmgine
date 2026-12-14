@@ -290,6 +290,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="src\DataModel\Vector4.h" />
     <ClInclude Include="src\DataModel\Vertex42d.h" />
     <ClInclude Include="src\DataModel\VertexData.h" />
+    <ClInclude Include="src\DataModel\WindowConfig.h" />
     <ClInclude Include="src\Internal\PipelineContainer\PipelineContainer.h" />
     <ClInclude Include="src\Internal\PipeLineFactory\PipelineFactory.h" />
     <ClInclude Include="src\Internal\ShaderCompiler\ShaderCompiler.h" />

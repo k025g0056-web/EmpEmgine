@@ -5,7 +5,9 @@
 class GameMain :public FrameWork{
 
 public:
-	void Initialize()override;
+	GameMain();
+
+	void Initialize(const WindowConfig& config)override;
 	
 	void Update()override;
 
