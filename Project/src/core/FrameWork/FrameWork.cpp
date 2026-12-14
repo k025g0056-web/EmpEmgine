@@ -1,14 +1,9 @@
 #include "FrameWork.h"
 #include"core/internal/EmpSystems.h"
-void FrameWork::Initialize(int kWindowWidth, int kWindowHeight, SceneName scene) {
-	(void)scene;
-	EmpSystems::GetInstance()->Initialize(kWindowWidth, kWindowHeight);
-}
-
-
 void FrameWork::Run() {
 	//必ず最初に初期化する
-	Initialize(1280, 720,SceneName::Play);
+	EmpSystems::GetInstance()->Initialize(windowWidth, windowHeight);
+	Initialize();
 	//ゲームのメインループ
 	while (EmpSystems::GetInstance()->ProcessMessage() == 0) {
 		//フレームの開始

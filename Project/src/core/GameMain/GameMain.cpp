@@ -1,24 +1,23 @@
 #include "GameMain.h"
-#include"core/wrapper/EmpEngine.h"
 #include"Scene/Manager/SceneManager.h"
+#include"DataModel/SceneName.h"
 
-void GameMain::Initialize(int kWindowWidth, int kWindowHeight, SceneName scene) {
-	FrameWork::Initialize(kWindowWidth, kWindowHeight, scene);
-	SceneManager::GetInstance()->Initialize(kWindowWidth, kWindowHeight, scene);
+
+void GameMain::Initialize() {
+	windowWidth = 1280;
+	windowHeight = 720;
+	SceneManager::GetInstance()->Initialize(windowWidth, windowHeight,SceneName::Play);
 }
 
 void GameMain::Update() {
-	FrameWork::Update();
 	SceneManager::GetInstance()->Update();
 }
 
 void GameMain::Draw() {
-	FrameWork::Draw();
 	SceneManager::GetInstance()->Draw();
 }
 
 void GameMain::SetScene() {
-	FrameWork::SetScene();
 	SceneManager::GetInstance()->SetScene();
 }
 

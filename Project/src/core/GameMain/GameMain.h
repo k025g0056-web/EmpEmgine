@@ -4,9 +4,8 @@
 #include<Windows.h>
 class GameMain :public FrameWork{
 
-
 public:
-	void Initialize(int kWindowWidth, int kWindowHeight, SceneName scene)override;
+	void Initialize()override;
 	
 	void Update()override;
 
