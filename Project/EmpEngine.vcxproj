@@ -243,6 +243,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Scene\Base\SceneBase.cpp" />
     <ClCompile Include="src\Scene\Clear\Clear.cpp" />
+    <ClCompile Include="src\Scene\Factory\SceneFactory.cpp" />
     <ClCompile Include="src\Scene\Game\Game.cpp" />
     <ClCompile Include="src\Scene\Manager\SceneManager.cpp" />
     <ClCompile Include="src\Scene\Over\Over.cpp" />
@@ -335,6 +336,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="src\Log\ManagementLog.h" />
     <ClInclude Include="src\Scene\Base\SceneBase.h" />
     <ClInclude Include="src\Scene\Clear\Clear.h" />
+    <ClInclude Include="src\Scene\Factory\SceneFactory.h" />
     <ClInclude Include="src\Scene\Game\Game.h" />
     <ClInclude Include="src\Scene\Game\GameScene.h" />
     <ClInclude Include="src\Scene\Manager\SceneManager.h" />

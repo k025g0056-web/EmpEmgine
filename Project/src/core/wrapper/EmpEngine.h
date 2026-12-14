@@ -15,7 +15,6 @@ public:
 	static void DrawLight();
 	// EmpEngine 経由で呼べるようにするなの
 	static int GetWhite1x1();
-	static void RebindRenderTarget();
 	static float DeltaTime();
 	static std::mt19937& GetRandom();
 };

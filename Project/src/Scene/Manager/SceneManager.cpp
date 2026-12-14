@@ -1,13 +1,9 @@
 #include "SceneManager.h"
 #include"interaction/Input/Input.h"
-#include"Scene/Game/Game.h"
-#include"Scene/Title/Title.h"
-#include"Scene/Clear/Clear.h"
-#include"Scene/Over/Over.h"
-#include"Scene/wrapper/SceneSystem.h"
 #include"externals/imgui/imgui.h"
 #include"Log/ManagementLog.h"
-#include "core/wrapper/EmpEngine.h"
+#include"core/internal/EmpSystems.h"
+#include"Scene/Factory/SceneFactory.h"
 
 SceneManager* SceneManager::GetInstance() {
 	static SceneManager instance;
@@ -31,7 +27,7 @@ void SceneManager::Update() {
 	Gui();
 #endif
 	scene_->Update();
-	SceneSystem::GetCamera()->Update(windowWidth_, windowHeight_);
+	camera_->Update(windowWidth_, windowHeight_);
 }
 
 void SceneManager::Draw() {
@@ -68,30 +64,10 @@ void SceneManager::SetScene() {
 
 	now_ = next_;
 	sceneName_ = static_cast<int>(now_);
-	switch (now_) {
-	case SceneName::Title:
-		scene_ = std::make_unique<Title>();
-		ManagementLog::Log("Title");
-		break;
-	case SceneName::Play:
-		scene_ = std::make_unique<GameManager>();
-		ManagementLog::Log("play");
-		break;
-	case SceneName::Clear:
-		scene_ = std::make_unique<Clear>();
-		ManagementLog::Log("clear");
-		break;
-	case SceneName::over:
-		scene_ = std::make_unique<Over>();
-		ManagementLog::Log("over");
-		break;
-	default:
-		break;
-	}
-
+	SceneFactory::CrateScene(now_);
 	scene_->SetWindowWidth(windowWidth_);
 	scene_->SetWindowHeight(windowHeight_);
 	scene_->Initialize();
-	EmpEngine::RebindRenderTarget();
+	EmpSystems::GetInstance()->RebindRenderTarget();
 	ManagementLog::Log("Online");
 }

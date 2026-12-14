@@ -28,11 +28,6 @@ int EmpEngine::GetWhite1x1() {
 	return EmpSystems::GetInstance()->GetWhite1x1();
 }
 
-// EmpEngine.cpp に追加
-void EmpEngine::RebindRenderTarget() {
-	EmpSystems::GetInstance()->RebindRenderTarget();
-}
-
 float EmpEngine::DeltaTime() {
 	return EmpSystems::GetInstance()->DeltaTime();
 }
