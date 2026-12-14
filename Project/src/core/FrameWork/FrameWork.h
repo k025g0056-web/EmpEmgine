@@ -2,7 +2,6 @@
 #include"DataModel/SceneName.h"
 
 class FrameWork{
-protected:
 public:
 	virtual void Initialize(int kWindowWidth, int kWindowHeight, SceneName scene) = 0;
 	virtual void Update() = 0;
