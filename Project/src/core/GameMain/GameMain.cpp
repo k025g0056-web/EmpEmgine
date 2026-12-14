@@ -7,8 +7,7 @@ constexpr WindowConfig kWindowConfig{ 1280,720 };
 GameMain::GameMain():FrameWork(kWindowConfig){}
 
 void GameMain::Initialize(const WindowConfig& config) {
-	scenefactory_ = std::make_unique<SceneFactory>();
-	SceneManager::GetInstance()->SetSceneFactory(scenefactory_);
+	SceneManager::GetInstance()->SetSceneFactory(std::make_unique<SceneFactory>());
 	SceneManager::GetInstance()->Initialize(config.width,config.height,"Play");
 }
 

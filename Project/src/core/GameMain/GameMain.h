@@ -5,8 +5,6 @@
 #include"Scene/Abstract/AbstractSceneFactory.h"
 #include<memory>
 class GameMain :public FrameWork{
-	std::unique_ptr<AbstractSceneFactory> scenefactory_ = nullptr;
-
 public:
 	GameMain();
 
