@@ -1,37 +1,23 @@
 #pragma once
-#pragma once
 #include"Scene/Base/SceneBase.h"
 #include<memory>
 #include"appObj/Camera/Camera3d/Camera3d.h"
 #include<string>
+#include"Scene/Abstract/AbstractSceneFactory.h"
+
 
 class SceneManager {
-	struct Scenetable {
-		const char* name;
-		int num;
-	};
 	std::unique_ptr<Scene> scene_;
 	std::unique_ptr<Camera3d> camera_;
 	std::string now_;
 	std::string next_;
-	int sceneName_ = 1;
-	std::array<Scenetable, 4> table{ {
-		{ "Title", 0 },
-		{ "Play", 1 },
-		{ "Clear", 2 },
-		{ "Over", 3 }
-	} };
-
-	void Gui();
-
 	int windowWidth_ = 0;
 	int windowHeight_ = 0;
 	
-
+	std::unique_ptr<AbstractSceneFactory> scenefactory_ = nullptr;
 
 	SceneManager();
 	~SceneManager() = default;
-	int TranslateName(std::string str);
 public:
 	
 	static SceneManager* GetInstance();
@@ -53,6 +39,6 @@ public:
 	SceneManager& operator=(const SceneManager&) = delete;
 	void SetWidth(int width) { windowWidth_ = width; }
 	void SetHeight(int height) { windowHeight_ = height; }
-
+	void SetSceneFactory(std::unique_ptr<AbstractSceneFactory> scenefactory) { scenefactory_ = std::move(scenefactory);}
 	Camera3d* GetCamera() { return camera_.get(); }
 };

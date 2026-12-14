@@ -1,7 +1,7 @@
 #include"SceneSystem.h"
 #include "Scene/Manager/SceneManager.h"
 
-void SceneSystem::Set(SceneName name) {
+void SceneSystem::Set(const std::string& name) {
 	SceneManager::GetInstance()->BookingScene(name);
 }
 

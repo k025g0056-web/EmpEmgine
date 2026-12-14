@@ -3,25 +3,39 @@
 #include"Scene/Title/Title.h"
 #include"Scene/Clear/Clear.h"
 #include"Scene/Over/Over.h"
-#include"externals/imgui/imgui.h"
 #include"Log/ManagementLog.h"
+#include"externals/imgui/imgui.h"
+#include"Scene/wrapper/SceneSystem.h"
 
 std::unique_ptr<Scene> SceneFactory::CreateScene(const std::string& sceneName) {
 
-	if (sceneName== "Title") {
+	if (sceneName == "Title") {
 		ManagementLog::Log("Title");
 		return std::make_unique<Title>();
-	}else if ("Play") {
+	}else if (sceneName == "Play") {
 		ManagementLog::Log("Play");
 		return std::make_unique<GameManager>();
-	}else if ("Clear") {
+	}else if (sceneName == "Clear") {
 		ManagementLog::Log("Clear");
 		return std::make_unique<Clear>();
-	}else if ("Over") {
+	}else if (sceneName == "Over") {
 		ManagementLog::Log("Over");
 		return std::make_unique<Over>();
 	}
 
 	ManagementLog::Log("Scene null");
 	return nullptr;
+}
+
+void SceneFactory::Gui() {
+#ifdef USE_IMGUI
+	ImGui::Begin("SceneChange");
+
+	if (ImGui::Combo("Scene", &sceneName_, table.data()->name, 4)) {
+		SceneSystem::Set(table[sceneName_].name);
+	}
+
+	ImGui::End();
+#endif
+
 }
