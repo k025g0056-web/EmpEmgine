@@ -2,8 +2,6 @@
 #include"Scene/Base/SceneBase.h"
 #include"DataModel/ModelData.h"
 #include"DataModel/TransForm3d.h"
-enum class SceneName;
-
 
 class Title :public Scene {
 	ModelData model_;
