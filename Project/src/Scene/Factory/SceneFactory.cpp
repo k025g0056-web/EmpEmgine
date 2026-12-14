@@ -30,8 +30,17 @@ std::unique_ptr<Scene> SceneFactory::CreateScene(const std::string& sceneName) {
 void SceneFactory::Gui() {
 #ifdef USE_IMGUI
 	ImGui::Begin("SceneChange");
+	auto getter = [](void* data, int index) -> const char* {
+		const auto* scenes = static_cast<const Scenetable*>(data);
+		return scenes[index].name;
+		};
 
-	if (ImGui::Combo("Scene", &sceneName_, table.data()->name, 4)) {
+	if (ImGui::Combo(
+		"Scene",
+		&sceneName_,
+		getter,
+		table.data(),
+		static_cast<int>(table.size()))) {
 		SceneSystem::Set(table[sceneName_].name);
 	}
 
