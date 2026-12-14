@@ -2,27 +2,26 @@
 #include"core/wrapper/EmpEngine.h"
 #include"Scene/Manager/SceneManager.h"
 
-void GameMain::Run() {
-	//必ず最初に初期化する
-	FrameWork::Initialize(1280, 720, SceneName::Play);
-	//ゲームのメインループ
-	while (FrameWork::ProcessMessage() == 0) {
-		//フレームの開始
-		FrameWork::Begin();
+void GameMain::Initialize(int kWindowWidth, int kWindowHeight, SceneName scene) {
+	FrameWork::Initialize(kWindowWidth, kWindowHeight, scene);
+	SceneManager::GetInstance()->Initialize(kWindowWidth, kWindowHeight, scene);
+}
 
-		//ゲームのプロセス
-		FrameWork::Process();
+void GameMain::Update() {
+	FrameWork::Update();
+	SceneManager::GetInstance()->Update();
+}
 
-		//フレームの終了
-		FrameWork::End();
+void GameMain::Draw() {
+	FrameWork::Draw();
+	SceneManager::GetInstance()->Draw();
+}
 
-		//Escを押して終了
-		if (FrameWork::EndManagement()) {
-			break;
-		}
+void GameMain::SetScene() {
+	FrameWork::SetScene();
+	SceneManager::GetInstance()->SetScene();
+}
 
-	}
-
-	//インスタンスの解放
-	FrameWork::Finalize();
+bool GameMain::EndRequest() {
+	return SceneManager::GetInstance()->EndManagement();
 }

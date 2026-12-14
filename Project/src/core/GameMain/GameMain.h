@@ -6,7 +6,14 @@ class GameMain :public FrameWork{
 
 
 public:
-	void Run()override;
+	void Initialize(int kWindowWidth, int kWindowHeight, SceneName scene)override;
+	
+	void Update()override;
 
+	void Draw()override;
+
+	void SetScene()override;
+
+	bool EndRequest()override;
 };
 

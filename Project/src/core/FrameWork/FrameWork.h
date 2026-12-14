@@ -1,16 +1,15 @@
 #pragma once
 #include"DataModel/SceneName.h"
+
 class FrameWork{
 protected:
-	void Initialize(int kWindowWidth, int kWindowHeight, SceneName scene);
-	int ProcessMessage();
-	void Finalize();
-	void Begin();
-	void End();
-	bool EndManagement();
-	void Process();
-	void PostDraw();
-	public:
-	virtual void Run();
+public:
+	virtual void Initialize(int kWindowWidth, int kWindowHeight, SceneName scene) = 0;
+	virtual void Update() = 0;
+	virtual void Draw() = 0;
+	virtual void SetScene() = 0;
+	virtual bool EndRequest() = 0;
+	void Run();
+	virtual ~FrameWork() = default;
 };
 
