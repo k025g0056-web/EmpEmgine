@@ -64,7 +64,7 @@ void SceneManager::SetScene() {
 
 	now_ = next_;
 	sceneName_ = static_cast<int>(now_);
-	SceneFactory::CrateScene(now_);
+	scene_ = SceneFactory::CrateScene(now_);
 	scene_->SetWindowWidth(windowWidth_);
 	scene_->SetWindowHeight(windowHeight_);
 	scene_->Initialize();
