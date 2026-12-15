@@ -182,6 +182,7 @@ void Model::Draw(
     if (isTransformDirty_ || camera.IsDirty()) {
         for (size_t i = 0; i < modelData_.meshes.size();i++) {
             meshWvpData_[i]->WVP = modelData_.meshes[i].rootNode.localMatrix * camera.GetWvp(transform3d_);
+            meshWvpData_[i]->WorldInverseTranspose = Transpose(meshWvpData_[i]->WVP);
             meshWvpData_[i]->world = modelData_.meshes[i].rootNode.localMatrix * Affine(transform3d_);
             isTransformDirty_ = false;
         }
