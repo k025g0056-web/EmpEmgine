@@ -30,19 +30,23 @@ PixelShaderOutput main(VertexShaderOutput input){
     PixelShaderOutput output;
     float4 transformedUV = mul(float4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform);
     float4 textureColor = gtexture.Sample(gSampler, transformedUV.xy);
+	float3 normal = normalize(input.normal);
+	float3 toLight = normalize(-gDirectionalLight.direction);
 	float3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
-	float3 reflectLight = reflect(gDirectionalLight.direction, normalize(input.normal));
-	float RdotE = dot(reflectLight, toEye);
-	float specularPow = pow(saturate(RdotE), gMaterial.shininess);
+	float3 reflectedLight = reflect(-toLight, normal);
+	float NdotL = saturate(dot(normal, toLight));
+	float specularPow = 0.0f;
+	if (NdotL > 0.0f) {
+		specularPow = pow(saturate(dot(reflectedLight, toEye)), max(gMaterial.shininess, 1.0f));
+	}
     
     if (gMaterial.enableLighting){
-		float NdotL = dot(normalize(input.normal), -gDirectionalLight.direction);
-		float cos = pow(NdotL * 0.5f + 0.5f, 2.0f);
-		float3 diffuse =
-        gMaterial.color.rgb * textureColor.rgb * gDirectionalLight.color.rgb * cos * gDirectionalLight.intensity;
+		float3 albedo = gMaterial.color.rgb * textureColor.rgb;
+		float3 ambient = albedo * 0.1f;
+		float3 diffuse = albedo * gDirectionalLight.color.rgb * NdotL * gDirectionalLight.intensity;
 		float3 specular =
         gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float3(1.0f, 1.0f, 1.0f);
-		output.color.rgb = diffuse * specular;
+		output.color.rgb = ambient + diffuse + specular;
 		output.color.a = gMaterial.color.a * textureColor.a;
 	}else{
         output.color = gMaterial.color * textureColor;

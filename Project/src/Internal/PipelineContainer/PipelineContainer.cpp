@@ -18,8 +18,8 @@ void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 	desc.psPath = L"Object3D.PS.hlsl";
 
 	PipelineFactory::SetDefaultDesc(desc);
-	desc.inputElements.resize(desc.inputElements.size() + 1);
-	desc.inputElements[4] = { "POSITION",2,DXGI_FORMAT_R32G32_FLOAT };
+	desc.rootParam.push_back(
+		{ RootParam::Type::CBV, 2, D3D12_SHADER_VISIBILITY_PIXEL });
 	PipelineFactory::GenerateRootSignature(object, desc, device);
 	PipelineFactory::GeneratePSO(object, desc, shaderCompiler_, device);
 }

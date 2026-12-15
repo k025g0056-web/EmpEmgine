@@ -21,6 +21,7 @@ void Shape::GenerateMaterial(ID3D12Device* device,const Vector4& color,bool enab
 	materialData->enableLighting = enableLighting;
 
 	materialData->uvTransform = MakeIdentity4x4();
+	materialData->shininess = 32.0f;
 
 }
 

@@ -22,6 +22,7 @@
 #include"Internal/FrameRate/ManagementFrameRate.h"
 #include"internal/PipelineContainer/PipelineContainer.h"
 #include<random>
+#include<wrl.h>
 
 class EmpSystems {
 	void ResizeWindow();
@@ -66,6 +67,8 @@ private:
 	int white1x1{};
 	DrawManager drawManager_;
 	ManagementLighting managementLighting_;
+	Microsoft::WRL::ComPtr<ID3D12Resource> cameraResource_;
+	Vector4* cameraData_ = nullptr;
 	RenderTexture renderTexture_;
 	LoaderManager loader_;
 	ManagementFrameRate framerate_;

@@ -4,6 +4,7 @@
 #include"Scene/wrapper/SceneSystem.h"
 #include<cassert>
 #include"Interaction/Input/Input.h"
+#include"Internal/DX12Mechanics/DX12Mechanics.h"
 
 EmpSystems* EmpSystems::GetInstance() {
 	static EmpSystems instance;
@@ -24,6 +25,10 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 	managementDXGIFactory_.DecideAdapter();
 	Input::GetInstance()->Initialize(managementWindow_.GetHwnd(0));
 	managementDevice_.CreateDevice(managementDXGIFactory_.GetUseAdapter());
+	cameraResource_ = DX12Mechanics::CreateBufferResource(
+		managementDevice_.GetDevice(), sizeof(Vector4), 256);
+	cameraResource_->Map(0, nullptr, reinterpret_cast<void**>(&cameraData_));
+	*cameraData_ = { 0.0f, 0.0f, 0.0f, 1.0f };
 	managementDebug_.ErrorDetection(managementDevice_.GetDevice());
 	managementCommand_.Initialize(managementDevice_.GetDevice());
 	managementSwapChain_.Initialize(kWindowWidth, kWindowHeight, managementCommand_.GetCommandQueue(), managementWindow_.GetHwnd(0), managementDXGIFactory_.GetDXGIFactory());
@@ -135,6 +140,11 @@ void EmpSystems::Release() {
 	mymGui_.Release();
 	drawManager_.Release();
 	managementLighting_.Release();
+	if (cameraResource_) {
+		cameraResource_->Unmap(0, nullptr);
+		cameraResource_.Reset();
+		cameraData_ = nullptr;
+	}
 	loader_.Release();
 	managementViewPort_.Release();
 	managementDescriptHeap_.Release();
@@ -159,6 +169,12 @@ void EmpSystems::PostDraw() {
 
 	managementCommand_.SetDescriptorHeaps(managementDescriptHeap_.GetSrvDescriptorHeap());
 	managementLighting_.DrawCall(managementCommand_.GetCommandList());
+	const Vector3& cameraPosition = SceneSystem::GetCamera()->GetCameraPosition();
+	cameraData_->x = cameraPosition.x;
+	cameraData_->y = cameraPosition.y;
+	cameraData_->z = cameraPosition.z;
+	managementCommand_.GetCommandList()->SetGraphicsRootConstantBufferView(
+		4, cameraResource_->GetGPUVirtualAddress());
 }
 
 void EmpSystems::LightGUI() {
