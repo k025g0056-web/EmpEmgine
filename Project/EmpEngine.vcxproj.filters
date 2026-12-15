@@ -190,6 +190,7 @@
     <ClCompile Include="src\core\GameMain\GameMain.cpp" />
     <ClCompile Include="src\Scene\Factory\SceneFactory.cpp" />
     <ClCompile Include="src\Scene\Abstract\AbstractSceneFactory.cpp" />
+    <ClCompile Include="src\appObj\3DModels\I3DModels.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -658,6 +659,7 @@
     <ClInclude Include="src\Scene\Factory\SceneFactory.h" />
     <ClInclude Include="src\Scene\Abstract\AbstractSceneFactory.h" />
     <ClInclude Include="src\DataModel\SceneTable.h" />
+    <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">

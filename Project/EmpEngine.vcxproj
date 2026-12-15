@@ -184,6 +184,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\appObj\3DModels\I3DModels.cpp" />
     <ClCompile Include="src\Scene\Abstract\AbstractSceneFactory.cpp" />
     <ClCompile Include="src\ColisionLib\ColisionLib.cpp" />
     <ClCompile Include="externals\imgui\imgui.cpp" />
@@ -252,6 +253,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="src\Scene\wrapper\SceneSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
     <ClInclude Include="src\DataModel\SceneTable.h" />
     <ClInclude Include="src\Scene\Abstract\AbstractSceneFactory.h" />
     <ClInclude Include="src\ColisionLib\ColisionLib.h" />
