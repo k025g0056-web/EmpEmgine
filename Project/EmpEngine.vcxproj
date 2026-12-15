@@ -254,6 +254,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
+    <ClInclude Include="src\DataModel\CameraForGPU.h" />
     <ClInclude Include="src\DataModel\SceneTable.h" />
     <ClInclude Include="src\Scene\Abstract\AbstractSceneFactory.h" />
     <ClInclude Include="src\ColisionLib\ColisionLib.h" />

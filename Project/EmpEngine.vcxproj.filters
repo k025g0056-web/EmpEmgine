@@ -660,6 +660,7 @@
     <ClInclude Include="src\Scene\Abstract\AbstractSceneFactory.h" />
     <ClInclude Include="src\DataModel\SceneTable.h" />
     <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
+    <ClInclude Include="src\DataModel\CameraForGPU.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">
