@@ -20,6 +20,9 @@ void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 	PipelineFactory::SetDefaultDesc(desc);
 	desc.rootParam.push_back(
 		{ RootParam::Type::CBV, 2, D3D12_SHADER_VISIBILITY_PIXEL });
+	desc.rootParam.push_back(
+		{ RootParam::Type::CBV, 3, D3D12_SHADER_VISIBILITY_PIXEL });
+
 	PipelineFactory::GenerateRootSignature(object, desc, device);
 	PipelineFactory::GeneratePSO(object, desc, shaderCompiler_, device);
 }

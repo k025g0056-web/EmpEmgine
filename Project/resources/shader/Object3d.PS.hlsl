@@ -12,6 +12,12 @@ struct DirectionalLight{
     float intensity;//!<輝度
 };
 
+struct PointLight{
+	float4 color;
+	float3 position;
+	float intensity;
+};
+
 struct Camera{
 	float3 worldPosition;
 };
@@ -21,6 +27,7 @@ Texture2D<float4> gtexture : register(t0);
 SamplerState gSampler : register(s0);
 ConstantBuffer<DirectionalLight> gDirectionalLight : register(b1);
 ConstantBuffer<Camera> gCamera : register(b2);
+ConstantBuffer<PointLight> gPointLight : register(b3);
 
 struct PixelShaderOutput{
     float4 color : SV_Target0;
@@ -37,6 +44,7 @@ PixelShaderOutput main(VertexShaderOutput input){
 	float NdotL = saturate(dot(normal, toLight));
 	float3 halfVector = normalize(toLight + toEye);
 	float specularPow = 0.0f;
+	float3 pointLightDirection = normalize(input.worldPosition - gPointLight.position);
 	if (NdotL > 0.0f) {
 		specularPow = pow(saturate(dot(normal, halfVector)), max(gMaterial.shininess, 1.0f));
 	}
@@ -47,7 +55,7 @@ PixelShaderOutput main(VertexShaderOutput input){
 		float3 diffuse = albedo * gDirectionalLight.color.rgb * NdotL * gDirectionalLight.intensity;
 		float3 specular =
         gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float3(1.0f, 1.0f, 1.0f);
-		output.color.rgb = ambient + diffuse + specular;
+		output.color.rgb = ambient + diffuse + specular + gPointLight.color.rgb * gPointLight.intensity;
 		output.color.a = gMaterial.color.a * textureColor.a;
 	}else{
         output.color = gMaterial.color * textureColor;
