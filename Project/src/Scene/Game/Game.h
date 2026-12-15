@@ -1,24 +1,14 @@
 #pragma once
 #include"Scene/Base/SceneBase.h"
 #include<memory>//どうせ後々使うので入れておく
-#include<d3d12.h>
 #include"appObj/Camera/Controller/CameraController.h"
-#include"appObj/Particle/Particle.h"
-#include"DataModel/TransForm3d.h"
-#include"DataModel/Vector4.h"
-#include"DataModel/ModelData.h"
-#include"DataModel/SoundData.h"
-#include"DataModel/Vector2.h"
-#include"appObj/Field/Manager/FieldManager.h"
+#include"appObj/3DModels/I3DModels.h"
 
 class GameManager :public Scene {
 	int plane_{};
 	int myCharactorHandle_;
-	std::vector<Transform3d> transform_{};
-	std::vector<Vector3> velo_{};
-	int parthicleCount = 10;
-	Particle particle_;
-	FieldManager fieldManager_;
+	std::unique_ptr<I3DModels>models_;
+	
 public:
 
 	void Initialize() override;
