@@ -35,10 +35,10 @@ PixelShaderOutput main(VertexShaderOutput input){
 	float3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
 	float3 reflectedLight = reflect(-toLight, normal);
 	float NdotL = saturate(dot(normal, toLight));
-	float3 halfVector = normalize(-gDirectionalLight.direction + toEye);
+	float3 halfVector = normalize(toLight + toEye);
 	float specularPow = 0.0f;
 	if (NdotL > 0.0f) {
-		specularPow = pow(saturate(dot(reflectedLight, halfVector)), max(gMaterial.shininess, 1.0f));
+		specularPow = pow(saturate(dot(normal, halfVector)), max(gMaterial.shininess, 1.0f));
 	}
     
     if (gMaterial.enableLighting){
