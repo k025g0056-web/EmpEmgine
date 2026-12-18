@@ -30,7 +30,7 @@ void ManagementLighting::GUI() {
 
 	ImGui::Begin("point Light");
 	ImGui::SliderFloat4("color", &pointLightData_->color.x, 0.0f, 1.0f, "%.3f", 0);
-	ImGui::SliderFloat3("direction", &pointLightData_->position.x, -1.0f, 1.0f, "%.3f", 0);
+	ImGui::SliderFloat3("position", &pointLightData_->position.x, -1000.0f, 1000.0f, "%.3f", 0);
 	ImGui::SliderFloat("intensity", &pointLightData_->intensity, 0.0f, 1.0f, "%.3f", 0);
 	ImGui::End();
 #endif // USE_IMGUI
