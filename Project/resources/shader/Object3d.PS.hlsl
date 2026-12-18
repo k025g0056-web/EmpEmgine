@@ -46,7 +46,6 @@ PixelShaderOutput main(VertexShaderOutput input)
 	float3 normal = normalize(input.normal);
 	float3 toLight = normalize(-gDirectionalLight.direction);
 	float3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
-	float3 reflectedLight = reflect(-toLight, normal);
 	float NdotL = saturate(dot(normal, toLight));
 	float3 halfVector = normalize(toLight + toEye);
 	float specularPow = 0.0f;
