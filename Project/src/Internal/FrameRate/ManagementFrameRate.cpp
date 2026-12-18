@@ -3,10 +3,14 @@
 #include"externals/imgui/imgui.h"
 #include <thread>
 #include<algorithm>
+#include"core/wrapper/EmpEngine.h"
 
 void ManagementFrameRate::Initialize() {
 	//現在の時間を真っ先に記録しておく
 	reference_ = std::chrono::steady_clock::now();
+	if (!EmpEngine::Data().Load().json(gameSpeed_,"Settings","GameSpeed")) {
+		gameSpeed_ = 1.0f;
+	}
 }
 
 void ManagementFrameRate::Update() {
@@ -49,8 +53,14 @@ void ManagementFrameRate::GUI() {
 		}
 	}
 
-	if (ImGui::SliderFloat("Game Speed",&gameSpeed_,-10.0f,10.f)) {
+	ImGui::SliderFloat("Game Speed", &gameSpeed_, -10.0f, 10.f);
 
+	if (ImGui::Button("reset")) {
+		gameSpeed_ = 1.0f;
+	}
+
+	if (ImGui::Button("Save")) {
+		EmpEngine::Data().Save().json(gameSpeed_, "Settings", "GameSpeed");
 	}
 
 	ImGui::Text("preFPS: %.1f", ImGui::GetIO().Framerate);

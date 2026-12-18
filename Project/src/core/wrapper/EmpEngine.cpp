@@ -42,3 +42,7 @@ std::mt19937& EmpEngine::GetRandom() {
 Math EmpEngine::GetMath() {
 	return EmpSystems::GetInstance()->GetMath();
 }
+
+DataFile EmpEngine::Data() {
+	return EmpSystems::GetInstance()->Data();
+}

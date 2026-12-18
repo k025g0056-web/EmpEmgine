@@ -17,6 +17,7 @@
 #include"internal/PipelineContainer/PipelineContainer.h"
 #include<random>
 #include"interaction/Math/Math.h"
+#include"interaction/DataFile/DataFile.h"
 
 class EmpSystems {
 	void ResizeWindow();
@@ -46,6 +47,7 @@ public:
 	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUPtr(UINT index) { return managementDescriptHeap_.GetCPUPtr(index); }
 	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index) { return managementDescriptHeap_.GetGPUPtr(index); }
 	Math GetMath() { return math_; }
+	DataFile Data() { return dataFile_; }
 
 private:
 	//エンジンの変数
@@ -70,5 +72,6 @@ private:
 	PipelineContainer pipelinecontainer_;
 	std::mt19937 randomEngine_;
 	Math math_;
+	DataFile dataFile_;
 	//------------------------------------------------------//
 };

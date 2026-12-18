@@ -9,7 +9,7 @@ class ManagementFrameRate{
 	float FPSOffset = 5.0f;
 	bool isVsnc_ = true;
 	float deltaTime = 0.0f;
-	float gameSpeed_ = 1.0f;
+	float gameSpeed_;
 
 public:
 	bool GetIsVsnc() { return isVsnc_; }

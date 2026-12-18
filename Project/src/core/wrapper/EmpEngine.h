@@ -15,4 +15,5 @@ public:
 	static float DeltaTime();
 	static std::mt19937& GetRandom();
 	static Math GetMath();
+	static DataFile Data();
 };
