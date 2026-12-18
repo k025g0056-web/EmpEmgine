@@ -8,21 +8,15 @@
 #include"Internal/descriptorHeap/ManagementDescriptorHeap.h"
 #include"Internal/debug/ManagementDebug.h"
 #include"Internal/viewPort/ManagementViewPort.h"
-#include"appObj/Camera/Camera3d/Camera3d.h"
 #include"Internal/ImGui/mine/MymGui.h"
-#include"Internal/Loader/Texture/ManagementTexture.h"
-#include<string>
 #include"Interaction/Draw/Manager/DrawManager.h"
-#include"DataModel/Vector2.h"
 #include"appObj/Light/ManagementLighting.h"
-#include"Internal/Loader/Model/ManagementModel.h"
-#include"Internal/Loader/Audio/ManagementAudio.h"
 #include"Internal/ImGui/Render/RenderTexture.h"
 #include"Internal/Loader/Manager/LoaderManager.h"
 #include"Internal/FrameRate/ManagementFrameRate.h"
 #include"internal/PipelineContainer/PipelineContainer.h"
 #include<random>
-#include<wrl.h>
+#include"interaction/Math/Math.h"
 
 class EmpSystems {
 	void ResizeWindow();
@@ -51,6 +45,7 @@ public:
 	SrvSlot GetHeapId();
 	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUPtr(UINT index) { return managementDescriptHeap_.GetCPUPtr(index); }
 	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index) { return managementDescriptHeap_.GetGPUPtr(index); }
+	Math GetMath() { return math_; }
 
 private:
 	//エンジンの変数
@@ -74,5 +69,6 @@ private:
 	ManagementFrameRate framerate_;
 	PipelineContainer pipelinecontainer_;
 	std::mt19937 randomEngine_;
+	Math math_;
 	//------------------------------------------------------//
 };

@@ -49,6 +49,10 @@ void ManagementFrameRate::GUI() {
 		}
 	}
 
+	if (ImGui::SliderFloat("Game Speed",&gameSpeed_,-10.0f,10.f)) {
+
+	}
+
 	ImGui::Text("preFPS: %.1f", ImGui::GetIO().Framerate);
 	ImGui::DragFloat("Framerate", &maxFPS, 1.0f, 10.0f, 144.0f);
 	ImGui::DragFloat("FrameOffset", &FPSOffset, 1.0f, 1.0f, 10.0f);

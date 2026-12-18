@@ -1,0 +1,62 @@
+#include "Saver.h"
+#include<fstream>
+#include <filesystem>
+
+void Saver::txt(float param, const std::string& filepath, const std::string& id) {
+
+	std::filesystem::path path =
+		std::filesystem::path("resources/dataLake") / (filepath + ".txt");
+
+	//内容を保管するニダ
+	std::vector<std::string> lines;
+	std::ifstream input(path);
+	std::string line;
+	while (std::getline(input, line)) {
+		lines.push_back(line);
+	}
+
+	//この会ではつかわないので閉じるニダ
+	input.close();
+
+	//IDの検査をするニダ
+	bool find = false;
+	for (auto it = lines.begin(); it != lines.end();) {
+		const std::size_t separator = it->find(":");
+		if (separator == std::string::npos) {
+			++it;
+			continue;//区切りがないなら無視するニダ
+		}
+
+		const std::string saveId = it->substr(0, separator);
+
+		if (saveId == id) {
+			if (!find) {
+				*it = id + ":" + std::to_string(param);
+				find = true;
+				++it;
+			}else {
+				//2つ目以降は消すニダ
+				it = lines.erase(it);
+			}
+		}else {
+			++it;
+		}
+	}
+
+	if (!find) {
+		lines.push_back(id + ":" + std::to_string(param));
+	}
+
+	std::ofstream output(path, std::ios::trunc);
+
+	if (!output.is_open()) {
+		return;
+	}
+
+	for (const std::string& save : lines) {
+		output << save << '\n';
+	}
+
+}
+
+

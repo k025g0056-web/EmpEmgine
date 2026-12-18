@@ -1,4 +1,7 @@
 #include"EmpEngine.h"
+#include"Scene/Manager/SceneManager.h"
+
+
 void EmpEngine::SetWindowSize(unsigned int index,int windowWidth,int windowHeight) {
 	EmpSystems::GetInstance()->SetWindowSize(index, windowWidth, windowHeight);
 	SceneManager::GetInstance()->SetWidth(windowWidth);
@@ -34,4 +37,8 @@ float EmpEngine::DeltaTime() {
 
 std::mt19937& EmpEngine::GetRandom() {
 	return EmpSystems::GetInstance()->GetRandom();
+}
+
+Math EmpEngine::GetMath() {
+	return EmpSystems::GetInstance()->GetMath();
 }

@@ -1,9 +1,6 @@
 #pragma once
 #include"core/internal/EmpSystems.h"
-#include"DataModel/Vector3.h"
 #include"DataModel/Vector4.h"
-#include"Scene/Manager/SceneManager.h"
-#include"DataModel/ModelData.h"
 
 class EmpEngine {
 public:
@@ -17,4 +14,5 @@ public:
 	static int GetWhite1x1();
 	static float DeltaTime();
 	static std::mt19937& GetRandom();
+	static Math GetMath();
 };

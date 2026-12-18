@@ -9,6 +9,7 @@ class ManagementFrameRate{
 	float FPSOffset = 5.0f;
 	bool isVsnc_ = true;
 	float deltaTime = 0.0f;
+	float gameSpeed_ = 1.0f;
 
 public:
 	bool GetIsVsnc() { return isVsnc_; }
@@ -20,7 +21,7 @@ public:
 	//エンジンの進み具合で設定に切り替える
 	void GUI();
 
-	float GetDeltaTime() { return deltaTime; }
+	float GetDeltaTime() { return deltaTime*gameSpeed_; }
 };
 
 

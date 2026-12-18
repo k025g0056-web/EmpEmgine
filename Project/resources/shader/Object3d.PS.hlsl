@@ -44,13 +44,13 @@ PixelShaderOutput main(VertexShaderOutput input)
 	float4 transformedUV = mul(float4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform);
 	float4 textureColor = gtexture.Sample(gSampler, transformedUV.xy);
 	float3 normal = normalize(input.normal);
+	
 	float3 toLight = normalize(-gDirectionalLight.direction);
 	float3 toEye = normalize(gCamera.worldPosition - input.worldPosition);
 	float NdotL = saturate(dot(normal, toLight));
 	float3 halfVector = normalize(toLight + toEye);
 	float specularPow = 0.0f;
-	if (NdotL > 0.0f)
-	{
+	if (NdotL > 0.0f){
 		specularPow = pow(saturate(dot(normal, halfVector)), max(gMaterial.shininess, 1.0f));
 	}
     
@@ -62,55 +62,40 @@ PixelShaderOutput main(VertexShaderOutput input)
     1.0f / (1.0f + 0.1f * distanceToPointLight * distanceToPointLight);
 
 	float pointNdotL = saturate(dot(normal, pointLightDirection));
-    
-    
-    
-	if (gMaterial.enableLighting)
-	{
+	
+	if (gMaterial.enableLighting){
 		float3 albedo = gMaterial.color.rgb * textureColor.rgb;
 		float3 ambient = albedo * 0.1f;
 		float3 diffuse = albedo * gDirectionalLight.color.rgb * NdotL * gDirectionalLight.intensity;
-		float3 specular =
-        gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float3(1.0f, 1.0f, 1.0f);
+		float3 specular = gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float3(1.0f, 1.0f, 1.0f);
 		float3 pointHalfVector = normalize(pointLightDirection + toEye);
 		float pointSpecularPow = 0.0f;
 
-		if (pointNdotL > 0.0f)
-		{
-			pointSpecularPow = pow(
-        saturate(dot(normal, pointHalfVector)),
-        max(gMaterial.shininess, 1.0f));
+		if (pointNdotL > 0.0f){
+			pointSpecularPow = pow(saturate(dot(normal, pointHalfVector)),max(gMaterial.shininess, 1.0f));
 		}
 
-		float3 pointDiffuse =
-    albedo * gPointLight.color.rgb *
-    gPointLight.intensity * pointNdotL * attenuation;
+		float3 pointDiffuse = albedo * gPointLight.color.rgb * gPointLight.intensity * pointNdotL * attenuation;
 
-		float3 pointSpecular =
-    gPointLight.color.rgb *
-    gPointLight.intensity * pointSpecularPow * attenuation;
+		float3 pointSpecular = gPointLight.color.rgb * gPointLight.intensity * pointSpecularPow * attenuation;
         
 		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular;
 		output.color.a = gMaterial.color.a * textureColor.a;
-	}
-	else
-	{
+		
+	}else{
 		output.color = gMaterial.color * textureColor;
 		output.color.a = gMaterial.color.a * textureColor.a;
 	}
     
-	if (textureColor.a == 0.0)
-	{
+	if (textureColor.a == 0.0){
 		discard;
 	}
     
-	if (textureColor.a <= 0.5)
-	{
+	if (textureColor.a <= 0.5){
 		discard;
 	}
     
-	if (output.color.a == 0.0)
-	{
+	if (output.color.a == 0.0){
 		discard;
 	}
     

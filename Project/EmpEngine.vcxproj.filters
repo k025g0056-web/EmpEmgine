@@ -191,6 +191,10 @@
     <ClCompile Include="src\Scene\Factory\SceneFactory.cpp" />
     <ClCompile Include="src\Scene\Abstract\AbstractSceneFactory.cpp" />
     <ClCompile Include="src\appObj\3DModels\I3DModels.cpp" />
+    <ClCompile Include="src\interaction\Math\Math.cpp" />
+    <ClCompile Include="src\interaction\DataFile\DataFile.cpp" />
+    <ClCompile Include="src\interaction\DataFile\Load\Load.cpp" />
+    <ClCompile Include="src\interaction\DataFile\Save\Saver.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -662,6 +666,10 @@
     <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
     <ClInclude Include="src\DataModel\CameraForGPU.h" />
     <ClInclude Include="src\DataModel\PointLight.h" />
+    <ClInclude Include="src\interaction\Math\Math.h" />
+    <ClInclude Include="src\interaction\DataFile\DataFile.h" />
+    <ClInclude Include="src\interaction\DataFile\Load\Load.h" />
+    <ClInclude Include="src\interaction\DataFile\Save\Saver.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">
