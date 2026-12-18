@@ -17,13 +17,17 @@ void GameManager::Initialize() {
         SceneSystem::GetCamera()->GetCameraPosition(),
         SceneSystem::GetCamera()->GetCameraRotate());
     plane_ = EmpEngine::Resource().Model().LoadObjFile("monstarBall", "monstarBall.obj");
+    terrainModel_= EmpEngine::Resource().Model().LoadObjFile("terrain", "terrain.obj");
     myCharactorHandle_ = EmpEngine::Resource().Texture().Load("circle.png");
-    models_ = std::make_unique<I3DModels>();
-    models_->Initialize(plane_, "plane");
+    monsterBall = std::make_unique<I3DModels>();
+    monsterBall->Initialize(plane_, "plane");
+    terrain_ = std::make_unique<I3DModels>();
+    terrain_->Initialize(terrainModel_, "terrain");
 }
                        
 void GameManager::Update() {
-    models_->Update();
+    monsterBall->Update();
+    terrain_->Update();
    debugCamera_.Update();
     SceneSystem::GetCamera()->SetCameraPosition(debugCamera_.GetTranslate());
     SceneSystem::GetCamera()->SetCameraRotate(debugCamera_.GetRotate());
@@ -32,6 +36,7 @@ void GameManager::Update() {
 } 
 
 void GameManager::Draw() {
-    models_->Draw();
+    monsterBall->Draw();
+    terrain_->Draw();
     EmpEngine::DrawLight();
 }

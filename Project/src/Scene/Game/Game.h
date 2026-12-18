@@ -6,9 +6,10 @@
 
 class GameManager :public Scene {
 	int plane_{};
+	int terrainModel_{};
 	int myCharactorHandle_;
-	std::unique_ptr<I3DModels>models_;
-	
+	std::unique_ptr<I3DModels>monsterBall;
+	std::unique_ptr<I3DModels>terrain_;
 public:
 
 	void Initialize() override;
