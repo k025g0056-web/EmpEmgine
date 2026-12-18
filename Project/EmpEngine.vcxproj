@@ -303,7 +303,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="src\Internal\ShaderCompiler\ShaderCompiler.h" />
     <ClInclude Include="src\appObj\Camera\Camera3d\Camera3d.h" />
     <ClInclude Include="src\appObj\Camera\Controller\CameraController.h" />
-    <ClInclude Include="src\appObj\Light\DirectionalLight.h" />
+    <ClInclude Include="src\DataModel\DirectionalLight.h" />
     <ClInclude Include="src\appObj\Light\ManagementLighting.h" />
     <ClInclude Include="src\ClashHandler\CrashHandler.h" />
     <ClInclude Include="src\core\internal\EmpSystems.h" />

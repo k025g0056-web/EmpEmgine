@@ -474,7 +474,7 @@
     <ClInclude Include="src\appObj\Camera\Controller\CameraController.h">
       <Filter>Engine\AppObj\Camera\controller</Filter>
     </ClInclude>
-    <ClInclude Include="src\appObj\Light\DirectionalLight.h">
+    <ClInclude Include="src\DataModel\DirectionalLight.h">
       <Filter>Engine\AppObj\Light</Filter>
     </ClInclude>
     <ClInclude Include="src\appObj\Light\ManagementLighting.h">
