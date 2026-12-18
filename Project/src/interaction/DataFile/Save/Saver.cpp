@@ -1,8 +1,9 @@
 #include "Saver.h"
 #include<fstream>
 #include <filesystem>
+#include "externals/json/json.hpp"
 
-void Saver::txt(float param, const std::string& filepath, const std::string& id) {
+void Saver::txt(const float& param, const std::string& filepath, const std::string& id) {
 
 	std::filesystem::path path =
 		std::filesystem::path("resources/dataLake") / (filepath + ".txt");
@@ -59,4 +60,18 @@ void Saver::txt(float param, const std::string& filepath, const std::string& id)
 
 }
 
+void Saver::json(const float& param, const std::string& filepath, const std::string& id) {
+	nlohmann::json data;
+	data["name"] = id;
+	data["value"] = param;
 
+	std::filesystem::path path =
+		std::filesystem::path("resources/dataLake") / (filepath + ".json");
+
+	std::ofstream file(path);
+	if (!file.is_open()) {
+		return;
+	}
+
+	file << data.dump(4);
+}

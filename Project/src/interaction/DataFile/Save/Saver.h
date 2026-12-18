@@ -3,7 +3,7 @@
 class Saver{
 
 public:
-	void txt(float param, const std::string& filepath, const std::string& id);
-
+	void txt(const float& param, const std::string& filepath, const std::string& id);
+	void json(const float& param, const std::string& filepath, const std::string& id);
 };
 

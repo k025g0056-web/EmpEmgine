@@ -1,6 +1,7 @@
 #include "Load.h"
 #include<fstream>
 #include <filesystem>
+#include "externals/json/json.hpp"
 
 bool Loader::txt(float& param, const std::string& filepath, const std::string& id) {
 	std::filesystem::path path =
@@ -45,3 +46,32 @@ bool Loader::txt(float& param, const std::string& filepath, const std::string& i
 	return false;
 }
 
+bool Loader::json(float& param, const std::string& filepath, const std::string& id) {
+	auto path = std::filesystem::path("resources/dataLake")
+		/ (filepath + ".json");
+
+	std::ifstream input(path);
+	if (!input.is_open()) {
+		return false;
+	}
+
+	try {
+		nlohmann::json data;
+		input >> data;
+
+		if (!data.is_object() ||
+			!data.contains("name") ||
+			!data["name"].is_string() ||
+			data["name"] != id ||
+			!data.contains("value") ||
+			!data["value"].is_number()) {
+			return false;
+		}
+
+		param = data["value"].get<float>();
+	}catch (const nlohmann::json::exception&) {
+		return false;
+	}
+
+	return true;
+}
