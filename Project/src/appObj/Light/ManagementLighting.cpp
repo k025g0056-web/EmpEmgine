@@ -51,4 +51,10 @@ void ManagementLighting::Release() {
 		directionalLightResource_ = nullptr;
 		directionalLightData = nullptr;
 	}
+
+	if (pointLightResource_) {
+		pointLightResource_.Reset();
+		pointLightResource_ = nullptr;
+		pointLightData_ = nullptr;
+	}
 }
