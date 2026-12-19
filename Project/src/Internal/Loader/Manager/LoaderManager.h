@@ -18,10 +18,7 @@ public:
 	void Initialize(ID3D12Device* device,
 		ID3D12GraphicsCommandList* commandList,
 		ID3D12CommandQueue* commandQueue,
-		ID3D12CommandAllocator* commandAllocator,
-		HANDLE fenceEvent,
-		uint64_t fenceValue,
-		ID3D12Fence* fence);
+		ID3D12CommandAllocator* commandAllocator);
 	ManagementTexture& Texture() { return managementTexture_; }
 	ManagementAudio& Audio() { return managementAudio_; }
 	ManagementModel& Model() { return managementModel_; }

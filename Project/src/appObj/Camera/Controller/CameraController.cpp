@@ -9,6 +9,7 @@ void DebugCamera::Initialize() {
 	mouseY = 0;
 	preMouseX = 0;
 	preMouseY = 0;
+	InitialParam();
 }
 
 void DebugCamera::InitialParam() {
