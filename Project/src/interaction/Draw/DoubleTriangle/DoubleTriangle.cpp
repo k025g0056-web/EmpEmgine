@@ -7,6 +7,7 @@ void DoubleTriangle::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d
 		transform3d_ = transform;
 		wvpData->WVP = camera.GetWvp(transform3d_);
 		wvpData->world = Affine(transform3d_);
+		wvpData->WorldInverseTranspose = Transpose(Inverse(wvpData->world));
 		isTransformDirty_ = false;
 	}
 

@@ -15,9 +15,13 @@ void Sphere::Initialize(ID3D12Device* device) {
 
 void Sphere::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera,
 	const Transform3d& transform, const Vector4& color,int id) {
-	transform3d_ = transform;
-	wvpData->WVP = camera.GetWvp(transform3d_);
-	wvpData->world = Affine(transform3d_);
+	if (isTransformDirty_||camera.IsDirty()) {
+		transform3d_ = transform;
+		wvpData->WVP = camera.GetWvp(transform3d_);
+		wvpData->world = Affine(transform3d_);
+		wvpData->WorldInverseTranspose = Transpose(Inverse(wvpData->world));
+	}
+
 	SetColor(color);
 	uint32_t* indexData = nullptr;
 	VertexData* vertexData = nullptr;
