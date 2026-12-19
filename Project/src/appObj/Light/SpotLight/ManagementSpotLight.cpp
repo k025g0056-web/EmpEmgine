@@ -6,7 +6,7 @@
 
 void ManagementSpotLight::Initialize(ID3D12Device* device) {
 	spotLightResource_ =
-		DX12Mechanics::CreateBufferResource(device, sizeof(PointLight), 256);
+		DX12Mechanics::CreateBufferResource(device, sizeof(SpotLight), 256);
 
 	spotLightResource_->Map(
 		0, nullptr, reinterpret_cast<void**>(&spotLightData_));
@@ -38,11 +38,11 @@ void ManagementSpotLight::InitialParam() {
 		spotLightData_->decay = 0.0f;
 	}
 
-	if (!EmpEngine::Data().Load().json(spotLightData_->cosAngle,"Light","spotLight/cosAngle")) {
+	if (!EmpEngine::Data().Load().json(spotLightData_->cosAngle,"Light","SpotLight/cosAngle")) {
 		spotLightData_->cosAngle = 0.0f;
 	}
 
-	if (!EmpEngine::Data().Load().json(spotLightData_->cosFallofset,"Light","spotLight/cosFallofSet")) {
+	if (!EmpEngine::Data().Load().json(spotLightData_->cosFallofset,"Light","SpotLight/cosFallofSet")) {
 		spotLightData_->cosFallofset = cosf(15.0f * std::numbers::pi_v<float> / 180.0f);
 	}
 }
@@ -137,13 +137,13 @@ void ManagementSpotLight::GUI() {
 	ImGui::Separator();
 	ImGui::DragFloat("cosFallofset", &spotLightData_->cosFallofset, 0.01f, -1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load cosFallofset")) {
-		if (!EmpEngine::Data().Load().json(spotLightData_->cosFallofset, "Light", "spotLight/cosFallofSet")) {
+		if (!EmpEngine::Data().Load().json(spotLightData_->cosFallofset, "Light", "SpotLight/cosFallofSet")) {
 			spotLightData_->cosFallofset = cosf(15.0f * std::numbers::pi_v<float> / 180.0f);
 		}
 	}
 
 	if (ImGui::Button("Save cosFallofset")) {
-		EmpEngine::Data().Save().json(spotLightData_->cosFallofset, "Light", "spotLight/cosFallofSet");
+		EmpEngine::Data().Save().json(spotLightData_->cosFallofset, "Light", "SpotLight/cosFallofSet");
 	}
 
 	ImGui::Separator();
