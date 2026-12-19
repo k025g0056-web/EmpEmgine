@@ -8,15 +8,26 @@
 #include"Scene/wrapper/SceneSystem.h"
 #include"Interaction/Draw/Particle/3D/Particle3D.h"
 #include <functional>
-
+#include<memory>
 
 class DrawManager {
+	struct ModelPool {
+		std::vector<std::unique_ptr<Model>> models;
+		size_t used = 0;
+	};
+
+	struct ParticlePool {
+		std::vector<std::unique_ptr<Particle3D>> particles;
+		size_t used = 0;
+	};
+
 	std::vector<Triangle>triangles_;
 	std::vector<DoubleTriangle>doubleTriangle_;
 	std::vector<Sprite>sprite_;
 	std::vector<Sphere>sphere_;
-	std::vector<Model>model_;
-	std::vector<Particle3D> particle3D_;
+	std::unordered_map<int, ModelPool> modelPools_;
+	std::unordered_map<int, ParticlePool> particlePools_;
+
 	template<typename T>
 	std::vector<T>& GetVector();
 
@@ -28,10 +39,12 @@ class DrawManager {
 	int usedDoubleTriangle_ = 0;
 	int usedSprite_ = 0;
 	int usedSphere_ = 0;
-	int usedModel_ = 0;
-	int useParticle3D_ = 0;
-
+	
 	std::function<void()> postDrawFunc_;
+	Model& GetModelSlot(int modelId);
+	Particle3D& GetParticleSlot(int modelId);
+	void ReleaseParticles();
+	void ReleaseModels();
 public:
 	void Initialize(ID3D12Device* device) { device_ = device; }
 
@@ -62,14 +75,8 @@ public:
 		Get<T>(idx).Draw(commandList_, *SceneSystem::GetCamera(), std::forward<Args>(args)...);
 	}
 
-	template<typename T,typename... Args>
-	void DrawModel(const int& modelData, Args&&... args) {
-		int idx = Add<T>(modelData);
-		if (postDrawFunc_) {
-			postDrawFunc_();
-		}
-		Get<T>(idx).Draw(commandList_, *SceneSystem::GetCamera(), std::forward<Args>(args)...);
-	}
+	void DrawModel(int modelId,const Transform3d& transform,const Vector4& color);
+	void DrawParticle(int modelId,const std::vector<Transform3d>& transforms,const std::vector<Vector4>& colors,int count);
 
 	template<typename T>
 	T& Get(int index) {
@@ -84,8 +91,6 @@ public:
 		usedDoubleTriangle_ = 0;
 		usedSprite_ = 0;
 		usedSphere_ = 0;
-		usedModel_ = 0;
-		useParticle3D_ = 0;
 	}
 }; 
 
@@ -93,12 +98,8 @@ template<> inline std::vector<Triangle>& DrawManager::GetVector<Triangle>() { re
 template<> inline std::vector<DoubleTriangle>& DrawManager::GetVector<DoubleTriangle>() { return doubleTriangle_; }
 template<> inline std::vector<Sprite>& DrawManager::GetVector<Sprite>() { return sprite_; }
 template<> inline std::vector<Sphere>& DrawManager::GetVector<Sphere>() { return sphere_; }
-template<> inline std::vector<Model>& DrawManager::GetVector<Model>() { return model_; }
-template<> inline std::vector<Particle3D>& DrawManager::GetVector<Particle3D>() { return particle3D_; }
 
 template<> inline int& DrawManager::UsedCount<Triangle>() { return usedTriangle_; }
 template<> inline int& DrawManager::UsedCount<DoubleTriangle>() { return usedDoubleTriangle_; }
 template<> inline int& DrawManager::UsedCount<Sprite>() { return usedSprite_; }
 template<> inline int& DrawManager::UsedCount<Sphere>() { return usedSphere_; }
-template<> inline int& DrawManager::UsedCount<Model>() { return usedModel_; }
-template<> inline int& DrawManager::UsedCount<Particle3D>() { return useParticle3D_; }

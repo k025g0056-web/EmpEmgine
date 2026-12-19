@@ -32,7 +32,7 @@ void I3DModels::Update() {
 }
 
 void I3DModels::Draw() {
-	EmpEngine::Draw().DrawModel<Model>(model_, transform_, color);
+	EmpEngine::Draw().DrawModel(model_, transform_, color);
 }
 
 void I3DModels::GUI() {
