@@ -14,11 +14,11 @@ void ManagementDirectionalLight::InitialParam() {
 		directionalLightData_->color = { 1.0f,1.0f, 1.0f, 1.0f };
 	}
 
-	if (!EmpEngine::Data().Load().json(directionalLightData_->direction, "Light", "Directional/position")) {
+	if (!EmpEngine::Data().Load().json(directionalLightData_->direction, "Light", "DirectionalLight/position")) {
 		directionalLightData_->direction = { 0.0f,-1.0f,0.0f };
 	}
 
-	if (!EmpEngine::Data().Load().json(directionalLightData_->intensity, "Light", "Directional/intensity")) {
+	if (!EmpEngine::Data().Load().json(directionalLightData_->intensity, "Light", "DirectionalLight/intensity")) {
 		directionalLightData_->intensity = 1.0f;
 	}
 }
@@ -36,31 +36,31 @@ void ManagementDirectionalLight::GUI() {
 	}
 
 	if (ImGui::Button("Save Color")) {
-		EmpEngine::Data().Save().json(directionalLightData_->color, "Light", "Directional/color");
+		EmpEngine::Data().Save().json(directionalLightData_->color, "Light", "DirectionalLight/color");
 	}
 
 	ImGui::Separator();
 	ImGui::DragFloat3("direction", &directionalLightData_->direction.x,0.01f ,-1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load direction")) {
-		if (!EmpEngine::Data().Load().json(directionalLightData_->direction, "Light", "Directional/position")) {
+		if (!EmpEngine::Data().Load().json(directionalLightData_->direction, "Light", "DirectionalLight/position")) {
 			directionalLightData_->direction = { 0.0f,-1.0f,0.0f };
 		}
 	}
 
 	if (ImGui::Button("Save direction")) {
-		EmpEngine::Data().Save().json(directionalLightData_->direction, "Light", "Directional/position");
+		EmpEngine::Data().Save().json(directionalLightData_->direction, "Light", "DirectionalLight/position");
 	}
 
 	ImGui::Separator();
 	ImGui::SliderFloat("intensity", &directionalLightData_->intensity, 0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load intensity")) {
-		if (!EmpEngine::Data().Load().json(directionalLightData_->intensity, "Light", "Directional/intensity")) {
+		if (!EmpEngine::Data().Load().json(directionalLightData_->intensity, "Light", "DirectionalLight/intensity")) {
 			directionalLightData_->intensity = 1.0f;
 		}
 	}
 
 	if (ImGui::Button("Save intensity")) {
-		EmpEngine::Data().Save().json(directionalLightData_->intensity, "Light", "Directional/intensity");
+		EmpEngine::Data().Save().json(directionalLightData_->intensity, "Light", "DirectionalLight/intensity");
 	}
 
 

@@ -117,7 +117,7 @@ bool Loader::json(Vector4& param, const std::string& filepath, const std::string
 		float x = value.at("x").get<float>();
 		float y = value.at("y").get<float>();
 		float z = value.at("z").get<float>();
-		float w = value.at("z").get<float>();
+		float w = value.at("w").get<float>();
 
 		param.x = x;
 		param.y = y;

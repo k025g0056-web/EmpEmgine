@@ -48,6 +48,7 @@ void SceneManager::SetScene() {
 
 	now_ = next_;
 	scene_ = scenefactory_->CreateScene(now_);
+	assert(scene_ && "sceneないんご");
 	scene_->SetWindowWidth(windowWidth_);
 	scene_->SetWindowHeight(windowHeight_);
 	scene_->Initialize();
