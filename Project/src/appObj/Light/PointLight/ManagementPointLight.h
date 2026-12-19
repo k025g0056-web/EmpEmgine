@@ -8,7 +8,7 @@ class ManagementPointLight{
 	Microsoft::WRL::ComPtr<ID3D12Resource> pointLightResource_ = nullptr;
 	PointLight* pointLightData_ = nullptr;
 
-
+	void InitialParam();
 public:
 	void Initialize(ID3D12Device* device);
 	void DrawCall(ID3D12GraphicsCommandList* commandList);

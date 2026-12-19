@@ -1,0 +1,19 @@
+{
+    "Directional": {
+        "intensity": 0.0
+    },
+    "PointLight": {
+        "color": {
+            "w": 1.0,
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+        },
+        "intensity": 1.0,
+        "position": {
+            "x": 0.0,
+            "y": 32.303001403808594,
+            "z": -2.0
+        }
+    }
+}
