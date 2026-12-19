@@ -7,15 +7,11 @@
 #include"core/Internal/EmpSystems.h"
 
 void ManagementTexture::Initialize(ID3D12Device* device,ID3D12GraphicsCommandList* commandList,
-	ID3D12CommandQueue* commandQueue,ID3D12CommandAllocator* commandAllocator,HANDLE fenceEvent,
-	uint64_t fenceValue,ID3D12Fence* fence) {
+	ID3D12CommandQueue* commandQueue,ID3D12CommandAllocator* commandAllocator) {
 	device_ = device;
 	commandList_ = commandList;
 	commandQueue_ = commandQueue;
 	commandAllocator_ = commandAllocator;
-	fenceEvent_ = fenceEvent;
-	fence_ = fence;
-	fenceValue_ = fenceValue;
 }
 
 DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& filepath) {
@@ -170,16 +166,7 @@ int ManagementTexture::Load( const std::string& filePath) {
 
 	ID3D12CommandList* commandLists[] = { commandList_};
 	commandQueue_->ExecuteCommandLists(1, commandLists);
-	fenceValue_++;
-	//シグナルを送る
-	commandQueue_->Signal(fence_, fenceValue_);
-
-	if (fence_->GetCompletedValue() < fenceValue_) {
-		//指定したSignalにたどりついていないので、たどりつくまで待つようにイベントを設定する
-		fence_->SetEventOnCompletion(fenceValue_, fenceEvent_);
-		//イベントを待つ
-		WaitForSingleObject(fenceEvent_, INFINITE);
-	}
+	EmpSystems::GetInstance()->Signal();
 
 	//解放したり、コマンド積めるようにしたり
 	//----------------------------------------------//

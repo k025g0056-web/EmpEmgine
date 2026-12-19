@@ -19,10 +19,7 @@ public:
 	void Initialize(ID3D12Device* device,
 	ID3D12GraphicsCommandList* commandList,
 	ID3D12CommandQueue* commandQueue,
-	ID3D12CommandAllocator* commandAllocator,
-	HANDLE fenceEvent,
-	uint64_t fenceValue,
-	ID3D12Fence* fence);
+	ID3D12CommandAllocator* commandAllocator);
 	int Load(const std::string& filePath);
 	void Release();
 private:
@@ -30,10 +27,6 @@ private:
 	ID3D12GraphicsCommandList* commandList_ = nullptr;
 	ID3D12CommandQueue* commandQueue_ = nullptr;
 	ID3D12CommandAllocator* commandAllocator_ = nullptr;
-	HANDLE fenceEvent_{};
-	uint64_t fenceValue_{};
-	ID3D12Fence* fence_ = nullptr;
-	
 	D3D12_GPU_DESCRIPTOR_HANDLE GetHandle(int id)const;
 
 	void BuildResourceDesc(D3D12_RESOURCE_DESC& resourceDesc,const DirectX::TexMetadata& metadata);

@@ -48,6 +48,7 @@ public:
 	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index) { return managementDescriptHeap_.GetGPUPtr(index); }
 	Math GetMath() { return math_; }
 	DataFile Data() { return dataFile_; }
+	void Signal() { managementCommand_.WaitForGPU(); }
 
 private:
 	//エンジンの変数
