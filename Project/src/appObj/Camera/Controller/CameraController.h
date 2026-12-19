@@ -17,8 +17,10 @@ class DebugCamera {
 	Vector3 right{};
 	Vector3 forward{};
 	void RotateToMat();
+	void Gui();
+	void InitialParam();
 public:
-	void Initialize(Vector3 translate, Vector3 rotate);
+	void Initialize();
 	void Update();
 	Vector3 GetTranslate() { return translate_; }
 	Vector3 GetRotate() { return rotate_; }

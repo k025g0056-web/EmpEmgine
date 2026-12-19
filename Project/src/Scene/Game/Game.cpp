@@ -13,9 +13,7 @@ GameManager::GameManager() {
 }
 
 void GameManager::Initialize() {
-    debugCamera_.Initialize(
-        SceneSystem::GetCamera()->GetCameraPosition(),
-        SceneSystem::GetCamera()->GetCameraRotate());
+    debugCamera_.Initialize();
     plane_ = EmpEngine::Resource().Model().LoadObjFile("monstarBall", "monstarBall.obj");
     terrainModel_= EmpEngine::Resource().Model().LoadObjFile("terrain", "terrain.obj");
     myCharactorHandle_ = EmpEngine::Resource().Texture().Load("circle.png");

@@ -40,7 +40,7 @@ void I3DModels::GUI() {
 	ImGui::Begin(name_.c_str());
 
 	ImGui::Separator();
-	ImGui::DragFloat3("位置", &transform_.translate.x, 1.0f, -1000.0f, 1000.0f);
+	ImGui::DragFloat3("位置", &transform_.translate.x, 0.1f, -1000.0f, 1000.0f);
 	if (ImGui::Button("Load position")) {
 		if (!EmpEngine::Data().Load().json(transform_.translate, name_, "position")) {
 			transform_.translate = { 0.0f,0.0f,0.0f };
@@ -52,7 +52,7 @@ void I3DModels::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat3("大きさ", &transform_.scale.x, 1.0f, 0.1f, 1000.0f);
+	ImGui::DragFloat3("大きさ", &transform_.scale.x, 0.1f, 0.1f, 1000.0f);
 	if (ImGui::Button("Load scale")) {
 		if (!EmpEngine::Data().Load().json(transform_.scale, name_, "scale")) {
 			transform_.scale = { 1.0f,1.0f,1.0f };
@@ -64,7 +64,7 @@ void I3DModels::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat3("回転", &transform_.rotate.x, 1.0f, -1000.0f, 1000.0f);
+	ImGui::DragFloat3("回転", &transform_.rotate.x, 0.1f, -1000.0f, 1000.0f);
 	if (ImGui::Button("Load rotate")) {
 		if (!EmpEngine::Data().Load().json(transform_.rotate, name_, "rotate")) {
 			transform_.rotate = { 0.0f,0.0f,0.0f };

@@ -2,25 +2,27 @@
 #include"interaction/Input/Input.h"
 #include"DataModel/Matrix4x4.h"
 #include"externals/imgui/imgui.h"
+#include"core/wrapper/EmpEngine.h"
 
-
-void DebugCamera::Initialize(Vector3 translate, Vector3 rotate) {
-	translate_ = translate;
-	rotate_ = rotate;
-
+void DebugCamera::Initialize() {
 	mouseX = 0;
 	mouseY = 0;
 	preMouseX = 0;
 	preMouseY = 0;
 }
 
+void DebugCamera::InitialParam() {
+	if (!EmpEngine::Data().Load().json(translate_,"Camera","Debug/position")) {
+		translate_ = { 0.0f,0.0f,0.0f };
+	}
+
+	if (!EmpEngine::Data().Load().json(rotate_,"Camera","Debug/rotate")) {
+		rotate_ = { 0.0f,0.0f,0.0f };
+	}
+}
+
 void DebugCamera::Update() {
-#ifdef USE_IMGUI
-	ImGui::Begin("Camera");
-	ImGui::Text("FPS: %.1f", ImGui::GetIO().Framerate); // ★追加
-	ImGui::DragFloat3("cameraRotate", &rotate_.x, 0.01f, -10.0f, 10.0f, "%.3f", 0);
-	ImGui::End();
-#endif // USE_IMGUI
+	Gui();
 
 	RotateToMat();
 
@@ -74,4 +76,37 @@ void DebugCamera::RotateToMat() {
 		rotateMatrix.m[2][1],
 		rotateMatrix.m[2][2],
 	};
+}
+
+void DebugCamera::Gui() {
+#ifdef USE_IMGUI
+	ImGui::Begin("Camera");
+	
+	ImGui::Separator();
+	ImGui::DragFloat3("cameraPosition", &translate_.x, 0.01f, -1000.0f, 1000.0f, "%.3f", 0);
+	if (ImGui::Button("Load position")) {
+		if (!EmpEngine::Data().Load().json(translate_, "Camera", "Debug/position")) {
+			translate_ = { 0.0f,0.0f,0.0f };
+		}
+	}
+
+	if (ImGui::Button("Save position")) {
+		EmpEngine::Data().Save().json(translate_, "Camera", "Debug/position");
+	}
+
+	ImGui::Separator();
+	ImGui::DragFloat3("cameraRotate", &rotate_.x, 0.01f, -10.0f, 10.0f, "%.3f", 0);
+	if (ImGui::Button("Load rotate")) {
+		if (!EmpEngine::Data().Load().json(rotate_, "Camera", "Debug/rotate")) {
+			rotate_ = { 0.0f,0.0f,0.0f };
+		}
+	}
+
+	if (ImGui::Button("Save rotate")) {
+		EmpEngine::Data().Save().json(rotate_, "Camera", "Debug/rotate");
+	}
+
+	ImGui::Separator();
+	ImGui::End();
+#endif // USE_IMGUI
 }
