@@ -30,7 +30,7 @@ void ManagementPointLight::GUI() {
 #ifdef USE_IMGUI
 	ImGui::Begin("point Light");
 	ImGui::Separator();
-	ImGui::SliderFloat4("color", &pointLightData_->color.x, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat4("color", &pointLightData_->color.x, 0.01f,0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load Color")) {
 		if (!EmpEngine::Data().Load().json(pointLightData_->color, "Light", "PointLight/color")) {
 			pointLightData_->color = { 1, 1, 1, 1 };
@@ -42,7 +42,7 @@ void ManagementPointLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::SliderFloat3("position", &pointLightData_->position.x, -1000.0f, 1000.0f, "%.3f", 0);
+	ImGui::DragFloat3("position", &pointLightData_->position.x,0.01f, -1000.0f, 1000.0f, "%.3f", 0);
 	if (ImGui::Button("Load position")) {
 		if (!EmpEngine::Data().Load().json(pointLightData_->position, "Light", "PointLight/position")) {
 			pointLightData_->position = { 0, 2, -2 };
@@ -54,7 +54,7 @@ void ManagementPointLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::SliderFloat("intensity", &pointLightData_->intensity, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("intensity", &pointLightData_->intensity, 0.01f,0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load intensity")) {
 		if (!EmpEngine::Data().Load().json(pointLightData_->intensity, "Light", "PointLight/intensity")) {
 			pointLightData_->intensity = 1.0f;

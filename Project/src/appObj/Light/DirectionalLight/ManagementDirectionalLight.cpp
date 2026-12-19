@@ -40,7 +40,7 @@ void ManagementDirectionalLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::SliderFloat3("direction", &directionalLightData_->direction.x, -1.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat3("direction", &directionalLightData_->direction.x,0.01f ,-1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load direction")) {
 		if (!EmpEngine::Data().Load().json(directionalLightData_->direction, "Light", "Directional/position")) {
 			directionalLightData_->direction = { 0.0f,-1.0f,0.0f };
