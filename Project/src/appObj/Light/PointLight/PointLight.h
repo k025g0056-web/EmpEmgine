@@ -1,6 +1,6 @@
 #pragma once
-#include"Vector4.h"
-#include"Vector3.h"
+#include"DataModel/Vector4.h"
+#include"DataModel/Vector3.h"
 
 struct PointLight{
 	Vector4 color;

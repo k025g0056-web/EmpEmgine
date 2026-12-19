@@ -1,15 +1,13 @@
 #pragma once
-#include"DataModel/DirectionalLight.h"
-#include"DataModel/PointLight.h"
+#include"DirectionalLight/ManagementDirectionalLight.h"
+#include"PointLight/ManagementPointLight.h"
 #include<d3d12.h>
 #include<wrl.h>
 
 class ManagementLighting {
-	Microsoft::WRL::ComPtr<ID3D12Resource> directionalLightResource_=nullptr;
-	DirectionalLight* directionalLightData=nullptr;
-
-	Microsoft::WRL::ComPtr<ID3D12Resource> pointLightResource_ = nullptr;
-	PointLight* pointLightData_ = nullptr;
+	
+	Microsoft::WRL::ComPtr<ManagementDirectionalLight>direcionalLight_;
+	Microsoft::WRL::ComPtr<ManagementPointLight> pointLight_;
 
 public:
 	void Initialize(ID3D12Device* device);
@@ -17,5 +15,6 @@ public:
 	void GUI();
 	void Release();
 
-	Vector3 GetDirection() { return directionalLightData->direction; }
+	ManagementDirectionalLight* GetDirectionalLight() { return direcionalLight_.Get(); }
+	ManagementPointLight* GetPointLight() { return pointLight_.Get(); }
 };

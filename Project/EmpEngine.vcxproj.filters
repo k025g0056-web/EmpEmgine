@@ -195,6 +195,8 @@
     <ClCompile Include="src\interaction\DataFile\DataFile.cpp" />
     <ClCompile Include="src\interaction\DataFile\Load\Load.cpp" />
     <ClCompile Include="src\interaction\DataFile\Save\Saver.cpp" />
+    <ClCompile Include="src\appObj\Light\PointLight\ManagementPointLight.cpp" />
+    <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -478,7 +480,7 @@
     <ClInclude Include="src\appObj\Camera\Controller\CameraController.h">
       <Filter>Engine\AppObj\Camera\controller</Filter>
     </ClInclude>
-    <ClInclude Include="src\DataModel\DirectionalLight.h">
+    <ClInclude Include="src\appObj\Light\DirectionalLight\DirectionalLight.h">
       <Filter>Engine\AppObj\Light</Filter>
     </ClInclude>
     <ClInclude Include="src\appObj\Light\ManagementLighting.h">
@@ -665,11 +667,13 @@
     <ClInclude Include="src\DataModel\SceneTable.h" />
     <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
     <ClInclude Include="src\DataModel\CameraForGPU.h" />
-    <ClInclude Include="src\DataModel\PointLight.h" />
+    <ClInclude Include="src\appObj\Light\PointLight\PointLight.h" />
     <ClInclude Include="src\interaction\Math\Math.h" />
     <ClInclude Include="src\interaction\DataFile\DataFile.h" />
     <ClInclude Include="src\interaction\DataFile\Load\Load.h" />
     <ClInclude Include="src\interaction\DataFile\Save\Saver.h" />
+    <ClInclude Include="src\appObj\Light\PointLight\ManagementPointLight.h" />
+    <ClInclude Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">

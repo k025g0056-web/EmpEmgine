@@ -187,7 +187,7 @@ void EmpSystems::SetWindowColor(Vector4 color) {
 
 void EmpSystems::DrawLight() {   
 	drawManager_.Draw<Sphere>(
-		Transform3d{ {0.05f,0.05f,0.05f},{0.0f,0.0f,0.0f},managementLighting_.GetDirection() },
+		Transform3d{ {0.05f,0.05f,0.05f},{0.0f,0.0f,0.0f},managementLighting_.GetDirectionalLight()->GetDirection()},
 		Vector4{ 1.0f,1.0f,1.0f,1.0f }, white1x1);
 }
 
