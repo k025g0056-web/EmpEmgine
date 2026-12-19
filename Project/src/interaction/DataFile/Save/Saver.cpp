@@ -34,11 +34,13 @@ void Saver::txt(const float& param, const std::string& filepath, const std::stri
 				*it = id + ":" + std::to_string(param);
 				find = true;
 				++it;
-			}else {
+			}
+			else {
 				//2つ目以降は消すニダ
 				it = lines.erase(it);
 			}
-		}else {
+		}
+		else {
 			++it;
 		}
 	}
@@ -81,7 +83,7 @@ void Saver::SaveValue(const nlohmann::json& value,
 			}
 		}
 
-		data[nlohmann::json::json_pointer(id)] = value;
+		data[nlohmann::json::json_pointer("/" + id)] = value;
 
 		// 文字列化に成功してからファイルを開く
 		const std::string text = data.dump(4);
@@ -104,11 +106,22 @@ void Saver::json(const float& param, const std::string& filepath, const std::str
 	SaveValue(param, filepath, id);
 }
 
-void Saver::json(const Vector3& param,const std::string& filepath,const std::string& id) {
+void Saver::json(const Vector3& param, const std::string& filepath, const std::string& id) {
 	nlohmann::json value = {
 	  { "x", param.x },
 	  { "y", param.y },
 	  { "z", param.z }
+	};
+
+	SaveValue(value, filepath, id);
+}
+
+void Saver::json(const Vector4& param, const std::string& filepath, const std::string& id) {
+	nlohmann::json value = {
+	  { "x", param.x },
+	  { "y", param.y },
+	  { "z", param.z },
+	  { "w", param.w },
 	};
 
 	SaveValue(value, filepath, id);

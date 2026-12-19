@@ -58,7 +58,7 @@ bool Loader::LoadValue(nlohmann::json& value,const std::string& filepath,const s
 		nlohmann::json data;
 		input >> data;
 
-		auto key = nlohmann::json::json_pointer(id);
+		auto key = nlohmann::json::json_pointer("/"+id);
 
 		if (!data.contains(key)) {
 			return false;
@@ -98,6 +98,31 @@ bool Loader::json(Vector3& param, const std::string& filepath, const std::string
 		param.x = x;
 		param.y = y;
 		param.z = z;
+
+		return true;
+	}
+	catch (const nlohmann::json::exception&) {
+		return false;
+	}
+}
+
+bool Loader::json(Vector4& param, const std::string& filepath, const std::string& id) {
+	nlohmann::json value;
+
+	if (!LoadValue(value, filepath, id) || !value.is_object()) {
+		return false;
+	}
+
+	try {
+		float x = value.at("x").get<float>();
+		float y = value.at("y").get<float>();
+		float z = value.at("z").get<float>();
+		float w = value.at("z").get<float>();
+
+		param.x = x;
+		param.y = y;
+		param.z = z;
+		param.w = w;
 
 		return true;
 	}

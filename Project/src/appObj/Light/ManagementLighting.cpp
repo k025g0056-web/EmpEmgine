@@ -1,6 +1,9 @@
 #include"ManagementLighting.h"
 
 void ManagementLighting::Initialize(ID3D12Device* device) {
+	direcionalLight_ = std::make_unique<ManagementDirectionalLight>();
+	pointLight_ = std::make_unique<ManagementPointLight>();
+
 	direcionalLight_->Initialize(device);
 	pointLight_->Initialize(device);
 }

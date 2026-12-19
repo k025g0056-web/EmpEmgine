@@ -2,12 +2,12 @@
 #include"DirectionalLight/ManagementDirectionalLight.h"
 #include"PointLight/ManagementPointLight.h"
 #include<d3d12.h>
-#include<wrl.h>
+#include<memory>
 
 class ManagementLighting {
 	
-	Microsoft::WRL::ComPtr<ManagementDirectionalLight>direcionalLight_;
-	Microsoft::WRL::ComPtr<ManagementPointLight> pointLight_;
+	std::unique_ptr<ManagementDirectionalLight> direcionalLight_;
+	std::unique_ptr<ManagementPointLight> pointLight_;
 
 public:
 	void Initialize(ID3D12Device* device);
@@ -15,6 +15,6 @@ public:
 	void GUI();
 	void Release();
 
-	ManagementDirectionalLight* GetDirectionalLight() { return direcionalLight_.Get(); }
-	ManagementPointLight* GetPointLight() { return pointLight_.Get(); }
+	ManagementDirectionalLight* GetDirectionalLight() { return direcionalLight_.get(); }
+	ManagementPointLight* GetPointLight() { return pointLight_.get(); }
 };
