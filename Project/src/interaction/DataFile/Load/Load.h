@@ -1,8 +1,10 @@
 #pragma once
 #include<string>
 #include"DataModel/Vector3.h"
-class Loader{
+#include "externals/json/json.hpp"
 
+class Loader{
+	bool LoadValue(nlohmann::json& value, const std::string& filepath, const std::string& id);
 public:
 	bool txt(float& param, const std::string& filepath, const std::string& id);
 	bool json(float& param, const std::string& filepath, const std::string& id);

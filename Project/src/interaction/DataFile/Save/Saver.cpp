@@ -1,7 +1,6 @@
 #include "Saver.h"
 #include<fstream>
 #include <filesystem>
-#include "externals/json/json.hpp"
 
 void Saver::txt(const float& param, const std::string& filepath, const std::string& id) {
 
@@ -60,45 +59,57 @@ void Saver::txt(const float& param, const std::string& filepath, const std::stri
 
 }
 
-void Saver::json(const float& param, const std::string& filepath, const std::string& id) {
-	auto path = std::filesystem::path("resources/dataLake")
-		/ (filepath + ".json");
+void Saver::SaveValue(const nlohmann::json& value,
+	const std::string& filepath,
+	const std::string& id) {
+	try {
+		auto path = std::filesystem::path("resources/dataLake")
+			/ (filepath + ".json");
 
-	nlohmann::json data = nlohmann::json::object();
+		nlohmann::json data = nlohmann::json::object();
 
-	// 既存ファイルを読み込む
-	if (std::filesystem::exists(path)) {
-		std::ifstream input(path);
-		if (!input.is_open()) {
-			return;
-		}
+		if (std::filesystem::exists(path)) {
+			std::ifstream input(path);
+			if (!input.is_open()) {
+				return;
+			}
 
-		try {
 			input >> data;
+
+			if (!data.is_object()) {
+				return;
+			}
 		}
-		catch (const nlohmann::json::exception&) {
+
+		data[nlohmann::json::json_pointer(id)] = value;
+
+		// 文字列化に成功してからファイルを開く
+		const std::string text = data.dump(4);
+
+		std::ofstream file(path);
+		if (!file.is_open()) {
 			return;
 		}
 
-		if (!data.is_object()) {
-			return;
-		}
+		file << text;
 	}
-
-	// IDがあれば更新、なければ追加
-	data[nlohmann::json::json_pointer(id)] = param;
-
-	// 保存する
-	std::ofstream file(path);
-	if (!file.is_open()) {
+	catch (const nlohmann::json::exception&) {
 		return;
 	}
-
-	file << data.dump(4);
+	catch (const std::filesystem::filesystem_error&) {
+		return;
+	}
+}
+void Saver::json(const float& param, const std::string& filepath, const std::string& id) {
+	SaveValue(param, filepath, id);
 }
 
-void Saver::json(const Vector3& param, const std::string& filepath, const std::string& id) {
-	json(param.x, filepath, id + "/x");
-	json(param.y, filepath, id + "/y");
-	json(param.z, filepath, id + "/z");
+void Saver::json(const Vector3& param,const std::string& filepath,const std::string& id) {
+	nlohmann::json value = {
+	  { "x", param.x },
+	  { "y", param.y },
+	  { "z", param.z }
+	};
+
+	SaveValue(value, filepath, id);
 }

@@ -1,7 +1,6 @@
 #include "Load.h"
 #include<fstream>
 #include <filesystem>
-#include "externals/json/json.hpp"
 
 bool Loader::txt(float& param, const std::string& filepath, const std::string& id) {
 	std::filesystem::path path =
@@ -46,7 +45,7 @@ bool Loader::txt(float& param, const std::string& filepath, const std::string& i
 	return false;
 }
 
-bool Loader::json(float& param, const std::string& filepath, const std::string& id) {
+bool Loader::LoadValue(nlohmann::json& value,const std::string& filepath,const std::string& id) {
 	auto path = std::filesystem::path("resources/dataLake")
 		/ (filepath + ".json");
 
@@ -58,23 +57,51 @@ bool Loader::json(float& param, const std::string& filepath, const std::string& 
 	try {
 		nlohmann::json data;
 		input >> data;
+
 		auto key = nlohmann::json::json_pointer(id);
 
-		if (!data.contains(key) ||
-			!data.at(key).is_number()) {
+		if (!data.contains(key)) {
 			return false;
 		}
 
-		param = data.at(key).get<float>();
-	}catch (const nlohmann::json::exception&) {
+		value = data.at(key);
+		return true;
+	}
+	catch (const nlohmann::json::exception&) {
+		return false;
+	}
+}
+
+bool Loader::json(float& param,const std::string& filepath,const std::string& id) {
+	nlohmann::json value;
+
+	if (!LoadValue(value, filepath, id) || !value.is_number()) {
 		return false;
 	}
 
+	param = value.get<float>();
 	return true;
 }
 
 bool Loader::json(Vector3& param, const std::string& filepath, const std::string& id) {
-	json(param.x, filepath, id + "/x");
-	json(param.y, filepath, id + "/y");
-	json(param.z, filepath, id + "/z");
+	nlohmann::json value;
+
+	if (!LoadValue(value, filepath, id) || !value.is_object()) {
+		return false;
+	}
+
+	try {
+		float x = value.at("x").get<float>();
+		float y = value.at("y").get<float>();
+		float z = value.at("z").get<float>();
+
+		param.x = x;
+		param.y = y;
+		param.z = z;
+
+		return true;
+	}
+	catch (const nlohmann::json::exception&) {
+		return false;
+	}
 }
