@@ -24,6 +24,14 @@ void ManagementPointLight::InitialParam() {
 	if (!EmpEngine::Data().Load().json(pointLightData_->intensity,"Light","PointLight/intensity")) {
 		pointLightData_->intensity = 1.0f;
 	}
+
+	if (!EmpEngine::Data().Load().json(pointLightData_->radius,"Light","PointLight/radius")) {
+		pointLightData_->radius = 4.0f;
+	}
+
+	if (!EmpEngine::Data().Load().json(pointLightData_->decay, "Light", "PointLight/decay")) {
+		pointLightData_->decay = 0.0f;
+	}
 }
 
 void ManagementPointLight::GUI() {
@@ -63,6 +71,30 @@ void ManagementPointLight::GUI() {
 
 	if (ImGui::Button("Save intensity")) {
 		EmpEngine::Data().Save().json(pointLightData_->intensity, "Light", "PointLight/intensity");
+	}
+
+	ImGui::Separator();
+	ImGui::DragFloat("radius", &pointLightData_->radius, 0.01f, 0.0f, 100.0f, "%.3f", 0);
+	if (ImGui::Button("Load radius")) {
+		if (!EmpEngine::Data().Load().json(pointLightData_->radius, "Light", "PointLight/radius")) {
+			pointLightData_->radius = 4.0f;
+		}
+	}
+
+	if (ImGui::Button("Save radius")) {
+		EmpEngine::Data().Save().json(pointLightData_->radius, "Light", "PointLight/radius");
+	}
+
+	ImGui::Separator();
+	ImGui::DragFloat("decay", &pointLightData_->decay, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	if (ImGui::Button("Load decay")) {
+		if (!EmpEngine::Data().Load().json(pointLightData_->decay, "Light", "PointLight/decay")) {
+			pointLightData_->decay = 0.0f;
+		}
+	}
+
+	if (ImGui::Button("Save decay")) {
+		EmpEngine::Data().Save().json(pointLightData_->decay, "Light", "PointLight/decay");
 	}
 
 	ImGui::Separator();

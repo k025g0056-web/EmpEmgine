@@ -19,6 +19,8 @@ struct PointLight
 	float4 color;
 	float3 position;
 	float intensity;
+	float radius;
+	float decay;
 };
 
 struct Camera
@@ -58,8 +60,7 @@ PixelShaderOutput main(VertexShaderOutput input)
 	float distanceToPointLight = length(toPointLight);
 	float3 pointLightDirection = toPointLight / max(distanceToPointLight, 0.0001f);
 
-	float attenuation =
-    1.0f / (1.0f + 0.1f * distanceToPointLight * distanceToPointLight);
+	float attenuation = pow(saturate(-distanceToPointLight / gPointLight.radius + 1.0), gPointLight.decay);
 
 	float pointNdotL = saturate(dot(normal, pointLightDirection));
 	
