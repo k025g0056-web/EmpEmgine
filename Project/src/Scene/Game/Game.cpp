@@ -20,7 +20,7 @@ void GameManager::Initialize() {
     terrainModel_= EmpEngine::Resource().Model().LoadObjFile("terrain", "terrain.obj");
     myCharactorHandle_ = EmpEngine::Resource().Texture().Load("circle.png");
     monsterBall = std::make_unique<I3DModels>();
-    monsterBall->Initialize(plane_, "plane");
+    monsterBall->Initialize(plane_, "monsterBall");
     terrain_ = std::make_unique<I3DModels>();
     terrain_->Initialize(terrainModel_, "terrain");
 }

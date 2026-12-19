@@ -10,6 +10,7 @@ class I3DModels{
 	Vector4 color;
 
 	void GUI ();
+	void InitialParam();
 
 public:
 	void Initialize(const int& model,const std::string& name);
