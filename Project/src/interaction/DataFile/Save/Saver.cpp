@@ -61,17 +61,44 @@ void Saver::txt(const float& param, const std::string& filepath, const std::stri
 }
 
 void Saver::json(const float& param, const std::string& filepath, const std::string& id) {
-	nlohmann::json data;
-	data["name"] = id;
-	data["value"] = param;
+	auto path = std::filesystem::path("resources/dataLake")
+		/ (filepath + ".json");
 
-	std::filesystem::path path =
-		std::filesystem::path("resources/dataLake") / (filepath + ".json");
+	nlohmann::json data = nlohmann::json::object();
 
+	// 既存ファイルを読み込む
+	if (std::filesystem::exists(path)) {
+		std::ifstream input(path);
+		if (!input.is_open()) {
+			return;
+		}
+
+		try {
+			input >> data;
+		}
+		catch (const nlohmann::json::exception&) {
+			return;
+		}
+
+		if (!data.is_object()) {
+			return;
+		}
+	}
+
+	// IDがあれば更新、なければ追加
+	data[nlohmann::json::json_pointer(id)] = param;
+
+	// 保存する
 	std::ofstream file(path);
 	if (!file.is_open()) {
 		return;
 	}
 
 	file << data.dump(4);
+}
+
+void Saver::json(const Vector3& param, const std::string& filepath, const std::string& id) {
+	json(param.x, filepath, id + "/x");
+	json(param.y, filepath, id + "/y");
+	json(param.z, filepath, id + "/z");
 }

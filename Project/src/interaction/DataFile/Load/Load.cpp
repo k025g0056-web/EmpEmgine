@@ -58,20 +58,23 @@ bool Loader::json(float& param, const std::string& filepath, const std::string& 
 	try {
 		nlohmann::json data;
 		input >> data;
+		auto key = nlohmann::json::json_pointer(id);
 
-		if (!data.is_object() ||
-			!data.contains("name") ||
-			!data["name"].is_string() ||
-			data["name"] != id ||
-			!data.contains("value") ||
-			!data["value"].is_number()) {
+		if (!data.contains(key) ||
+			!data.at(key).is_number()) {
 			return false;
 		}
 
-		param = data["value"].get<float>();
+		param = data.at(key).get<float>();
 	}catch (const nlohmann::json::exception&) {
 		return false;
 	}
 
 	return true;
+}
+
+bool Loader::json(Vector3& param, const std::string& filepath, const std::string& id) {
+	json(param.x, filepath, id + "/x");
+	json(param.y, filepath, id + "/y");
+	json(param.z, filepath, id + "/z");
 }
