@@ -75,7 +75,7 @@ void ManagementSpotLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("intensity", &spotLightData_->intensity, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("intensity", &spotLightData_->intensity, 0.01f, 0.0f, 10.0f, "%.3f", 0);
 	if (ImGui::Button("Load intensity")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->intensity, "Light", "SpotLight/intensity")) {
 			spotLightData_->intensity = 1.0f;
@@ -87,7 +87,7 @@ void ManagementSpotLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat3("direction", &spotLightData_->direction.x, 0.01f, -1000.0f, 1000.0f, "%.3f", 0);
+	ImGui::DragFloat3("direction", &spotLightData_->direction.x, 0.01f, -1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load direction")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->direction, "Light", "SpotLight/direction")) {
 			spotLightData_->direction = { 0.0f, 0.0f, 0.0f };
@@ -111,7 +111,7 @@ void ManagementSpotLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("decay", &spotLightData_->decay, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("decay", &spotLightData_->decay, 0.01f, 0.0f, 10.0f, "%.3f", 0);
 	if (ImGui::Button("Load decay")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->decay, "Light", "SpotLight/decay")) {
 			spotLightData_->decay = 0.0f;
@@ -123,19 +123,19 @@ void ManagementSpotLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("cosAngle", &spotLightData_->cosAngle, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("cosAngle", &spotLightData_->cosAngle, 0.01f, -1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load cosAngle")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->cosAngle, "Light", "SpotLight/cosAngle")) {
 			spotLightData_->cosAngle = 0.0f;
 		}
 	}
-	
+
 	if (ImGui::Button("Save cosAngle")) {
 		EmpEngine::Data().Save().json(spotLightData_->cosAngle, "Light", "SpotLight/cosAngle");
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("cosFallofset", &spotLightData_->cosAngle, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("cosFallofset", &spotLightData_->cosFallofset, 0.01f, -1.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load cosFallofset")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->cosFallofset, "Light", "spotLight/cosFallofSet")) {
 			spotLightData_->cosFallofset = cosf(15.0f * std::numbers::pi_v<float> / 180.0f);
@@ -143,7 +143,7 @@ void ManagementSpotLight::GUI() {
 	}
 
 	if (ImGui::Button("Save cosFallofset")) {
-		EmpEngine::Data().Save().json(spotLightData_->cosAngle, "Light", "spotLight/cosFallofSet");
+		EmpEngine::Data().Save().json(spotLightData_->cosFallofset, "Light", "spotLight/cosFallofSet");
 	}
 
 	ImGui::Separator();

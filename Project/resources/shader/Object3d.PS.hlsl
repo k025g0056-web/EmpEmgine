@@ -31,7 +31,8 @@ PixelShaderOutput main(VertexShaderOutput input)
 	PixelShaderOutput output;
 	float4 transformedUV = mul(float4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform);
 	float4 textureColor = gtexture.Sample(gSampler, transformedUV.xy);
-	if (gMaterial.enableLighting){
+	if (gMaterial.enableLighting)
+	{
 		float3 normal = normalize(input.normal);
 	
 		float3 toLight = normalize(-gDirectionalLight.direction);
@@ -59,8 +60,9 @@ PixelShaderOutput main(VertexShaderOutput input)
 		float3 pointHalfVector = normalize(pointLightDirection + toEye);
 		float pointSpecularPow = 0.0f;
 
-		if (pointNdotL > 0.0f){
-			pointSpecularPow = pow(saturate(dot(normal, pointHalfVector)),max(gMaterial.shininess, 1.0f));
+		if (pointNdotL > 0.0f)
+		{
+			pointSpecularPow = pow(saturate(dot(normal, pointHalfVector)), max(gMaterial.shininess, 1.0f));
 		}
 
 		float3 baseLight = gPointLight.color.rgb * gPointLight.intensity * attenuation;
@@ -72,29 +74,34 @@ PixelShaderOutput main(VertexShaderOutput input)
 		float3 toSpot = gSpotLight.position - input.worldPosition;
 		float spotDist = length(toSpot);
 		float3 spotL = toSpot / max(spotDist, 0.0001f);
-		float3 spotDir = gSpotLight.direction /max(length(gSpotLight.direction), 0.0001f);
+		float3 spotDir = gSpotLight.direction / max(length(gSpotLight.direction), 0.0001f);
 		float cosTheta = dot(-spotL, spotDir);
-		float cone = saturate((cosTheta - gSpotLight.cosAngle) /max(1.0f - gSpotLight.cosAngle, 0.0001f));
+		float cone = saturate((cosTheta - gSpotLight.cosAngle) / max(1.0f - gSpotLight.cosAngle, 0.0001f));
 		float range = saturate(1.0f - spotDist / max(gSpotLight.distance, 0.0001f));
-		float falloff = range > 0.0f? pow(range, max(gSpotLight.decay, 0.0001f)): 0.0f;
-		float3 spotDiffuse = albedo * gSpotLight.color.rgb* gSpotLight.intensity * cone * falloff* saturate(dot(normal, spotL));
+		float falloff = saturate((cosTheta - gSpotLight.cosAngle) / max(gSpotLight.cosFallofSet - gSpotLight.cosAngle, 0.0001f));
+		float3 spotDiffuse = albedo * gSpotLight.color.rgb * gSpotLight.intensity * cone * falloff * saturate(dot(normal, spotL));
 		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
 		output.color.a = gMaterial.color.a * textureColor.a;
 		
-	}else{
+	}
+	else
+	{
 		output.color = gMaterial.color * textureColor;
 		output.color.a = gMaterial.color.a * textureColor.a;
 	}
     
-	if (textureColor.a == 0.0){
+	if (textureColor.a == 0.0)
+	{
 		discard;
 	}
     
-	if (textureColor.a <= 0.5){
+	if (textureColor.a <= 0.5)
+	{
 		discard;
 	}
     
-	if (output.color.a == 0.0){
+	if (output.color.a == 0.0)
+	{
 		discard;
 	}
     
