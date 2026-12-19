@@ -10,6 +10,7 @@ protected:
 	AABB area_;
 
 public:
+	~Field() = default;
 	virtual void Initialize(Vec3 acceleration,AB area);
 
 	virtual void Update(Vector3& velocity,float deltaTime);

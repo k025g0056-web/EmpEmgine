@@ -3,7 +3,7 @@
 void DoubleTriangle::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera, 
 	const Transform3d&transform,int id) {
 	ChangeTransform(transform);
-	if (isTransformDirty_) {
+	if (isTransformDirty_ || camera.IsDirty()) {
 		transform3d_ = transform;
 		wvpData->WVP = camera.GetWvp(transform3d_);
 		wvpData->world = Affine(transform3d_);

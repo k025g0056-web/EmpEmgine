@@ -37,7 +37,7 @@ void Triangle::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& came
 	const Transform3d& transform, const Vector3& v0, const Vector3& v1, const Vector3& v2, 
 	int id, const Vector4& color) {
 	ChangeTransform(transform);
-	if (isTransformDirty_) {
+	if (isTransformDirty_ || camera.IsDirty()) {
 		transform3d_ = transform;
 		wvpData->WVP = camera.GetWvp(transform3d_);
 		wvpData->world = Affine(transform3d_);
