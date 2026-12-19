@@ -33,6 +33,7 @@ void Shape::GenerateWvpResource(ID3D12Device * device) {
 	//単位行列を書き込む
 	wvpData->WVP = MakeIdentity4x4();
 	wvpData->world = MakeIdentity4x4();
+	wvpData->WorldInverseTranspose = MakeIdentity4x4();
 
 }
 

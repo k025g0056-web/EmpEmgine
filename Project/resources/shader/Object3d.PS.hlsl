@@ -75,10 +75,13 @@ PixelShaderOutput main(VertexShaderOutput input)
 			pointSpecularPow = pow(saturate(dot(normal, pointHalfVector)),max(gMaterial.shininess, 1.0f));
 		}
 
-		float3 pointDiffuse = albedo * gPointLight.color.rgb * gPointLight.intensity * pointNdotL * attenuation;
+		float3 baseLight = gPointLight.color.rgb * gPointLight.intensity * attenuation;
+		
+		float3 pointDiffuse = albedo * baseLight * pointNdotL;
 
-		float3 pointSpecular = gPointLight.color.rgb * gPointLight.intensity * pointSpecularPow * attenuation;
+		float3 pointSpecular = baseLight * pointSpecularPow;
         
+		
 		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular;
 		output.color.a = gMaterial.color.a * textureColor.a;
 		
