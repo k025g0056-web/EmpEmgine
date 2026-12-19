@@ -69,12 +69,16 @@ PixelShaderOutput main(VertexShaderOutput input)
 
 		float3 pointSpecular = baseLight * pointSpecularPow;
         
-		float3 spotLightDirectionSurface = normalize(input.worldPosition - gSpotLight.position);
-		float1 cosAngle = dot(spotLightDirectionSurface, gSpotLight.direction);
-		float1 falloffactor = saturate((cosAngle - gSpotLight.cosAngle) / (1.0f - gSpotLight.cosAngle));
-		float3 spotLightColor = gSpotLight.color.rgb * gSpotLight.intensity * attenuation * falloffactor;
-		
-		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular + spotLightColor;
+		float3 toSpot = gSpotLight.position - input.worldPosition;
+		float spotDist = length(toSpot);
+		float3 spotL = toSpot / max(spotDist, 0.0001f);
+		float3 spotDir = gSpotLight.direction /max(length(gSpotLight.direction), 0.0001f);
+		float cosTheta = dot(-spotL, spotDir);
+		float cone = saturate((cosTheta - gSpotLight.cosAngle) /max(1.0f - gSpotLight.cosAngle, 0.0001f));
+		float range = saturate(1.0f - spotDist / max(gSpotLight.distance, 0.0001f));
+		float falloff = range > 0.0f? pow(range, max(gSpotLight.decay, 0.0001f)): 0.0f;
+		float3 spotDiffuse = albedo * gSpotLight.color.rgb* gSpotLight.intensity * cone * falloff* saturate(dot(normal, spotL));
+		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
 		output.color.a = gMaterial.color.a * textureColor.a;
 		
 	}else{

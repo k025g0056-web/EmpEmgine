@@ -22,4 +22,5 @@ struct SpotLight{
 	float1 distance;
 	float1 decay;
 	float1 cosAngle;
+	float1 cosFallofSet
 };

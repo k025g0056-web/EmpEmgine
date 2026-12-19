@@ -10,5 +10,6 @@ struct SpotLight{
 	float distance;
 	float decay;
 	float cosAngle;
+	float cosFallofset;
 	float padding[2];
 };
