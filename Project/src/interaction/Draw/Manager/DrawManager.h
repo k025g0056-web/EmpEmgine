@@ -86,12 +86,7 @@ public:
 	void Release();
 	void SetCommandList(ID3D12GraphicsCommandList* commandList) { commandList_ = commandList; }
 
-	void ResetUsedCount() {
-		usedTriangle_ = 0;
-		usedDoubleTriangle_ = 0;
-		usedSprite_ = 0;
-		usedSphere_ = 0;
-	}
+	void ResetUsedCount();
 }; 
 
 template<> inline std::vector<Triangle>& DrawManager::GetVector<Triangle>() { return triangles_; }

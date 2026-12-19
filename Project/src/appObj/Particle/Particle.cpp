@@ -31,7 +31,7 @@ void Particle::Draw(const int& model) {
         colo.push_back(particle_[i].color);
 	}
 
-	EmpEngine::Draw().DrawModel(model, transform,colo, static_cast<int>(transform.size()));
+	EmpEngine::Draw().DrawParticle(model, transform,colo, static_cast<int>(transform.size()));
 }
 
 void Particle::GeneParticle(int count) {

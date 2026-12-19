@@ -1,5 +1,19 @@
 #include"DrawManager.h"
 
+void DrawManager::ResetUsedCount() {
+	usedTriangle_ = 0;
+	usedDoubleTriangle_ = 0;
+	usedSprite_ = 0;
+	usedSphere_ = 0;
+	for (auto& [id, pool] : modelPools_) {
+		pool.used = 0;
+	}
+
+	for (auto& [id, pool] : particlePools_) {
+		pool.used = 0;
+	}
+}
+
 void DrawManager::Clear() {
 	triangles_.clear();
 	doubleTriangle_.clear();
@@ -33,7 +47,8 @@ void DrawManager::Release() {
 		sph.Release();
 	}
 
-	
+	ReleaseModels();
+	ReleaseParticles();
 
 	Clear();
 }
