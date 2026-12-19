@@ -81,7 +81,7 @@ PixelShaderOutput main(VertexShaderOutput input)
 		float falloff = saturate((cosTheta - gSpotLight.cosAngle) / max(gSpotLight.cosFallofSet - gSpotLight.cosAngle, 0.0001f));
 		float distanceFalloff = range > 0.0f? pow(range, max(gSpotLight.decay, 0.0001f)): 0.0f;
 		float3 spotDiffuse = albedo * gSpotLight.color.rgb * gSpotLight.intensity * falloff * distanceFalloff* saturate(dot(normal, spotL));
-		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
+		output.color.rgb = diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
 		output.color.a = gMaterial.color.a * textureColor.a;
 		
 	}
