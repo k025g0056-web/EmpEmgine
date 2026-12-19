@@ -86,12 +86,12 @@ Model& DrawManager::GetModelSlot(int modelId) {
 	return *pool.models[pool.used++];
 }
 
-Particle3D& DrawManager::GetParticleSlot(int modelId) {
+Particle3D& DrawManager::GetParticleSlot(int modelId, int SpawnCount) {
 	auto& pool = particlePools_[modelId];
 
 	if (pool.used >= pool.particles.size()) {
 		auto model = std::make_unique<Particle3D>();
-		model->Initialize(device_, modelId);
+		model->Initialize(device_, modelId,SpawnCount);
 
 		pool.particles.push_back(std::move(model));
 	}
@@ -116,7 +116,7 @@ void DrawManager::DrawModel(
 }
 
 void DrawManager::DrawParticle(int modelId, const std::vector<Transform3d>& transforms, const std::vector<Vector4>& colors, int count) {
-	Particle3D& model = GetParticleSlot(modelId);
+	Particle3D& model = GetParticleSlot(modelId,count);
 
 	if (postDrawFunc_) {
 		postDrawFunc_();

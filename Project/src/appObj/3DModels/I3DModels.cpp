@@ -6,7 +6,7 @@
 void I3DModels::Initialize(const int& model, const std::string&name) {
 	model_ = model;
 	name_ = name;
-	color = { 1.0f,1.0f,1.0f,1.0f };
+	InitialParam();
 }
 
 void I3DModels::InitialParam() {

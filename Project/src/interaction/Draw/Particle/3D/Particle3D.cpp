@@ -6,12 +6,17 @@
 #include <algorithm>
 #include"core/internal/EmpSystems.h"
 
-void Particle3D::Initialize(ID3D12Device* device, const int& modelData) {
+void Particle3D::Initialize(ID3D12Device* device, const int& modelData, int SpawnCount) {
     Shape::Initialize(device, true);
     modelData_ = ResolveModel(modelData);
     workVertices_ = ResolveModel(modelData);
     size_t meshCount = modelData_.meshes.size();
     kInstanceSrvIndex_ = EmpSystems::GetInstance()->GetHeapId().index;
+
+    while (kMaxInstance<static_cast<uint32_t>(SpawnCount)){
+        kMaxInstance *= 2;
+    }
+
     // ← デバッグ用に追加
     char buf[256];
     sprintf_s(buf, "MeshCount=%zu\n", meshCount);

@@ -21,7 +21,7 @@ class Particle3D :public Shape{
 
     std::vector<D3D12_GPU_DESCRIPTOR_HANDLE> meshTextureHandles_;
 
-    uint32_t kMaxInstance = 100000;//後々10Bまで増やす
+    uint32_t kMaxInstance = 16;//後々10Bまで増やす
 
     UINT kInstanceSrvIndex_;//SRVヒープの空き番号
     Microsoft::WRL::ComPtr<ID3D12Resource> instancingResource_;
@@ -31,7 +31,7 @@ class Particle3D :public Shape{
 public:
     void SetModel(ModelData modelData) { modelData_ = modelData; }
 
-    void Initialize(ID3D12Device* device, const int& modelData);
+    void Initialize(ID3D12Device* device, const int& modelData, int SpawnCount);
     void Draw(
         ID3D12GraphicsCommandList* commandList,
         const Camera3d& camera,

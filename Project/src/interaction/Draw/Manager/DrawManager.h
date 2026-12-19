@@ -43,7 +43,7 @@ class DrawManager {
 	
 	std::function<void()> postDrawFunc_;
 	Model& GetModelSlot(int modelId);
-	Particle3D& GetParticleSlot(int modelId);
+	Particle3D& GetParticleSlot(int modelId, int SpawnCount);
 	void ReleaseParticles();
 	void ReleaseModels();
 public:

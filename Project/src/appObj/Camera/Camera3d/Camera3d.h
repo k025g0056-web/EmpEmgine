@@ -11,7 +11,6 @@ class Camera3d {
 public:
 	void Initialize();
 	void Update(int kWindowWidth, int kWindowHeight);
-	
 	Matrix4x4 GetWvp(const Transform3d& transform) const ;
 	Matrix4x4 GetWvpSprite(const Transform3d& transform) const;
 	Vector3& GetCameraPosition() { return cameraTransform.translate; }

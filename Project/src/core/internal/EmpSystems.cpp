@@ -236,7 +236,8 @@ void EmpSystems::ResizeWindow() {
 	managementViewPort_.Resize(managementDevice_.GetDevice(), width, height);
 	managementDescriptHeap_.UpdateDsv(managementDevice_.GetDevice(),managementViewPort_.GetDepthStencilResource());
 	renderTexture_.Resize(managementDevice_.GetDevice(), width, height);
-
+	SceneSystem::SetWidth(width);
+	SceneSystem::SetHeight(height);
 }
 
 SrvSlot EmpSystems::GetHeapId() {
