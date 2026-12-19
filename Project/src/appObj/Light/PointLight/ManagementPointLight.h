@@ -16,7 +16,5 @@ public:
 	void Release();
 
 	Vector3 GetDirection() { return pointLightData_->position; }
-
-
 };
 

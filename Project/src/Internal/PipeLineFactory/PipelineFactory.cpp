@@ -197,6 +197,7 @@ void PipelineFactory::SetDefaultDesc(PipelineDesc& desc) {
 	{ RootParam::Type::SRVTABLE, 0, D3D12_SHADER_VISIBILITY_PIXEL, 1 },   // [2]
 	{ RootParam::Type::CBV,      1, D3D12_SHADER_VISIBILITY_PIXEL },     // [3]
 	{ RootParam::Type::CBV,      2, D3D12_SHADER_VISIBILITY_PIXEL },
+	{ RootParam::Type::CBV,      3, D3D12_SHADER_VISIBILITY_PIXEL },
 	};
 
 	desc.sampler = { PipelineFactory::MakeDefaultSampler() };

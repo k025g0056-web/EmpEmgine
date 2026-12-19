@@ -8,6 +8,7 @@
     <None Include="resources\shader\Particle.hlsli">
       <Filter>Engine\Shader\Particle</Filter>
     </None>
+    <None Include="resources\shader\Light.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\internal\EmpSystems.cpp">
@@ -197,6 +198,7 @@
     <ClCompile Include="src\interaction\DataFile\Save\Saver.cpp" />
     <ClCompile Include="src\appObj\Light\PointLight\ManagementPointLight.cpp" />
     <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
+    <ClCompile Include="src\appObj\Light\SpotLight\ManagementSpotLight.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -674,6 +676,8 @@
     <ClInclude Include="src\interaction\DataFile\Save\Saver.h" />
     <ClInclude Include="src\appObj\Light\PointLight\ManagementPointLight.h" />
     <ClInclude Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.h" />
+    <ClInclude Include="src\appObj\Light\SpotLight\SpotLight.h" />
+    <ClInclude Include="src\appObj\Light\SpotLight\ManagementSpotLight.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">
