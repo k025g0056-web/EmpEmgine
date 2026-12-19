@@ -44,7 +44,7 @@ void ManagementSpotLight::InitialParam() {
 
 void ManagementSpotLight::GUI() {
 #ifdef USE_IMGUI
-	ImGui::Begin("point Light");
+	ImGui::Begin("spot Light");
 	ImGui::Separator();
 	ImGui::DragFloat4("color", &spotLightData_->color.x, 0.01f, 0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load Color")) {
@@ -83,25 +83,25 @@ void ManagementSpotLight::GUI() {
 
 	ImGui::Separator();
 	ImGui::DragFloat3("direction", &spotLightData_->direction.x, 0.01f, -1000.0f, 1000.0f, "%.3f", 0);
-	if (ImGui::Button("Load position")) {
+	if (ImGui::Button("Load direction")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->direction, "Light", "SpotLight/direction")) {
 			spotLightData_->direction = { 0.0f, 0.0f, 0.0f };
 		}
 	}
 
-	if (ImGui::Button("Save position")) {
+	if (ImGui::Button("Save direction")) {
 		EmpEngine::Data().Save().json(spotLightData_->direction, "Light", "SpotLight/direction");
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("radius", &spotLightData_->distance, 0.01f, 0.0f, 100.0f, "%.3f", 0);
-	if (ImGui::Button("Load radius")) {
+	ImGui::DragFloat("distance", &spotLightData_->distance, 0.01f, 0.0f, 100.0f, "%.3f", 0);
+	if (ImGui::Button("Load distance")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->distance, "Light", "SpotLight/distance")) {
 			spotLightData_->distance = 4.0f;
 		}
 	}
 
-	if (ImGui::Button("Save radius")) {
+	if (ImGui::Button("Save distance")) {
 		EmpEngine::Data().Save().json(spotLightData_->distance, "Light", "SpotLight/distance");
 	}
 
@@ -118,13 +118,13 @@ void ManagementSpotLight::GUI() {
 	}
 
 	ImGui::Separator();
-	ImGui::DragFloat("decay", &spotLightData_->cosAngle, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("cosAngle", &spotLightData_->cosAngle, 0.01f, 0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load cosAngle")) {
 		if (!EmpEngine::Data().Load().json(spotLightData_->cosAngle, "Light", "SpotLight/cosAngle")) {
 			spotLightData_->cosAngle = 0.0f;
 		}
 	}
-
+	
 	if (ImGui::Button("Save cosAngle")) {
 		EmpEngine::Data().Save().json(spotLightData_->cosAngle, "Light", "SpotLight/cosAngle");
 	}
