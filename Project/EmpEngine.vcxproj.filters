@@ -9,6 +9,7 @@
       <Filter>Engine\Shader\Particle</Filter>
     </None>
     <None Include="resources\shader\Light.hlsli" />
+    <None Include="resources\shader\Lighting.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\internal\EmpSystems.cpp">
