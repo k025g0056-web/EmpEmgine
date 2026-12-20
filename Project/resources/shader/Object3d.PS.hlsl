@@ -20,6 +20,7 @@ ConstantBuffer<DirectionalLight> gDirectionalLight : register(b1);
 ConstantBuffer<Camera> gCamera : register(b2);
 ConstantBuffer<PointLight> gPointLight : register(b3);
 ConstantBuffer<SpotLight> gSpotLight : register(b4);
+ConstantBuffer<AmbientLight> gAmbientLight : register(b5);
 
 struct PixelShaderOutput
 {
@@ -54,7 +55,7 @@ PixelShaderOutput main(VertexShaderOutput input)
 		float pointNdotL = saturate(dot(normal, pointLightDirection));
 
 		float3 albedo = gMaterial.color.rgb * textureColor.rgb;
-		float3 ambient = albedo * 0.1f;
+		float3 ambient = albedo * gAmbientLight.color.rgb * gAmbientLight.intensity;
 		float3 diffuse = albedo * gDirectionalLight.color.rgb * NdotL * gDirectionalLight.intensity;
 		float3 specular = gDirectionalLight.color.rgb * gDirectionalLight.intensity * specularPow * float3(1.0f, 1.0f, 1.0f);
 		float3 pointHalfVector = normalize(pointLightDirection + toEye);
@@ -81,7 +82,7 @@ PixelShaderOutput main(VertexShaderOutput input)
 		float falloff = saturate((cosTheta - gSpotLight.cosAngle) / max(gSpotLight.cosFallofSet - gSpotLight.cosAngle, 0.0001f));
 		float distanceFalloff = range > 0.0f? pow(range, max(gSpotLight.decay, 0.0001f)): 0.0f;
 		float3 spotDiffuse = albedo * gSpotLight.color.rgb * gSpotLight.intensity * falloff * distanceFalloff* saturate(dot(normal, spotL));
-		output.color.rgb = diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
+		output.color.rgb = ambient + diffuse + specular + pointDiffuse + pointSpecular + spotDiffuse;
 		output.color.a = gMaterial.color.a * textureColor.a;
 		
 	}

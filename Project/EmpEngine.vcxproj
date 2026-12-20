@@ -186,6 +186,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\appObj\3DModels\I3DModels.cpp" />
+    <ClCompile Include="src\appObj\Light\AmbientLight\ManagementAmbientLight.cpp" />
     <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
     <ClCompile Include="src\appObj\Light\PointLight\ManagementPointLight.cpp" />
     <ClCompile Include="src\appObj\Light\SpotLight\ManagementSpotLight.cpp" />
@@ -262,6 +263,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\appObj\3DModels\I3DModels.h" />
+    <ClInclude Include="src\appObj\Light\AmbientLight\AmbientLight.h" />
+    <ClInclude Include="src\appObj\Light\AmbientLight\ManagementAmbientLight.h" />
     <ClInclude Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.h" />
     <ClInclude Include="src\appObj\Light\PointLight\ManagementPointLight.h" />
     <ClInclude Include="src\appObj\Light\SpotLight\ManagementSpotLight.h" />

@@ -199,6 +199,7 @@
     <ClCompile Include="src\appObj\Light\PointLight\ManagementPointLight.cpp" />
     <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
     <ClCompile Include="src\appObj\Light\SpotLight\ManagementSpotLight.cpp" />
+    <ClCompile Include="src\appObj\Light\AmbientLight\ManagementAmbientLight.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">
@@ -678,6 +679,8 @@
     <ClInclude Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.h" />
     <ClInclude Include="src\appObj\Light\SpotLight\SpotLight.h" />
     <ClInclude Include="src\appObj\Light\SpotLight\ManagementSpotLight.h" />
+    <ClInclude Include="src\appObj\Light\AmbientLight\AmbientLight.h" />
+    <ClInclude Include="src\appObj\Light\AmbientLight\ManagementAmbientLight.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="externals\imgui\LICENSE.txt">

@@ -24,3 +24,8 @@ struct SpotLight{
 	float1 cosAngle;
 	float1 cosFallofSet;
 };
+
+struct AmbientLight{
+	float4 color;
+	float intensity;
+};
