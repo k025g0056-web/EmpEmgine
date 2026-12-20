@@ -103,7 +103,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
     </Manifest>
     <FxCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)\resources\shader\;%(AdditionalIncludeDirectories);$(ProjectDir)\resources\shader\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\resources\shader\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </FxCompile>
   </ItemDefinitionGroup>
   <!-- Release -->
@@ -140,7 +140,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
     </Manifest>
     <FxCompile>
-      <AdditionalIncludeDirectories>;$(ProjectDir)\resources\shader\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\resources\shader\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Development|x64'">
@@ -179,7 +179,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
       <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
     </Manifest>
     <FxCompile>
-      <AdditionalIncludeDirectories>;$(ProjectDir)\resources\shader\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)\resources\shader\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>

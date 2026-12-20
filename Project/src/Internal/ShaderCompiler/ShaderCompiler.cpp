@@ -51,6 +51,7 @@ void ShaderCompiler::Compiling(const std::wstring& filePath, const wchar_t* prof
 		L"-Zi",L"-Qembed_debug",//デバッグ用の情報を埋め込む
 		L"-Od",//最適化を外しておく
 		L"-Zpr",//メモリレイアウトは行優先
+		L"-I", L"resources/shader",
 	};
 
 	//実際にShaderをコンパイルする

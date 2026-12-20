@@ -1,5 +1,4 @@
 #include"Object3d.hlsli"
-#include"Lighting/Light.hlsli"
 #include"Lighting/Lighting.hlsli"
 
 struct Material{
