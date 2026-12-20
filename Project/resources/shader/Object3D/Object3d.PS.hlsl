@@ -1,5 +1,5 @@
 #include"Object3d.hlsli"
-#include"Lighting/Lighting.hlsli"
+#include"../Lighting/Lighting.hlsli"
 
 struct Material{
 	float4 color;
