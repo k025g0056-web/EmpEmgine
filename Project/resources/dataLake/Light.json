@@ -6,7 +6,7 @@
             "y": 1.0,
             "z": 1.0
         },
-        "intensity": 0.019999999552965164
+        "intensity": 0.0
     },
     "DirectionalLight": {
         "intensity": 0.0
@@ -43,7 +43,7 @@
             "z": 0.0
         },
         "distance": 10.0,
-        "intensity": 4.0,
+        "intensity": 0.0,
         "position": {
             "x": 0.0,
             "y": 3.0,

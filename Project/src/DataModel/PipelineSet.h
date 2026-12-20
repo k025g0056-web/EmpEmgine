@@ -41,8 +41,7 @@ struct RenderTargetFormat{
 };
 
 struct PipelineDesc{
-	std::wstring vsPath;
-	std::wstring psPath;
+	std::wstring fileName;
 	std::vector<RootParam>rootParam;
 	std::vector<D3D12_STATIC_SAMPLER_DESC>sampler;
 	std::vector<InputElement>inputElements;

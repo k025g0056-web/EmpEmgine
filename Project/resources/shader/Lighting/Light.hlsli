@@ -1,3 +1,6 @@
+#ifndef LIGHT_HLSLI
+#define LIGHT_HLSLI
+
 struct DirectionalLight
 {
 	float4 color; //!<ライトの色
@@ -29,3 +32,5 @@ struct AmbientLight{
 	float4 color;
 	float intensity;
 };
+
+#endif

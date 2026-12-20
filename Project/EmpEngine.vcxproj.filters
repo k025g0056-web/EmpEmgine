@@ -2,14 +2,14 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <None Include=".editorconfig" />
-    <None Include="resources\shader\Object3d.hlsli">
+    <None Include="resources\shader\Object3D\Object3d.hlsli">
       <Filter>Engine\Shader\Object</Filter>
     </None>
-    <None Include="resources\shader\Particle.hlsli">
+    <None Include="resources\shader\Particle\Particle.hlsli">
       <Filter>Engine\Shader\Particle</Filter>
     </None>
-    <None Include="resources\shader\Light.hlsli" />
-    <None Include="resources\shader\Lighting.hlsli" />
+    <None Include="resources\shader\Lighting\Light.hlsli" />
+    <None Include="resources\shader\Lighting\Lighting.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\internal\EmpSystems.cpp">
@@ -690,16 +690,16 @@
     <Text Include="src\filePath.txt" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="resources\shader\Object3d.PS.hlsl">
+    <FxCompile Include="resources\shader\Object3D\Object3d.PS.hlsl">
       <Filter>Engine\Shader\Object</Filter>
     </FxCompile>
-    <FxCompile Include="resources\shader\Object3d.VS.hlsl">
+    <FxCompile Include="resources\shader\Object3D\Object3d.VS.hlsl">
       <Filter>Engine\Shader\Object</Filter>
     </FxCompile>
-    <FxCompile Include="resources\shader\Particle.PS.hlsl">
+    <FxCompile Include="resources\shader\Particle\Particle.PS.hlsl">
       <Filter>Engine\Shader\Particle</Filter>
     </FxCompile>
-    <FxCompile Include="resources\shader\Particle.VS.hlsl">
+    <FxCompile Include="resources\shader\Particle\Particle.VS.hlsl">
       <Filter>Engine\Shader\Particle</Filter>
     </FxCompile>
   </ItemGroup>

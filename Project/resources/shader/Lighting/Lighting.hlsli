@@ -1,3 +1,6 @@
+#ifndef LIGHTING_HLSLI
+#define LIGHTING_HLSLI
+
 #include"Light.hlsli"
 
 ConstantBuffer<DirectionalLight> gDirectionalLight : register(b1);
@@ -70,3 +73,5 @@ float3 CalcSpot(float3 albedo,float3 normal,float3 worldPosition){
 		
 	return spotDiffuse;
 }
+
+#endif
