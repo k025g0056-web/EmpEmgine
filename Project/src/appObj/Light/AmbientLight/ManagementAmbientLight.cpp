@@ -39,9 +39,8 @@ void ManagementAmbientLight::GUI() {
 		EmpEngine::Data().Save().json(ambientLightData_->color, "Light", "AmbientLight/color");
 	}
 
-	
 	ImGui::Separator();
-	ImGui::DragFloat("intensity", &ambientLightData_->intensity, 0.01f, 0.0f, 1.0f, "%.3f", 0);
+	ImGui::DragFloat("intensity", &ambientLightData_->intensity, 0.001f, 0.0f, 1.0f, "%.3f", 0);
 	if (ImGui::Button("Load intensity")) {
 		if (!EmpEngine::Data().Load().json(ambientLightData_->intensity, "Light", "AmbientLight/intensity")) {
 			ambientLightData_->intensity = 1.0f;
@@ -55,9 +54,6 @@ void ManagementAmbientLight::GUI() {
 	ImGui::Separator();
 	ImGui::End();
 #endif // USE_IMGUI
-
-
-
 }
 
 void ManagementAmbientLight::DrawCall(ID3D12GraphicsCommandList* commandList) {
