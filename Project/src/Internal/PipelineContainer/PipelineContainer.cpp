@@ -8,7 +8,13 @@ void PipelineContainer::Initialize(ID3D12Device* device) {
 }
 
 Pipeline& PipelineContainer::GetPipeLine(const std::string& name) {
+	auto it = pipelines_.find(name);
 
+	if (it == pipelines_.end()) {
+		return *pipelines_.at("Object");
+	}
+
+	return *it->second.get();
 }
 
 void PipelineContainer::Release() {
@@ -29,12 +35,13 @@ void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 
 	PipelineFactory::GenerateRootSignature(*pipeline, desc, device);
 	PipelineFactory::GeneratePSO(*pipeline, desc, shaderCompiler_, device);
-	pipelines_["Object"] = pipeline.get();
+	pipelines_["Object"] = std::move(pipeline);
 }
 
 void PipelineContainer::MakeParticleShaderPipeline(ID3D12Device* device) {
 
 	PipelineDesc desc;
+	std::unique_ptr<Pipeline> pipeline = std::make_unique<Pipeline>();
 	std::wstring fileDir = L"Particle/";
 	desc.psPath = fileDir + L"Particle";
 	desc.vsPath = fileDir + L"Particle";
@@ -43,6 +50,7 @@ void PipelineContainer::MakeParticleShaderPipeline(ID3D12Device* device) {
 	desc.cullMode = D3D12_CULL_MODE_FRONT;
 	desc.depth.writeMask = D3D12_DEPTH_WRITE_MASK_ZERO;
 
-	PipelineFactory::GenerateRootSignature(particle, desc, device);
-	PipelineFactory::GeneratePSO(particle, desc, shaderCompiler_, device);
+	PipelineFactory::GenerateRootSignature(*pipeline, desc, device);
+	PipelineFactory::GeneratePSO(*pipeline, desc, shaderCompiler_, device);
+	pipelines_["Particle"] = std::move(pipeline);
 }

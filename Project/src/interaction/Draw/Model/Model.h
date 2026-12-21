@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <vector>
 #include<wrl.h>
+#include"DataModel/PipelineSet.h"
 
 enum class CompressAxis {
     X, Y, Z,
@@ -43,7 +44,7 @@ class Model : public Shape {
     bool        isCompressing_ = false;
 
     std::vector<D3D12_GPU_DESCRIPTOR_HANDLE> meshTextureHandles_;
-
+    inline static Pipeline* pipeline_ = nullptr;
 public:
     void SetModel(ModelData modelData) { modelData_ = modelData; }
 
@@ -69,4 +70,6 @@ public:
         vertexResources_.clear();
 
     }
+
+    static void SetPipeline(Pipeline* pipeline) { pipeline_ = pipeline; }
 };

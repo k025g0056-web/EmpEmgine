@@ -175,8 +175,10 @@ void Model::UpdateVertices()
 void Model::Draw(
     ID3D12GraphicsCommandList* commandList,
     const Camera3d& camera,
-    const Transform3d& transform,const Vector4& color)
-{
+    const Transform3d& transform,const Vector4& color){
+    commandList->SetGraphicsRootSignature(pipeline_->GetRootSignature());
+    commandList->SetPipelineState(pipeline_->GetPSO(kBlendModeNone));
+
     ChangeTransform(transform); // isTransformDirty_ 更新
 
     if (isTransformDirty_ || camera.IsDirty()) {

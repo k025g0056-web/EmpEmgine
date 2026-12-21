@@ -53,7 +53,8 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 	drawManager_.SetPostDrawFunc([this]() {PostDraw(); });
 	framerate_.Initialize();
 	pipelinecontainer_.Initialize(managementDevice_.GetDevice());
-	Particle3D::SetPipeline(&pipelinecontainer_.GetPartoclePipe());
+	Particle3D::SetPipeline(&pipelinecontainer_.GetPipeLine("Particle"));
+	Model::SetPipeline(&pipelinecontainer_.GetPipeLine("Particle"));
 	std::random_device seedGenerator;
 	std::mt19937 randomEngine(seedGenerator());
 	randomEngine_ = randomEngine;
@@ -164,8 +165,8 @@ void EmpSystems::PostDraw() {
 	managementCommand_.SetRSViewPort(managementViewPort_.GetViewPort());
 	managementCommand_.SetRSScissorRects(managementViewPort_.GetScissorRect());
 	//ここは後々変更する
-	managementCommand_.SetRootSignature(pipelinecontainer_.GetObjectPipe().GetRootSignature());
-	managementCommand_.SetPipelineState(pipelinecontainer_.GetObjectPipe().GetPSO(kBlendModeNone));
+	managementCommand_.SetRootSignature(pipelinecontainer_.GetPipeLine("Object").GetRootSignature());
+	managementCommand_.SetPipelineState(pipelinecontainer_.GetPipeLine("Object").GetPSO(kBlendModeNone));
 
 	managementCommand_.SetDescriptorHeaps(managementDescriptHeap_.GetSrvDescriptorHeap());
 	managementLighting_.DrawCall(managementCommand_.GetCommandList());
