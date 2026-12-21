@@ -65,8 +65,8 @@ void PipelineFactory::GenerateRootSignature(Pipeline& pipeline, const PipelineDe
 void PipelineFactory::GeneratePSO(Pipeline& pipeline, const PipelineDesc& desc, ShaderCompiler& compier, ID3D12Device* device) {
 	assert(pipeline.rootSignature && "ルートシグネチャないね関数の順番を疑って見よう");
 
-	std::wstring vsPath = desc.fileName + L"/" + desc.fileName + L".VS.hlsl";
-	std::wstring psPath = desc.fileName + L"/" + desc.fileName + L".PS.hlsl";
+	std::wstring vsPath = desc.vsPath + L".VS.hlsl";
+	std::wstring psPath = desc.psPath + L".PS.hlsl";
 
 	auto vs = compier.CompileShader(vsPath, L"vs_6_0");
 	auto ps = compier.CompileShader(psPath, L"ps_6_0");

@@ -14,7 +14,9 @@ void PipelineContainer::Release() {
 void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 
 	PipelineDesc desc;
-	desc.fileName = L"Object3D";
+	std::wstring fileDir = L"Object3D/";
+	desc.psPath = fileDir + L"Object3D";
+	desc.vsPath = fileDir + L"Object3D";
 
 	PipelineFactory::SetDefaultDesc(desc);
 	desc.rootParam.push_back(
@@ -27,7 +29,9 @@ void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 void PipelineContainer::MakeParticleShaderPipeline(ID3D12Device* device) {
 
 	PipelineDesc desc;
-	desc.fileName = L"Particle";
+	std::wstring fileDir = L"Particle/";
+	desc.psPath = fileDir + L"Particle";
+	desc.vsPath = fileDir + L"Particle";
 	PipelineFactory::SetDefaultDesc(desc);
 	desc.rootParam[1] = { RootParam::Type::SRVTABLE, 0, D3D12_SHADER_VISIBILITY_VERTEX, 1 };
 	desc.cullMode = D3D12_CULL_MODE_FRONT;
