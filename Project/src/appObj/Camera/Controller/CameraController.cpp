@@ -111,3 +111,11 @@ void DebugCamera::Gui() {
 	ImGui::End();
 #endif // USE_IMGUI
 }
+
+Vector3 DebugCamera::GetTranslate() { 
+	return translate_;
+}
+
+Vector3 DebugCamera::GetRotate() {
+	return rotate_; 
+}

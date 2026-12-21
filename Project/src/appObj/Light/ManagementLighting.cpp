@@ -35,3 +35,19 @@ void ManagementLighting::Release() {
 	pointLight_->Release();
 	spotLight_->Release();
 }
+
+ManagementAmbientLight* ManagementLighting::GetAmbientLight() {
+	return ambientLight_.get();
+}
+
+ManagementDirectionalLight* ManagementLighting::GetDirectionalLight() { 
+	return direcionalLight_.get(); 
+}
+
+ManagementPointLight* ManagementLighting::GetPointLight() { 
+	return pointLight_.get(); 
+}
+
+ManagementSpotLight* ManagementLighting::GetSpotLight() {
+	return spotLight_.get();
+}

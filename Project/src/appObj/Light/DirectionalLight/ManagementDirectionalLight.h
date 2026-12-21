@@ -6,6 +6,7 @@
 class ManagementDirectionalLight{
 	Microsoft::WRL::ComPtr<ID3D12Resource> directionalLightResource_ = nullptr;
 	DirectionalLight* directionalLightData_ = nullptr;
+
 	void InitialParam();
 public:
 	void Initialize(ID3D12Device* device);
@@ -13,7 +14,6 @@ public:
 	void GUI();
 	void Release();
 
-	Vector3 GetDirection() { return directionalLightData_->direction; }
-
+	Vector3 GetDirection();
 };
 

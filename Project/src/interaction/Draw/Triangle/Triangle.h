@@ -17,7 +17,6 @@ class Triangle :public Shape {
 public:
 	void Initialize(ID3D12Device* device);
 
-	
 	void Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera,
 		const Transform3d& transform,const Vector3& v0, const Vector3& v1, const Vector3& v2,
 		int id, const Vector4& color);

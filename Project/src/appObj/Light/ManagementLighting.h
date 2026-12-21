@@ -18,6 +18,8 @@ public:
 	void GUI();
 	void Release();
 
-	ManagementDirectionalLight* GetDirectionalLight() { return direcionalLight_.get(); }
-	ManagementPointLight* GetPointLight() { return pointLight_.get(); }
+	ManagementAmbientLight* GetAmbientLight();
+	ManagementDirectionalLight* GetDirectionalLight();
+	ManagementPointLight* GetPointLight();
+	ManagementSpotLight* GetSpotLight();
 };

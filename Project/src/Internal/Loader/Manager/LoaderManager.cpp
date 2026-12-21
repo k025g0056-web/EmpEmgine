@@ -13,3 +13,14 @@ void LoaderManager::Release() {
 	managementAudio_.Release();
 }
 
+ManagementTexture& LoaderManager::Texture() {
+	return managementTexture_;
+}
+
+ManagementAudio& LoaderManager::Audio() {
+	return managementAudio_;
+}
+
+ManagementModel& LoaderManager::Model() {
+	return managementModel_;
+}

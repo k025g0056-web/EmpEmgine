@@ -11,6 +11,7 @@ Matrix3x3 Multiply(Matrix3x3 matrix1, Matrix3x3 matrix2) {
 				matrix1.m[row][2] * matrix2.m[2][column];
 		}
 	}
+
 	return matrixAnswer;
 }
 

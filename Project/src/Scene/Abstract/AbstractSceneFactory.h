@@ -4,8 +4,6 @@
 #include<string>
 
 class AbstractSceneFactory{
-
-
 public:
 	virtual ~AbstractSceneFactory() = default;
 	virtual void Gui() = 0;

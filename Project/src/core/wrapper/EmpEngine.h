@@ -10,10 +10,10 @@ public:
 	static DrawManager& Draw();
 	static void SetWindowColor(Vector4 color);
 	static void DrawLight();
-	// EmpEngine 経由で呼べるようにするなの
 	static int GetWhite1x1();
 	static float DeltaTime();
 	static std::mt19937& GetRandom();
 	static Math GetMath();
 	static DataFile Data();
+	static Pipeline& GetPipeLine(const std::string& name);
 };

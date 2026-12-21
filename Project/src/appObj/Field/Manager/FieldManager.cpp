@@ -17,3 +17,7 @@ void FieldManager::ResetField(std::unique_ptr<Field>& field) {
 void FieldManager::Finalize() {
 	ResetField(wind_);
 }
+
+Field* FieldManager::GetWind() {
+	return wind_.get(); 
+}

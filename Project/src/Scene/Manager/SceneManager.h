@@ -5,7 +5,6 @@
 #include<string>
 #include"Scene/Abstract/AbstractSceneFactory.h"
 
-
 class SceneManager {
 	std::unique_ptr<Scene> scene_;
 	std::unique_ptr<Camera3d> camera_;
@@ -15,15 +14,11 @@ class SceneManager {
 	int windowHeight_ = 0;
 	
 	std::unique_ptr<AbstractSceneFactory> scenefactory_ = nullptr;
-
-	SceneManager();
-	~SceneManager() = default;
 public:
 	
 	static SceneManager* GetInstance();
 
 	void Initialize(int windowWidth, int windowHeight,const std::string& sceneName);
-
 
 	bool EndManagement();
 
@@ -35,10 +30,13 @@ public:
 
 	void SetScene();
 
+	void SetWidth(int width);
+	void SetHeight(int height);
+	void SetSceneFactory(std::unique_ptr<AbstractSceneFactory> scenefactory);
+	Camera3d* GetCamera();
+private:
+	SceneManager();
+	~SceneManager() = default;
 	SceneManager(const SceneManager&) = delete;
 	SceneManager& operator=(const SceneManager&) = delete;
-	void SetWidth(int width) { windowWidth_ = width; }
-	void SetHeight(int height) { windowHeight_ = height; }
-	void SetSceneFactory(std::unique_ptr<AbstractSceneFactory> scenefactory) { scenefactory_ = std::move(scenefactory);}
-	Camera3d* GetCamera() { return camera_.get(); }
 };

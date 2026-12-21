@@ -57,3 +57,15 @@ void ManagementSwapChain::ReleaseSwapChainBuffers() {
 		swapChainResources_[1] = nullptr;
 	}
 }
+
+IDXGISwapChain4* ManagementSwapChain::GetSwapChain() const { 
+	return swapChain_.Get();
+}
+
+Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr() { 
+	return swapChain_;
+}
+
+DXGI_SWAP_CHAIN_DESC1 ManagementSwapChain::GetSwapChainDesc() { 
+	return swapChainDesc_; 
+}

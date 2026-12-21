@@ -1,4 +1,9 @@
 #include"ManagementDXGIFactory.h"
+#include<cassert>
+#include"Log/ManagementLog.h"
+
+#pragma comment(lib,"d3d12.lib")
+#pragma comment(lib,"dxgi.lib")
 
 void ManagementDXGIFactory::Initialize() {
 
@@ -34,4 +39,12 @@ void ManagementDXGIFactory::DecideAdapter() {
 void ManagementDXGIFactory::Release() {
 	useAdapter_.Reset();
 	dxgiFactory_.Reset();
+}
+
+IDXGIFactory7* ManagementDXGIFactory::GetDXGIFactory() const {
+	return dxgiFactory_.Get(); 
+}
+
+IDXGIAdapter4* ManagementDXGIFactory::GetUseAdapter() const { 
+	return useAdapter_.Get(); 
 }

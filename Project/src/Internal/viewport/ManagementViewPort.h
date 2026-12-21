@@ -22,9 +22,7 @@ public:
 	void Resize(ID3D12Device* device, UINT width, UINT height);
 
 	//ゲッターロボ
-	//-----------------------------------------------------------------------------//
-	D3D12_VIEWPORT GetViewPort() { return viewport; }
-	D3D12_RECT GetScissorRect() { return scissorRect; }
-	ID3D12Resource* GetDepthStencilResource() { return depthStencilResource_.Get(); }
-	//----------------------------------------------------------------------------//
+	D3D12_VIEWPORT GetViewPort();
+	D3D12_RECT GetScissorRect();
+	ID3D12Resource* GetDepthStencilResource();
 };

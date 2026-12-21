@@ -28,3 +28,23 @@ Matrix4x4 Camera3d::GetWvpSprite(const Transform3d& transform) const {
 	Matrix4x4 worldMatrix = Affine(transform);
 	return Multiply(worldMatrix, ViewProjectionSprite);
 }
+
+Vector3& Camera3d::GetCameraPosition() {
+	return cameraTransform.translate;
+}
+
+Vector3& Camera3d::GetCameraRotate() {
+	return cameraTransform.rotate;
+}
+
+void Camera3d::SetCameraPosition(Vector3 position) { 
+	cameraTransform.translate = position;
+}
+
+void Camera3d::SetCameraRotate(Vector3 rotate) { 
+	cameraTransform.rotate = rotate;
+}
+
+bool Camera3d::IsDirty()const {
+	return isDirty_; 
+}

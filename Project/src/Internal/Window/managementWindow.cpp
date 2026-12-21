@@ -102,7 +102,6 @@ HWND ManagementWindow::GetHwnd(unsigned int index) {
 	}
 
 	return windows_[index].hwnd_;
-
 }
 
 RECT ManagementWindow::GetRect(unsigned int index) {
@@ -170,9 +169,34 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 
 	return DefWindowProc(hwnd, msg, wparam, lparam);
 }
-	void ManagementWindow::Release() {
-		for (auto& window : windows_) {
-			DestroyWindow(window.hwnd_);
-		}
 
+void ManagementWindow::Release() {
+	for (auto& window : windows_) {
+		DestroyWindow(window.hwnd_);
 	}
+
+}
+
+bool& ManagementWindow::GetResizePending() { 
+	return resizePending_; 
+}
+
+UINT ManagementWindow::GetPendingWidth() {
+	return pendingWidth_; 
+}
+
+UINT ManagementWindow::GetPendingHeight() {
+	return pendingHeight_; 
+}
+
+void ManagementWindow::SetResizePending(bool resizePending) { 
+	resizePending_ = resizePending; 
+}
+
+void ManagementWindow::SetWindowPendingWidth(UINT width) {
+	pendingWidth_ = width;
+}
+
+void ManagementWindow::SetWindowPendingHeight(UINT height) { 
+	pendingHeight_ = height; 
+}

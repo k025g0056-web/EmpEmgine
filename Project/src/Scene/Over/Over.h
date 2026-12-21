@@ -12,7 +12,6 @@ public:
 	void Draw() override;
 
 	Over();
-	~Over() = default;
 	Over(const Over&) = delete;
 	Over& operator=(const Over&) = delete;
 };

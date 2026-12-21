@@ -113,8 +113,7 @@ void Model::Update(float dt) {
     UpdateVertices();
 }
 
-void Model::UpdateVertices()
-{
+void Model::UpdateVertices(){
     float t = compressionT_;
     if (t >= 1.0f) t = 1.0f;
 
@@ -205,12 +204,28 @@ void Model::Draw(
     }
 }
 
-void Model::StartCompression()
-{
+void Model::StartCompression(){
     compressionT_ = 0.0f;
 }
 
-void Model::FinishCompression()
-{
+void Model::FinishCompression(){
     modelData_.meshes = workVertices_.meshes; // 固定化
+}
+
+void Model::ReleaseModel() {
+    for (auto& r : vertexResources_) {
+        r.Reset();
+    }
+
+    meshWvpData_.clear();
+    meshWvpResource_.clear();
+    vertexResources_.clear();
+}
+
+bool Model::IsFinished() const { 
+    return compressionT_ >= 1.0f;
+}
+
+void Model::SetModel(ModelData modelData) { 
+    modelData_ = modelData;
 }

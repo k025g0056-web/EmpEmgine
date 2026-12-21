@@ -188,3 +188,43 @@ void ManagementCommand::Excute() {
 void ManagementCommand::Present(IDXGISwapChain4* swapChain) {
 	swapChain->Present(isVsnc_, 0);
 }
+
+ID3D12CommandQueue* ManagementCommand::GetCommandQueue() const { 
+	return commandQueue_.Get(); 
+}
+
+ID3D12CommandAllocator* ManagementCommand::GetCommandAllocator()const { 
+	return frameAllocators_[backBufferIndex].Get();
+}
+
+ID3D12GraphicsCommandList* ManagementCommand::GetCommandList()const { 
+	return commandList_.Get();
+}
+
+HANDLE ManagementCommand::GetFenceEvent() {
+	return fenceEvent_; 
+}
+
+uint64_t& ManagementCommand::GetFenceValue() { 
+	return frameFenceValues_[backBufferIndex]; 
+}
+
+ID3D12Fence* ManagementCommand::GetFence() {
+	return fence_.Get(); 
+}
+
+void ManagementCommand::SetClearColor(Vector4 color) {
+	clearColor_[0] = color.x;
+	clearColor_[1] = color.y;
+	clearColor_[2] = color.z;
+	clearColor_[3] = color.w;
+}
+
+void ManagementCommand::WaitForGPU() {
+	SendSignal();
+	WaitingGPU();
+}
+
+void ManagementCommand::SetIsVsnc_(bool flag) { 
+	isVsnc_ = static_cast<int>(flag); 
+}

@@ -12,12 +12,13 @@ class Particle{
 	Emitter emit_;
 	int count_ = 0;
 	std::string name_;
+	bool infenity = false;
+
 	void GUI();
 	void PositionUpdate(Field* field);
 	void GeneParticle(int count);
 	void Erase();
 	void AllDelete();
-	bool infenity = false;
 
 public:
 	void Initialize(int count, std::string name);

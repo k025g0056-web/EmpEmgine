@@ -3,10 +3,6 @@
 #include <time.h>
 #include "core/wrapper/EmpEngine.h"
 #include "Scene/wrapper/SceneSystem.h"
-#include "Interaction/Input/Input.h"
-#include "externals/imgui/imgui.h"
-#include<algorithm>
-
 
 GameManager::GameManager() {
     srand(static_cast<unsigned int>(time(nullptr)));

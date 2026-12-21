@@ -28,7 +28,6 @@ Microsoft::WRL::ComPtr<IDirectInput8> KeyBoard::Initialize(HWND hwnd, Microsoft:
 }
 
 void KeyBoard::Update() {
-	
 	GetKeyStateDI();
 	GetKeyStateVk();
 }

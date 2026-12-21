@@ -102,3 +102,19 @@ void Particle3D::Draw(
             static_cast<int>(modelData_.meshes[i].vertices.size()), SpawnCount);
     }
 }
+
+void Particle3D::ReleaseModel() {
+    for (auto& r : vertexResources_) {
+        r.Reset();
+    }
+
+    vertexResources_.clear();
+}
+
+void Particle3D::SetModel(ModelData modelData) {
+    modelData_ = modelData; 
+}
+
+void Particle3D::SetPipeline(Pipeline* pipeline) {
+    pipeline_ = pipeline; 
+}

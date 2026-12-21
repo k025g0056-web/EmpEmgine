@@ -13,9 +13,9 @@ public:
 	void Update(int kWindowWidth, int kWindowHeight);
 	Matrix4x4 GetWvp(const Transform3d& transform) const ;
 	Matrix4x4 GetWvpSprite(const Transform3d& transform) const;
-	Vector3& GetCameraPosition() { return cameraTransform.translate; }
-	Vector3& GetCameraRotate() { return cameraTransform.rotate; }
-	void SetCameraPosition(Vector3 position) { cameraTransform.translate = position; }
-	void SetCameraRotate(Vector3 rotate) { cameraTransform.rotate = rotate; }
-	bool IsDirty() const { return isDirty_; }
+	Vector3& GetCameraPosition();
+	Vector3& GetCameraRotate();
+	void SetCameraPosition(Vector3 position);
+	void SetCameraRotate(Vector3 rotate);
+	bool IsDirty() const;
 };

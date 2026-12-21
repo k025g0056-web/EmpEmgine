@@ -43,6 +43,7 @@ float Math::sigma(const int& start, const int& end, const std::function<float(fl
 	for (int i = start; i <= end; ++i) {
 		answer += func(static_cast<float>(i));
 	}
+
 	return answer;
 }
 

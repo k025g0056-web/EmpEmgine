@@ -49,3 +49,23 @@ bool Mouse::IsMouseRelease(MouseButton button) {
 	return !(mouseState_.rgbButtons[static_cast<int>(button)] & 0x80)
 		&& (preMouseState_.rgbButtons[static_cast<int>(button)] & 0x80);
 }
+
+int Mouse::GetMouseWheel()const { 
+	return wheelDelta_; 
+}
+
+bool Mouse::IsWheelUp()const {
+	return wheelDelta_ > 0; 
+}
+
+bool Mouse::IsWheelDown()const {
+	return wheelDelta_ < 0;
+}
+
+void Mouse::SetWheel(int delta) {
+	wheelDelta_ = delta;
+}
+
+void Mouse::WheelReset() { 
+	wheelDelta_ = 0; 
+}

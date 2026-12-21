@@ -4,6 +4,7 @@
 #include<Windows.h>
 #include"Scene/Abstract/AbstractSceneFactory.h"
 #include<memory>
+
 class GameMain :public FrameWork{
 public:
 	GameMain();

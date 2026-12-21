@@ -39,3 +39,134 @@ Vector3 Clamp(const Vector3& vec, float min,float  max) {
 	vector.z = std::clamp(vec.z, min, max);
 	return vector;
 }
+
+Vector3 ReturnAllOne() { 
+	return { 1.0f,1.0f,1.0f };
+}
+
+Vector3 ToVec3(const Vector4& vec) {
+	return { vec.x,vec.y,vec.z };
+}
+
+Vector3 ToVec3Sprite(const Vector4& vec) {
+	return { vec.x,vec.y,-1.0f };
+}
+
+Vector3 operator+(const Vector3& vec1, const Vector3& vec2){
+	return {
+		vec1.x + vec2.x,
+		vec1.y + vec2.y,
+		vec1.z + vec2.z,
+	};
+}
+
+Vector3 operator-(const Vector3& vec1, const Vector3& vec2) {
+	return {
+		vec1.x - vec2.x,
+		vec1.y - vec2.y,
+		vec1.z - vec2.z,
+	};
+}
+
+Vector3 operator*(const Vector3& vec1, const Vector3& vec2) {
+	return {
+		vec1.x * vec2.x,
+		vec1.y * vec2.y,
+		vec1.z * vec2.z,
+	};
+}
+
+Vector3 operator/(const Vector3& vec1, const Vector3& vec2) {
+	return {
+		vec1.x / vec2.x,
+		vec1.y / vec2.y,
+		vec1.z / vec2.z,
+	};
+}
+
+Vector3& operator+=(Vector3& vec1, const Vector3& vec2) {
+	vec1.x += vec2.x;
+	vec1.y += vec2.y;
+	vec1.z += vec2.z;
+	return vec1;
+}
+
+Vector3& operator-=(Vector3& vec1, const Vector3& vec2) {
+	vec1.x -= vec2.x;
+	vec1.y -= vec2.y;
+	vec1.z -= vec2.z;
+	return vec1;
+}
+
+Vector3& operator*=(Vector3& vec1, const Vector3& vec2) {
+	vec1.x *= vec2.x;
+	vec1.y *= vec2.y;
+	vec1.z *= vec2.z;
+	return vec1;
+}
+
+Vector3& operator/=(Vector3& vec1, const Vector3& vec2) {
+	vec1.x /= vec2.x;
+	vec1.y /= vec2.y;
+	vec1.z /= vec2.z;
+	return vec1;
+}
+
+bool operator==(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x == vec2.x) && (vec1.y == vec2.y) && (vec1.z == vec2.z)
+	};
+}
+
+bool operator&&(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x && vec2.x) && (vec1.y && vec2.y) && (vec1.z && vec2.z)
+	};
+}
+
+bool operator<=(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x <= vec2.x) && (vec1.y <= vec2.y) && (vec1.z <= vec2.z)
+	};
+}
+
+bool operator>=(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x >= vec2.x) && (vec1.y >= vec2.y) && (vec1.z >= vec2.z)
+	};
+}
+
+bool operator<(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x < vec2.x) && (vec1.y < vec2.y) && (vec1.z < vec2.z)
+	};
+}
+
+bool operator>(const Vector3& vec1, const Vector3& vec2) {
+	return{
+		(vec1.x > vec2.x) && (vec1.y > vec2.y) && (vec1.z > vec2.z)
+	};
+}
+
+Vector3 operator*(float scalar, const Vector3& v) {
+	return {
+		v.x * scalar,
+		v.y * scalar,
+		v.z * scalar,
+	};
+}
+
+Vector3& operator*=(Vector3& v, float scalar) {
+	v.x *= scalar;
+	v.y *= scalar;
+	v.z *= scalar;
+	return v;
+}
+
+Vector3 operator/(float scalar, const Vector3& v) {
+	return {
+		v.x / scalar,
+		v.y / scalar,
+		v.z / scalar,
+	};
+}

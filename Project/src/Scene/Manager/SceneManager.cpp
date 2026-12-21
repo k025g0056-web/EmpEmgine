@@ -55,3 +55,19 @@ void SceneManager::SetScene() {
 	EmpSystems::GetInstance()->RebindRenderTarget();
 	ManagementLog::Log("Online");
 }
+
+void SceneManager::SetWidth(int width) { 
+	windowWidth_ = width;
+}
+
+void SceneManager::SetHeight(int height) {
+	windowHeight_ = height; 
+}
+
+void SceneManager::SetSceneFactory(std::unique_ptr<AbstractSceneFactory> scenefactory) { 
+	scenefactory_ = std::move(scenefactory);
+}
+
+Camera3d* SceneManager::GetCamera() { 
+	return camera_.get();
+}

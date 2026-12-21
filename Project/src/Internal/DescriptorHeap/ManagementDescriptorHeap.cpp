@@ -158,3 +158,36 @@ void ManagementDescriptorHeap::GrowSRVHeap(ID3D12Device* device) {
 bool ManagementDescriptorHeap::GetGrowUp() {
 	return nowHeap_ >= capacity;
 }
+
+ID3D12DescriptorHeap* ManagementDescriptorHeap::GetRtvDescriptorHeap()const { 
+	return rtvDescriptorHeap_.Get();
+}
+
+D3D12_DESCRIPTOR_HEAP_DESC ManagementDescriptorHeap::GetRtvDescriptorHeapDesc() const { 
+	return rtvDescriptorHeapDesc_; 
+}
+
+D3D12_RENDER_TARGET_VIEW_DESC ManagementDescriptorHeap::GetRtvDesc()const { 
+	return rtvDesc_; 
+}
+
+D3D12_CPU_DESCRIPTOR_HANDLE ManagementDescriptorHeap::GetRtvStartHandle()const { 
+	return rtvStartHandle_;
+}
+
+D3D12_CPU_DESCRIPTOR_HANDLE ManagementDescriptorHeap::GetRenderTextureRtvHandle() const { 
+	return renderTextureRtvHandle_; 
+}
+
+ID3D12DescriptorHeap* ManagementDescriptorHeap::GetSrvDescriptorHeap() {
+	return srvDescriptorHeap_.Get();
+}
+
+ID3D12DescriptorHeap* ManagementDescriptorHeap::GetDsvDescriptorHeap() {
+	return dsvDescriptorHeap_.Get(); 
+}
+
+std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> ManagementDescriptorHeap::GetRtvHandles() {
+	return rtvHandles_;
+}
+

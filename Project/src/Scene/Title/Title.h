@@ -6,8 +6,6 @@
 class Title :public Scene {
 	ModelData model_;
 	Transform3d transform_{ {1.0f,1.0f,1.0f},{0.0f,0.0f,0.0f },{0.0f,0.0f,0.0f} };
-
-
 public:
 
 	void Initialize() override;
@@ -17,7 +15,6 @@ public:
 	void Draw() override;
 
 	Title();
-	~Title() = default;
 	Title(const Title&) = delete;
 	Title& operator=(const Title&) = delete;
 };

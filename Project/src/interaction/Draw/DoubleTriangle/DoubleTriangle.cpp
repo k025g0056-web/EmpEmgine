@@ -1,5 +1,12 @@
 #include"DoubleTriangle.h"
 #include"Internal/DX12Mechanics/DX12Mechanics.h"
+
+void DoubleTriangle::Initialize(ID3D12Device* device) {
+	Shape::Initialize(device, true);
+	vertexResource = DX12Mechanics::CreateBufferResource(device, sizeof(VertexData) * 6);
+	vertexBufferView_ = DX12Mechanics::GenerateVertexBufferView<VertexData>(vertexResource.Get(), 6);
+}
+
 void DoubleTriangle::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera, 
 	const Transform3d&transform,int id) {
 	ChangeTransform(transform);
@@ -49,8 +56,10 @@ void DoubleTriangle::Draw(ID3D12GraphicsCommandList* commandList, const Camera3d
 	DrawCallVertex(commandList, vertexBufferView_,id, 6,1);
 }
 
-void DoubleTriangle::Initialize(ID3D12Device* device) {
-	Shape::Initialize(device,true);
-	vertexResource = DX12Mechanics::CreateBufferResource(device, sizeof(VertexData) * 6);
-	vertexBufferView_ = DX12Mechanics::GenerateVertexBufferView<VertexData>(vertexResource.Get(), 6);
+bool DoubleTriangle::GetEnableLight() { 
+	return enableLight;
+}
+
+void DoubleTriangle::SetEnableLight(bool enable) { 
+	enableLight = enable;
 }

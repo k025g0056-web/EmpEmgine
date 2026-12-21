@@ -1,6 +1,12 @@
 #include"Triangle.h"
 #include"Internal/DX12Mechanics/DX12Mechanics.h"
 
+void Triangle::Initialize(ID3D12Device* device) {
+	Shape::Initialize(device, false);//親が先やでん
+	vertexResource = DX12Mechanics::CreateBufferResource(device, sizeof(VertexData) * 3);
+	vertexBufferView_ = DX12Mechanics::GenerateVertexBufferView<VertexData>(vertexResource.Get(), 3);
+}
+
 void Triangle::DrawTriangle(const Vector3& v0, const Vector3& v1, const Vector3& v2, ID3D12GraphicsCommandList* commandList,
 	int id,const Vector4& color) {
 	ChangeVertex(v0, v1, v2);
@@ -55,10 +61,4 @@ void Triangle::ChangeVertex(const Vector3& v0, const Vector3& v1, const Vector3&
 		isVertexDirty_ = true;
 		v0_ = v0; v1_ = v1; v2_ = v2;
 	}
-}
-
-void Triangle::Initialize(ID3D12Device* device) {
-	Shape::Initialize(device,false);//親が先やでん
-	vertexResource = DX12Mechanics::CreateBufferResource(device, sizeof(VertexData) * 3);
-	vertexBufferView_ = DX12Mechanics::GenerateVertexBufferView<VertexData>(vertexResource.Get(), 3);
 }

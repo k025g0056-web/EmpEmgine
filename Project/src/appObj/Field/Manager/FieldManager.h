@@ -10,6 +10,6 @@ public:
 	void Finalize();
 	void ResetField(std::unique_ptr<Field>& field);
 
-	Field* GetWind() { return wind_.get(); }
+	Field* GetWind();
 };
 

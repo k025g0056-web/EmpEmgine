@@ -82,3 +82,7 @@ void ManagementDirectionalLight::Release() {
 		directionalLightData_ = nullptr;
 	}
 }
+
+Vector3 ManagementDirectionalLight::GetDirection() { 
+	return directionalLightData_->direction;
+}

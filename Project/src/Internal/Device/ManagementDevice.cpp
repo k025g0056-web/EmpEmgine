@@ -1,4 +1,8 @@
 #include"ManagementDevice.h"
+#include<cassert>
+#include"Log/ManagementLog.h"
+#pragma comment(lib,"d3d12.lib")
+#pragma comment(lib,"dxgi.lib")
 
 void ManagementDevice::CreateDevice(IDXGIAdapter4* useAdaptor) {
 	//機能レベルとログ出力用の文字列
@@ -26,4 +30,8 @@ void ManagementDevice::CreateDevice(IDXGIAdapter4* useAdaptor) {
 
 void ManagementDevice::Release() {
 	device_.Reset();
+}
+
+ID3D12Device* ManagementDevice::GetDevice()const {
+	return device_.Get();
 }

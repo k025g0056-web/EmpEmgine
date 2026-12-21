@@ -1,5 +1,9 @@
 #include"DrawManager.h"
 
+void DrawManager::Initialize(ID3D12Device* device) {
+	device_ = device; 
+}
+
 void DrawManager::ResetUsedCount() {
 	usedTriangle_ = 0;
 	usedDoubleTriangle_ = 0;
@@ -125,4 +129,12 @@ void DrawManager::DrawParticle(int modelId, const std::vector<Transform3d>& tran
 	model.Draw(commandList_,
 		*SceneSystem::GetCamera(),
 		transforms, colors,count);
+}
+
+void DrawManager::SetPostDrawFunc(std::function<void()> func) {
+	postDrawFunc_ = func;
+}
+
+void DrawManager::SetCommandList(ID3D12GraphicsCommandList* commandList) {
+	commandList_ = commandList; 
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include"Vector2.h"
 #include"Vertex42d.h"
+
 struct Matrix3x3{
 	float m[3][3];
 };

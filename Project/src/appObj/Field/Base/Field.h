@@ -15,7 +15,7 @@ public:
 
 	virtual void Update(Vector3& velocity,float deltaTime);
 
-	Vector3 GetAcceleration() const{ return acceleration_; }
-	AABB GetArea() const { return area_; }
+	Vector3 GetAcceleration() const;
+	AABB GetArea() const;
 };
 

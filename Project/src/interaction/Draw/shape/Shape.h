@@ -29,9 +29,9 @@ protected:
 	D3D12_INDEX_BUFFER_VIEW indexBufferView_{};
 
 	Transform3d transform3d_{};
-
 	bool isVertexDirty_ = true;
 	bool isTransformDirty_ = true;
+
 	void GenerateMaterial(ID3D12Device* device,const Vector4& color,bool enableLighting);
 	void GenerateWvpResource(ID3D12Device* device);
 	void DrawCallVertex(ID3D12GraphicsCommandList* commandList,
@@ -43,9 +43,7 @@ protected:
 
 	void SetColor(const Vector4& color);
 	void ChangeTransform(const Transform3d& transform);
-	void SetUvTransForm(const Transform3d& uvTransform) { 
-		Matrix4x4 uvTransformMatrix = Affine3D22D(uvTransform);
-		materialData->uvTransform = uvTransformMatrix; }
+	void SetUvTransForm(const Transform3d& uvTransform);
 	void SetUpCommonDrawState(ID3D12GraphicsCommandList* commandList,
 		int id);
 	void SetUpCommonDrawState(ID3D12GraphicsCommandList* commandList);

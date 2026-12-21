@@ -33,22 +33,22 @@ public:
 	void PostDraw();
 	void End();
 	void SetWindowColor(Vector4 color);
-	
 	void DrawLight();
 
-	LoaderManager& Resource() { return loader_; }
-	DrawManager& Draw() { return drawManager_; }
-	ID3D12Device* GetDevice() { return managementDevice_.GetDevice(); }
-	float DeltaTime() { return framerate_.GetDeltaTime(); }
-	int GetWhite1x1() { return white1x1; }
+	LoaderManager& Resource();
+	DrawManager& Draw();
+	float DeltaTime();
+	int GetWhite1x1();
+
 	void RebindRenderTarget();
 	std::mt19937& GetRandom() { return randomEngine_; }
 	SrvSlot GetHeapId();
-	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUPtr(UINT index) { return managementDescriptHeap_.GetCPUPtr(index); }
-	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index) { return managementDescriptHeap_.GetGPUPtr(index); }
-	Math GetMath() { return math_; }
-	DataFile Data() { return dataFile_; }
-	void Signal() { managementCommand_.WaitForGPU(); }
+	D3D12_CPU_DESCRIPTOR_HANDLE GetCPUPtr(UINT index);
+	D3D12_GPU_DESCRIPTOR_HANDLE GetGPUPtr(UINT index);
+	Math GetMath();
+	DataFile Data();
+	void Signal();
+	Pipeline& GetPipeLine(const std::string& name);
 
 private:
 	//エンジンの変数

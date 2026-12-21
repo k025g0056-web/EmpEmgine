@@ -16,6 +16,7 @@ struct Matrix4x4{
 				Ans.m[i][j] = sum;
 			}
 		}
+
 		return Ans;
 	}
 };

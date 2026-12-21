@@ -115,3 +115,7 @@ void ManagementPointLight::Release() {
 		pointLightData_ = nullptr;
 	}
 }
+
+Vector3 ManagementPointLight::GetDirection() { 
+	return pointLightData_->position; 
+}

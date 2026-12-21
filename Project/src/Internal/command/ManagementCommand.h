@@ -40,35 +40,27 @@ class ManagementCommand {
 public:
 
 	void Initialize(ID3D12Device* device);
-	ID3D12CommandQueue* GetCommandQueue() const{ return commandQueue_.Get(); }
-	ID3D12CommandAllocator* GetCommandAllocator()const { return frameAllocators_[backBufferIndex].Get(); }
-	ID3D12GraphicsCommandList* GetCommandList()const { return commandList_.Get(); }
-	HANDLE GetFenceEvent() { return fenceEvent_; }
-	uint64_t& GetFenceValue() { return frameFenceValues_[backBufferIndex]; }
-	ID3D12Fence* GetFence() { return fence_.Get(); }
+
+	//getter
+	ID3D12CommandQueue* GetCommandQueue() const;
+	ID3D12CommandAllocator* GetCommandAllocator()const;
+	ID3D12GraphicsCommandList* GetCommandList()const;
+	HANDLE GetFenceEvent();
+	uint64_t& GetFenceValue();
+	ID3D12Fence* GetFence();
+
 	void LoadCommand(IDXGISwapChain4* swapChain, const RTV& rtvHandles, const SCR& swapChainResources,ID3D12DescriptorHeap* dsvDescriptorHeap);
 	void SetRenderTarget(D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle, D3D12_CPU_DESCRIPTOR_HANDLE dsvHandle);
 	void KickCommand(IDXGISwapChain4* swapChain);
 	void FenceRelease();
 	void CommandRelease();
-	
-	void SetClearColor(Vector4 color) {
-		clearColor_[0] = color.x;
-		clearColor_[1] = color.y;
-		clearColor_[2] = color.z;
-		clearColor_[3] = color.w;
-	}
-
-	void WaitForGPU() {
-		SendSignal();
-		WaitingGPU();
-	}
-
-	void SetIsVsnc_(bool flag) { isVsnc_ = static_cast<int>(flag); }
-
+	void WaitForGPU();
 	void WaitCompleteCommand();
 	void Excute();
 	void Present(IDXGISwapChain4* swapChain);
+
+	void SetClearColor(Vector4 color);
+	void SetIsVsnc_(bool flag);
 
 	//細分化関数群
 	void SetRSViewPort(D3D12_VIEWPORT viewPort);

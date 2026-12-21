@@ -14,7 +14,6 @@ class SceneFactory:public AbstractSceneFactory{
 		{ "Over", 3 }
 	} };
 
-
 public:
 	void Gui()override;
 	std::unique_ptr<Scene> CreateScene(const std::string& sceneName)override;

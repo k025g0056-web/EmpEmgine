@@ -12,16 +12,15 @@ class ManagementFrameRate{
 	float gameSpeed_;
 
 public:
-	bool GetIsVsnc() { return isVsnc_; }
-
 	void Initialize();
-
 	void Update();
 
 	//エンジンの進み具合で設定に切り替える
 	void GUI();
 
-	float GetDeltaTime() { return deltaTime*gameSpeed_; }
+	float GetDeltaTime();
+	float GetPureDeltaTime();
+	bool GetIsVsnc();
 };
 
 

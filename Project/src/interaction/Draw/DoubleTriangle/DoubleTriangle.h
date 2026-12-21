@@ -11,6 +11,6 @@ public:
 	void Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera, const Transform3d& transform,
 		int id);
 
-	bool GetEnableLight() { return enableLight; }
-	void SetEnableLight(bool enable) { enableLight = enable; }
+	bool GetEnableLight();
+	void SetEnableLight(bool enable);
 };

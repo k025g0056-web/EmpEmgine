@@ -28,3 +28,4 @@ struct SoundData {
 	//バッファ
 	std::vector<BYTE> buffer;
 };
+

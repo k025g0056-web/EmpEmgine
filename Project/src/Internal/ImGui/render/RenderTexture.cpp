@@ -6,8 +6,8 @@ void RenderTexture::Initialize(
     ID3D12Device* device,
     UINT width,
     UINT height,
-
     D3D12_CPU_DESCRIPTOR_HANDLE rtvHandle, UINT handleNum){
+
     rtv_ = rtvHandle;
     handleNum_ = handleNum;
 
@@ -84,8 +84,8 @@ void RenderTexture::Initialize(
 
 void RenderTexture::Begin(
     ID3D12GraphicsCommandList* cmd,
-    D3D12_CPU_DESCRIPTOR_HANDLE dsv)
-{
+    D3D12_CPU_DESCRIPTOR_HANDLE dsv){
+    
     D3D12_RESOURCE_BARRIER barrier{};
 
     barrier.Type =
@@ -124,8 +124,8 @@ void RenderTexture::Begin(
 }
 
 void RenderTexture::End(
-    ID3D12GraphicsCommandList* cmd)
-{
+    ID3D12GraphicsCommandList* cmd){
+
     D3D12_RESOURCE_BARRIER barrier{};
 
     barrier.Type =
@@ -215,7 +215,6 @@ void RenderTexture::Release() {
         texture_ = nullptr;
     }
 }
-
 
 D3D12_GPU_DESCRIPTOR_HANDLE RenderTexture::GetSRV() const{
     return EmpSystems::GetInstance()->GetGPUPtr(handleNum_);

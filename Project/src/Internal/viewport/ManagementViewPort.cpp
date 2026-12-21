@@ -48,3 +48,15 @@ void ManagementViewPort::Resize(ID3D12Device* device, UINT width, UINT height) {
 		static_cast<int>(width),
 		static_cast<int>(height));
 }
+
+D3D12_VIEWPORT ManagementViewPort::GetViewPort() { 
+	return viewport; 
+}
+
+D3D12_RECT ManagementViewPort::GetScissorRect() {
+	return scissorRect;
+}
+
+ID3D12Resource* ManagementViewPort::GetDepthStencilResource() {
+	return depthStencilResource_.Get();
+}

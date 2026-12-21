@@ -19,7 +19,6 @@ public:
 	void Draw() override;
 
 	GameManager();
-	~GameManager() = default;
 	GameManager(const GameManager&) = delete;
 	GameManager& operator=(const GameManager&) = delete;
 private:

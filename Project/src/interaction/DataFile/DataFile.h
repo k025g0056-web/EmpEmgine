@@ -5,7 +5,7 @@ class DataFile{
 	Loader load_;
 	Saver save_;
 public:
-	Loader Load() { return load_; }
-	Saver Save() { return save_; }
+	Loader Load();
+	Saver Save();
 };
 

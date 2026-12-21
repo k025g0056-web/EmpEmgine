@@ -164,3 +164,7 @@ void ManagementSpotLight::Release() {
 		spotLightData_ = nullptr;
 	}
 }
+
+Vector3 ManagementSpotLight::GetDirection() {
+	return spotLightData_->position;
+}

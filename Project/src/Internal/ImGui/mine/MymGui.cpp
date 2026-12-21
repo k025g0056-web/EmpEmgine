@@ -26,8 +26,6 @@ void MymGui::Initialize(HWND hWnd, ID3D12Device* device,
 		nullptr,
 		io.Fonts->GetGlyphRangesJapanese());
 
-
-
 	//こいつは最後♪
 	io.Fonts->Build();
 #endif // USE_IMGUI
@@ -43,10 +41,8 @@ void MymGui::NewFrame() {
 
 void MymGui::DemoShowWindow() {
 #ifdef USE_IMGUI
-
 	//開発用の処理ここを固有に切り替えるも良し
 	ImGui::ShowDemoWindow();
-
 #endif // USE_IMGUI
 }
 

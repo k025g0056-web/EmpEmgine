@@ -10,9 +10,18 @@ Input* Input::GetInstance() {
 	static Input instance_;
 	return &instance_;
 }
-KeyBoard* Input::GetKeyBoard() { return KeyBoard::GetInstance(); }
-Mouse* Input::GetMouse() { return Mouse::GetInstance(); }
-Pad* Input::GetPad() { return Pad::GetInstance(); }
+
+KeyBoard* Input::GetKeyBoard() { 
+	return KeyBoard::GetInstance();
+}
+
+Mouse* Input::GetMouse() { 
+	return Mouse::GetInstance();
+}
+
+Pad* Input::GetPad() {
+	return Pad::GetInstance();
+}
 
 void Input::InputAllUpdate() {
 	GetKeyBoard()->Update();
@@ -32,5 +41,4 @@ void Input::Finalize() {
 		directInput_.Reset();
 		directInput_ = nullptr;
 	}
-
 }

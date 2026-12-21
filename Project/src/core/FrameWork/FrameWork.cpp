@@ -1,9 +1,12 @@
 #include "FrameWork.h"
 #include"core/internal/EmpSystems.h"
+
 void FrameWork::Run() {
+
 	//必ず最初に初期化する
 	EmpSystems::GetInstance()->Initialize(config_.width,config_.height);
 	Initialize(config_);
+
 	//ゲームのメインループ
 	while (EmpSystems::GetInstance()->ProcessMessage() == 0) {
 		//フレームの開始

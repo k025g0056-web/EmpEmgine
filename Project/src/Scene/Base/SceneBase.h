@@ -14,8 +14,6 @@ public:
 
 	virtual void Draw();
 
-	void SetWindowWidth(int windowWidth) { windowWidth_ = windowWidth; }
-	void SetWindowHeight(int windowHeight) { windowHeight_ = windowHeight; }
-
-
+	void SetWindowWidth(int windowWidth);
+	void SetWindowHeight(int windowHeight);
 };

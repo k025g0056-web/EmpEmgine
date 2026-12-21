@@ -46,3 +46,7 @@ Math EmpEngine::GetMath() {
 DataFile EmpEngine::Data() {
 	return EmpSystems::GetInstance()->Data();
 }
+
+Pipeline& EmpEngine::GetPipeLine(const std::string& name) {
+	return EmpSystems::GetInstance()->GetPipeLine(name);
+}

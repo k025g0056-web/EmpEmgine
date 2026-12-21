@@ -46,6 +46,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource>DX12Mechanics::CreateBufferResource(ID3D12
 		OutputDebugStringW(buf);
 		return nullptr;
 	}
+
 	return resource;
 }
 

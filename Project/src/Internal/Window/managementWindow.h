@@ -6,7 +6,6 @@
 #include"externals/imgui/imgui_impl_dx12.h"
 #include"externals/imgui/imgui_impl_win32.h"
 
-
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wPram, LPARAM lParam);
 #endif // USE_IMGUI
 class ManagementWindow {
@@ -28,14 +27,14 @@ public:
 	void Initialize(int kWindowWidth, int kWindowHeight);
 	void GenerateWindow(int kWindowWidth, int kWindowHeight);
 	void SetWindowSize(unsigned int index, int windowWidth, int windowHeight);
-
 	void Release();
+
 	HWND GetHwnd(unsigned int i);
 	RECT GetRect(unsigned int i);
-	bool& GetResizePending() { return resizePending_; }
-	UINT GetPendingWidth() { return pendingWidth_; }
-	UINT GetPendingHeight() { return pendingHeight_; }
-	void SetResizePending(bool resizePending) { resizePending_ = resizePending; }
-	void SetWindowPendingWidth(UINT width) { pendingWidth_ = width; }
-	void SetWindowPendingHeight(UINT height) { pendingHeight_ = height; }
+	bool& GetResizePending();
+	UINT GetPendingWidth();
+	UINT GetPendingHeight();
+	void SetResizePending(bool resizePending);
+	void SetWindowPendingWidth(UINT width);
+	void SetWindowPendingHeight(UINT height);
 };

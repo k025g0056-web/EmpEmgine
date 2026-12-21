@@ -6,8 +6,6 @@
 
 class Sprite :public Shape{
 	Vector2 vec_[4]{};
-
-
 public:
 	void Initialize(ID3D12Device* device);
 	void Draw(ID3D12GraphicsCommandList* commandList, const Camera3d& camera, const Transform3d& transform,

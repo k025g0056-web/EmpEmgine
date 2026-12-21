@@ -38,19 +38,19 @@ class Model : public Shape {
     std::vector<D3D12_VERTEX_BUFFER_VIEW> vertexBufferViews_;
     std::vector<VertexData*> vertexDataPtrs_; // Map済みポインタをメッシュごとに保持
 
-    float       timer_ = 0.0f;
-    float       compressionT_ = 0.0f;
+    float timer_ = 0.0f;
+    float compressionT_ = 0.0f;
     CompressConfig config_;
-    bool        isCompressing_ = false;
+    bool  isCompressing_ = false;
 
     std::vector<D3D12_GPU_DESCRIPTOR_HANDLE> meshTextureHandles_;
     inline static Pipeline* pipeline_ = nullptr;
 public:
-    void SetModel(ModelData modelData) { modelData_ = modelData; }
+    void SetModel(ModelData modelData);
 
     void Initialize(ID3D12Device* device, const int& modelData);
     void StartCompress(const CompressConfig& config);
-    bool IsFinished() const { return compressionT_ >= 1.0f; }
+    bool IsFinished() const;
     void Update(float dt);
     void UpdateVertices();
     void Draw(
@@ -60,16 +60,6 @@ public:
     void StartCompression();
     void FinishCompression();
 
-    void ReleaseModel() {
-        for (auto& r : vertexResources_) {
-            r.Reset();
-        }
-
-        meshWvpData_.clear();
-        meshWvpResource_.clear();
-        vertexResources_.clear();
-
-    }
-
+    void ReleaseModel();
     static void SetPipeline(Pipeline* pipeline) { pipeline_ = pipeline; }
 };

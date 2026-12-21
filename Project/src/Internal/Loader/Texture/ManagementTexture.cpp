@@ -26,12 +26,12 @@ DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& file
 	OutputDebugStringW(ManagementLog::ConvertString(filepath).c_str());
 	OutputDebugStringW(L"\n");
 
-
 	DirectX::ScratchImage image{};
 	std::string path = filepath;
 	if (path.find('/') == std::string::npos && path.find('\\') == std::string::npos) {
 		path = "resources/Image/" + path;
 	}
+
 	std::wstring filePathW = ManagementLog::ConvertString(path);
 	// 拡張子を取得する
 	std::wstring ext = filePathW.substr(filePathW.find_last_of(L'.'));
@@ -43,8 +43,7 @@ DirectX::ScratchImage ManagementTexture::LoadTextureFile(const std::string& file
 	if (ext == L".hdr" || ext == L".exr") {
 		// HDR系はWICじゃなくてこっち
 		hr = DirectX::LoadFromHDRFile(filePathW.c_str(), nullptr, image);
-	}
-	else {
+	}else {
 		// jpgのときはFORCE_SRGBを外す！
 		DirectX::WIC_FLAGS flag = (ext == L".jpg" || ext == L".jpeg")
 			? DirectX::WIC_FLAGS_NONE
@@ -85,8 +84,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> ManagementTexture::CreateTextureResource(
 
 void ManagementTexture::BuildResourceDesc(
 	D3D12_RESOURCE_DESC& resourceDesc,
-	const DirectX::TexMetadata& metadata)
-{
+	const DirectX::TexMetadata& metadata){
 	resourceDesc.Dimension = static_cast<D3D12_RESOURCE_DIMENSION>(metadata.dimension);
 	resourceDesc.Alignment = 0;
 	resourceDesc.Width = metadata.width;

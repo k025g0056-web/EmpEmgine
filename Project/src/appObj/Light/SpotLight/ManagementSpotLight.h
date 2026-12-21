@@ -15,6 +15,6 @@ public:
 	void GUI();
 	void Release();
 
-	Vector3 GetDirection() { return spotLightData_->position; }
+	Vector3 GetDirection();
 };
 

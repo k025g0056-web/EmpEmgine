@@ -10,7 +10,6 @@ public:
 	void Draw() override;
 
 	Clear();
-	~Clear() = default;
 	Clear(const Clear&) = delete;
 	Clear& operator=(const Clear&) = delete;
 };

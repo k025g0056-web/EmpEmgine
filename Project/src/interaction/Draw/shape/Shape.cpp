@@ -123,3 +123,8 @@ D3D12_GPU_DESCRIPTOR_HANDLE Shape::ResolveTexture(int textureId) const {
 ModelData Shape::ResolveModel(int modelId) const{
 	return EmpEngine::Resource().Model().GetModel(modelId);
 }
+
+void Shape::SetUvTransForm(const Transform3d& uvTransform) {
+	Matrix4x4 uvTransformMatrix = Affine3D22D(uvTransform);
+	materialData->uvTransform = uvTransformMatrix;
+}

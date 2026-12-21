@@ -117,3 +117,7 @@ Node ManagementModel::ReadNode(aiNode* node) {
 
 	return result;
 }
+
+ModelData ManagementModel::GetModel(int id) { 
+	return modelData_[id];
+}

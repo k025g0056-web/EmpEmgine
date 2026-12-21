@@ -68,3 +68,15 @@ void ManagementFrameRate::GUI() {
 	ImGui::DragFloat("FrameOffset", &FPSOffset, 1.0f, 1.0f, 10.0f);
 	ImGui::End();
 }
+
+bool ManagementFrameRate::GetIsVsnc() { 
+	return isVsnc_; 
+}
+
+float ManagementFrameRate::GetDeltaTime() {
+	return deltaTime * gameSpeed_; 
+}
+
+float ManagementFrameRate::GetPureDeltaTime() {
+	return deltaTime;
+}

@@ -29,7 +29,7 @@ class Particle3D :public Shape{
 
     inline static Pipeline* pipeline_ = nullptr;
 public:
-    void SetModel(ModelData modelData) { modelData_ = modelData; }
+    void SetModel(ModelData modelData);
 
     void Initialize(ID3D12Device* device, const int& modelData, int SpawnCount);
     void Draw(
@@ -38,14 +38,7 @@ public:
         const std::vector<Transform3d>& transform,
         const std::vector<Vector4>& color,int SpawnCount);
 
-    void ReleaseModel() {
-        for (auto& r : vertexResources_) {
-            r.Reset();
-        }
-
-        vertexResources_.clear();
-    }
-
-    static void SetPipeline(Pipeline* pipeline) { pipeline_ = pipeline; }
+    void ReleaseModel();
+    static void SetPipeline(Pipeline* pipeline);
 };
 

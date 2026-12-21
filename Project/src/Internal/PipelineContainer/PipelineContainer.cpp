@@ -18,6 +18,7 @@ Pipeline& PipelineContainer::GetPipeLine(const std::string& name) {
 }
 
 void PipelineContainer::Release() {
+	pipelines_.clear();
 	shaderCompiler_.Release();
 }
 

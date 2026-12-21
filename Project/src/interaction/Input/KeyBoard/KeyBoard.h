@@ -16,7 +16,8 @@ class KeyBoard{
 	std::array<BYTE, KEY_MAX>key_;
 	std::array<BYTE, KEY_MAX>preKey_;
 
-
+	void GetKeyStateDI();
+	void GetKeyStateVk();
 public:
 	static KeyBoard* GetInstance();
 	Microsoft::WRL::ComPtr<IDirectInput8> Initialize(HWND hwnd, Microsoft::WRL::ComPtr<IDirectInput8> directInput);
@@ -32,9 +33,5 @@ private:
 	KeyBoard() = default;
 	KeyBoard(const KeyBoard&) = delete;
 	KeyBoard& operator=(const KeyBoard&) = delete;
-	void GetKeyStateDI();
-	void GetKeyStateVk();
-
-
 };
 

@@ -200,6 +200,7 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
     <ClCompile Include="src\appObj\Light\PointLight\ManagementPointLight.cpp" />
     <ClCompile Include="src\appObj\Light\SpotLight\ManagementSpotLight.cpp" />
+    <ClCompile Include="src\DataModel\Vector4.cpp" />
     <ClCompile Include="src\interaction\DataFile\DataFile.cpp" />
     <ClCompile Include="src\interaction\DataFile\Load\Load.cpp" />
     <ClCompile Include="src\interaction\DataFile\Save\Saver.cpp" />

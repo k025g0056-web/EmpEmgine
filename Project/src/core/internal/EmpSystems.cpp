@@ -54,7 +54,7 @@ void EmpSystems::Initialize(int kWindowWidth, int kWindowHeight) {
 	framerate_.Initialize();
 	pipelinecontainer_.Initialize(managementDevice_.GetDevice());
 	Particle3D::SetPipeline(&pipelinecontainer_.GetPipeLine("Particle"));
-	Model::SetPipeline(&pipelinecontainer_.GetPipeLine("Particle"));
+	Model::SetPipeline(&pipelinecontainer_.GetPipeLine("Object"));
 	std::random_device seedGenerator;
 	std::mt19937 randomEngine(seedGenerator());
 	randomEngine_ = randomEngine;
@@ -146,6 +146,7 @@ void EmpSystems::Release() {
 		cameraResource_.Reset();
 		cameraData_ = nullptr;
 	}
+
 	loader_.Release();
 	managementViewPort_.Release();
 	managementDescriptHeap_.Release();
@@ -263,4 +264,44 @@ SrvSlot EmpSystems::GetHeapId() {
 
 	return managementDescriptHeap_.AllocateSrv(
 		managementDevice_.GetDevice());
+}
+
+Pipeline& EmpSystems::GetPipeLine(const std::string& name) {
+	return pipelinecontainer_.GetPipeLine(name);
+}
+
+LoaderManager& EmpSystems::Resource() { 
+	return loader_; 
+}
+
+void EmpSystems::Signal() {
+	managementCommand_.WaitForGPU();
+}
+
+DrawManager& EmpSystems::Draw() {
+	return drawManager_; 
+}
+
+float EmpSystems::DeltaTime() { 
+	return framerate_.GetDeltaTime();
+}
+
+int EmpSystems::GetWhite1x1() { 
+	return white1x1;
+}
+
+D3D12_CPU_DESCRIPTOR_HANDLE EmpSystems::GetCPUPtr(UINT index) {
+	return managementDescriptHeap_.GetCPUPtr(index);
+}
+
+D3D12_GPU_DESCRIPTOR_HANDLE EmpSystems::GetGPUPtr(UINT index) {
+	return managementDescriptHeap_.GetGPUPtr(index);
+}
+
+Math EmpSystems::GetMath() {
+	return math_; 
+}
+
+DataFile EmpSystems::Data() { 
+	return dataFile_;
 }

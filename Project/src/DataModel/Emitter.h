@@ -7,5 +7,4 @@ struct  Emitter{
 	uint32_t count;
 	float frequency;
 	float frequencyTime;
-
 };

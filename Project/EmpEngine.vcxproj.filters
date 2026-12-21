@@ -201,6 +201,7 @@
     <ClCompile Include="src\appObj\Light\DirectionalLight\ManagementDirectionalLight.cpp" />
     <ClCompile Include="src\appObj\Light\SpotLight\ManagementSpotLight.cpp" />
     <ClCompile Include="src\appObj\Light\AmbientLight\ManagementAmbientLight.cpp" />
+    <ClCompile Include="src\DataModel\Vector4.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Engine">

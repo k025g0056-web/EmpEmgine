@@ -22,6 +22,6 @@ class DebugCamera {
 public:
 	void Initialize();
 	void Update();
-	Vector3 GetTranslate() { return translate_; }
-	Vector3 GetRotate() { return rotate_; }
+	Vector3 GetTranslate();
+	Vector3 GetRotate();
 };

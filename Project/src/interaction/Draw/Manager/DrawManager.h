@@ -40,19 +40,17 @@ class DrawManager {
 	int usedDoubleTriangle_ = 0;
 	int usedSprite_ = 0;
 	int usedSphere_ = 0;
-	
+
 	std::function<void()> postDrawFunc_;
 	Model& GetModelSlot(int modelId);
 	Particle3D& GetParticleSlot(int modelId, int SpawnCount);
 	void ReleaseParticles();
 	void ReleaseModels();
 public:
-	void Initialize(ID3D12Device* device) { device_ = device; }
+	void Initialize(ID3D12Device* device);
 
-	void SetPostDrawFunc(std::function<void()> func) {
-		postDrawFunc_ = func;
-	}
-
+	void SetPostDrawFunc(std::function<void()> func);
+	
 	template<typename T, typename... Args>
 	int Add(Args&&... args) {
 		auto& vec = GetVector<T>();
@@ -76,19 +74,19 @@ public:
 		Get<T>(idx).Draw(commandList_, *SceneSystem::GetCamera(), std::forward<Args>(args)...);
 	}
 
-	void DrawModel(int modelId,const Transform3d& transform,const Vector4& color);
-	void DrawParticle(int modelId,const std::vector<Transform3d>& transforms,const std::vector<Vector4>& colors,int count);
+	void DrawModel(int modelId, const Transform3d& transform, const Vector4& color);
+	void DrawParticle(int modelId, const std::vector<Transform3d>& transforms, const std::vector<Vector4>& colors, int count);
 
 	template<typename T>
 	T& Get(int index) {
 		return GetVector<T>()[index];
 	}
+
 	void Clear();
 	void Release();
-	void SetCommandList(ID3D12GraphicsCommandList* commandList) { commandList_ = commandList; }
-
+	void SetCommandList(ID3D12GraphicsCommandList* commandList);
 	void ResetUsedCount();
-}; 
+};
 
 template<> inline std::vector<Triangle>& DrawManager::GetVector<Triangle>() { return triangles_; }
 template<> inline std::vector<DoubleTriangle>& DrawManager::GetVector<DoubleTriangle>() { return doubleTriangle_; }
