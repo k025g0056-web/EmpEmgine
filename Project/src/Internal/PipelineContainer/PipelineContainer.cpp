@@ -7,6 +7,10 @@ void PipelineContainer::Initialize(ID3D12Device* device) {
 	MakeParticleShaderPipeline(device);
 }
 
+Pipeline& PipelineContainer::GetPipeLine(const std::string& name) {
+
+}
+
 void PipelineContainer::Release() {
 	shaderCompiler_.Release();
 }
@@ -14,6 +18,7 @@ void PipelineContainer::Release() {
 void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 
 	PipelineDesc desc;
+	std::unique_ptr<Pipeline> pipeline = std::make_unique<Pipeline>();
 	std::wstring fileDir = L"Object3D/";
 	desc.psPath = fileDir + L"Object3D";
 	desc.vsPath = fileDir + L"Object3D";
@@ -22,8 +27,9 @@ void PipelineContainer::MakeObjectShaderPipeline(ID3D12Device* device) {
 	desc.rootParam.push_back(
 		{ RootParam::Type::CBV, 5, D3D12_SHADER_VISIBILITY_PIXEL });
 
-	PipelineFactory::GenerateRootSignature(object, desc, device);
-	PipelineFactory::GeneratePSO(object, desc, shaderCompiler_, device);
+	PipelineFactory::GenerateRootSignature(*pipeline, desc, device);
+	PipelineFactory::GeneratePSO(*pipeline, desc, shaderCompiler_, device);
+	pipelines_["Object"] = pipeline.get();
 }
 
 void PipelineContainer::MakeParticleShaderPipeline(ID3D12Device* device) {
