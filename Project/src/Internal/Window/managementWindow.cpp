@@ -1,8 +1,10 @@
 #include"managementWindow.h"
+#include<algorithm>
 
 void ManagementWindow::Initialize(int windowWidth, int windowHeight) {
 	windows_.emplace_back();
 	auto& window = windows_.back();
+	window.type = WindowType::Main;
 	wc_ = {};
 	//ウィンドウプロージャ
 	wc_.lpfnWndProc = WindowProc;
@@ -138,7 +140,7 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 	case WM_DESTROY:
 
 		// OSに対してアプリの終了を伝える
-		if (hwnd==self->GetHwnd(0)) {
+		if (self&&hwnd==self->GetHwnd(0)) {
 			PostQuitMessage(0);
 		}
 
@@ -153,20 +155,29 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 	case WM_SIZE:
 		// インスタンスポインタを取り出す
 		if (self && wparam != SIZE_MINIMIZED) {
-			RECT clientRect{};
-			if (GetClientRect(hwnd, &clientRect)) {
-				const UINT width =
-					static_cast<UINT>(clientRect.right - clientRect.left);
-				const UINT height =
-					static_cast<UINT>(clientRect.bottom - clientRect.top);
+			return 0;
+		}
 
-				if (width > 0 && height > 0) {
-					self->pendingWidth_ = width;
-					self->pendingHeight_ = height;
-					self->resizePending_ = true;
-				}
+		auto* window = self->FindUrWindow(hwnd);
+
+		if (!window) {
+			return 0;
+		}
+
+		RECT clientRect{};
+		if (GetClientRect(hwnd, &clientRect)) {
+			const UINT width =
+				static_cast<UINT>(clientRect.right - clientRect.left);
+			const UINT height =
+				static_cast<UINT>(clientRect.bottom - clientRect.top);
+
+			if (width > 0 && height > 0) {
+				window->pendingWidth_ = width;
+				window->pendingHeight_ = height;
+				window->resizePending_ = true;
 			}
 		}
+
 		return 0;
 	}
 
@@ -180,28 +191,28 @@ void ManagementWindow::Release() {
 
 }
 
-bool& ManagementWindow::GetResizePending() { 
-	return resizePending_; 
+bool& ManagementWindow::GetResizePending(unsigned int i) {
+	return windows_[i].resizePending_; 
 }
 
-UINT ManagementWindow::GetPendingWidth() {
-	return pendingWidth_; 
+UINT ManagementWindow::GetPendingWidth(unsigned int i) {
+	return  windows_[i].pendingWidth_;
 }
 
-UINT ManagementWindow::GetPendingHeight() {
-	return pendingHeight_; 
+UINT ManagementWindow::GetPendingHeight(unsigned int i) {
+	return  windows_[i].pendingHeight_;
 }
 
 void ManagementWindow::SetResizePending(bool resizePending) { 
-	resizePending_ = resizePending; 
+	windows_[0].resizePending_ = resizePending;
 }
 
 void ManagementWindow::SetWindowPendingWidth(UINT width) {
-	pendingWidth_ = width;
+	windows_[0].pendingWidth_ = width;
 }
 
 void ManagementWindow::SetWindowPendingHeight(UINT height) { 
-	pendingHeight_ = height; 
+	windows_[0].pendingHeight_ = height;
 }
 
 void ManagementWindow::GUI() {
@@ -214,4 +225,16 @@ void ManagementWindow::GUI() {
 	ImGui::End();
 #endif // USE_IMGUI
 
+}
+
+WindowData* ManagementWindow::FindUrWindow(HWND hwnd) {
+	auto it = std::find_if(windows_.begin(), windows_.end(),
+		[hwnd](const WindowData& window) {
+			return window.hwnd_ == hwnd;
+		});
+	if (it==windows_.end()) {
+		return nullptr;
+	}
+
+	return &*it;
 }
