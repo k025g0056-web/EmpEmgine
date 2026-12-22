@@ -210,14 +210,14 @@ void EmpSystems::RebindRenderTarget() {
 }
 
 void EmpSystems::ResizeWindow() {
-	if (!managementWindow_.GetResizePending()) {
+	if (!managementWindow_.GetResizePending(0)) {
 		return;
 	}
 
-	const UINT width = managementWindow_.GetPendingWidth();
-	const UINT height = managementWindow_.GetPendingHeight();
+	const UINT width = managementWindow_.GetPendingWidth(0);
+	const UINT height = managementWindow_.GetPendingHeight(0);
 
-	managementWindow_.SetResizePending(false);
+	managementWindow_.SetResizePending(false,0);
 
 	if (width==0||height==0) {
 		return;

@@ -203,16 +203,16 @@ UINT ManagementWindow::GetPendingHeight(unsigned int i) {
 	return  windows_[i].pendingHeight_;
 }
 
-void ManagementWindow::SetResizePending(bool resizePending) { 
-	windows_[0].resizePending_ = resizePending;
+void ManagementWindow::SetResizePending(bool resizePending, unsigned int i) {
+	windows_[i].resizePending_ = resizePending;
 }
 
-void ManagementWindow::SetWindowPendingWidth(UINT width) {
-	windows_[0].pendingWidth_ = width;
+void ManagementWindow::SetWindowPendingWidth(UINT width, unsigned int i) {
+	windows_[i].pendingWidth_ = width;
 }
 
-void ManagementWindow::SetWindowPendingHeight(UINT height) { 
-	windows_[0].pendingHeight_ = height;
+void ManagementWindow::SetWindowPendingHeight(UINT height, unsigned int i) {
+	windows_[i].pendingHeight_ = height;
 }
 
 void ManagementWindow::GUI() {

@@ -44,7 +44,7 @@ public:
 	bool& GetResizePending(unsigned int i);
 	UINT GetPendingWidth(unsigned int i);
 	UINT GetPendingHeight(unsigned int i);
-	void SetResizePending(bool resizePending);
-	void SetWindowPendingWidth(UINT width);
-	void SetWindowPendingHeight(UINT height);
+	void SetResizePending(bool resizePending, unsigned int i);
+	void SetWindowPendingWidth(UINT width, unsigned int i);
+	void SetWindowPendingHeight(UINT height, unsigned int i);
 };
