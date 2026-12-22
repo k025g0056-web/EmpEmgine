@@ -9,9 +9,20 @@
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wPram, LPARAM lParam);
 #endif // USE_IMGUI
 class ManagementWindow {
+	enum class WindowType{
+		Main,
+		Sub
+	};
+
 	struct WindowData {
 		RECT wrc_;
 		HWND hwnd_;
+
+		WindowType type = WindowType::Sub;
+
+		UINT pendingWidth_ = 0;
+		UINT pendingHeight_ = 0;
+		bool resizePending_ = false;
 	};
 
 	static LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);

@@ -130,13 +130,18 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 		return true;
 	}
 #endif // USE_IMGUI
+	auto* self = reinterpret_cast<ManagementWindow*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// メッセージに応じてゲーム固有の処理を行う
 	switch (msg) {
 		// ウィンドウが破棄された
 	case WM_DESTROY:
+
 		// OSに対してアプリの終了を伝える
-		PostQuitMessage(0);
+		if (hwnd==self->GetHwnd(0)) {
+			PostQuitMessage(0);
+		}
+
 		return 0;
 
 	case WM_COMMAND:
@@ -147,8 +152,6 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 
 	case WM_SIZE:
 		// インスタンスポインタを取り出す
-		auto* self = reinterpret_cast<ManagementWindow*>(GetWindowLongPtr(hwnd, GWLP_USERDATA));
-
 		if (self && wparam != SIZE_MINIMIZED) {
 			RECT clientRect{};
 			if (GetClientRect(hwnd, &clientRect)) {
