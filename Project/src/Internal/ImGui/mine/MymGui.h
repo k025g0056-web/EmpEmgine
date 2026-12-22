@@ -28,4 +28,6 @@ public:
 		ID3D12DescriptorHeap* srvDescriptorHeap);
 	void EndD12(ID3D12GraphicsCommandList* commnadList);
 	void ShutDownD12();
+
+	void RenderViewPort();
 };

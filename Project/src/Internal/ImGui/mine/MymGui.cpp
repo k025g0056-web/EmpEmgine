@@ -62,11 +62,6 @@ void MymGui::End(ID3D12DescriptorHeap* srvDescriptorHeap,ID3D12GraphicsCommandLi
 	Render();
 	SettingHeap(srvDescriptorHeap, commnadList);
 	ImGui_ImplDX12_RenderDrawData(ImGui::GetDrawData(), commnadList);
-	if (ImGui::GetIO().ConfigFlags&ImGuiConfigFlags_ViewportsEnable ) {
-		ImGui::UpdatePlatformWindows();
-		ImGui::RenderPlatformWindowsDefault();
-	}
-
 #endif // USE_IMGUI
 }
 
@@ -120,6 +115,17 @@ void MymGui::EndD12(ID3D12GraphicsCommandList* commnadList) {
 void MymGui::ShutDownD12() {
 #ifdef USE_IMGUI
 	ImGui_ImplDX12_Shutdown();
+#endif // USE_IMGUI
+
+}
+
+void MymGui::RenderViewPort() {
+#ifdef USE_IMGUI
+	if (ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
+		ImGui::UpdatePlatformWindows();
+		ImGui::RenderPlatformWindowsDefault();
+	}
+
 #endif // USE_IMGUI
 
 }

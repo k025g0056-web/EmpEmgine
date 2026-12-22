@@ -101,6 +101,11 @@ void EmpSystems::Begin() {
 	renderTexture_.Begin(managementCommand_.GetCommandList(), managementDescriptHeap_.GetDsvHandle());
 #endif // USE_IMGUI
 	drawManager_.SetCommandList(managementCommand_.GetCommandList());
+#ifdef USE_IMGUI
+	ImGui::Begin("Settings");
+
+	ImGui::End();
+#endif // USE_IMGUI
 	managementWindow_.GUI();
 	
 }
@@ -132,6 +137,10 @@ void EmpSystems::End() {
 #endif // USE_IMGUI
 
 	managementCommand_.KickCommand(managementSwapChain_.GetSwapChain());
+#ifdef USE_IMGUI
+	mymGui_.RenderViewPort();
+#endif // USE_IMGUI
+
 	framerate_.Update();
 	managementCommand_.SetIsVsnc_(framerate_.GetIsVsnc());
 }
