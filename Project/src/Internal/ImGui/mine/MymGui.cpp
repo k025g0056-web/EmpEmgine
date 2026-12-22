@@ -9,7 +9,12 @@ void MymGui::Initialize(HWND hWnd, ID3D12Device* device,
 #ifdef USE_IMGUI
 	IMGUI_CHECKVERSION();
 	ImGui::CreateContext();
+	ImGuiIO& io = ImGui::GetIO();
+	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
 	ImGui::StyleColorsDark();
+
 	ImGui_ImplWin32_Init(hWnd);
 	ImGui_ImplDX12_Init(device,
 		swapChainDesc.BufferCount,
@@ -17,10 +22,7 @@ void MymGui::Initialize(HWND hWnd, ID3D12Device* device,
 		srvDescriptorHeap,
 		srvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
 		srvDescriptorHeap->GetGPUDescriptorHandleForHeapStart());
-	ImGuiIO& io = ImGui::GetIO();
-	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+
 	io.Fonts->AddFontFromFileTTF(
 		"C:/Windows/Fonts/msgothic.ttc",
 		18.0f,
