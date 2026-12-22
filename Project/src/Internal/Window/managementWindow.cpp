@@ -153,11 +153,14 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 		// ウィンドウが破棄された
 	case WM_DESTROY:
 
-		// OSに対してアプリの終了を伝える
-		if (self&&hwnd==self->GetHwnd(0)) {
-			PostQuitMessage(0);
-		}else {
-			hwnd = nullptr;
+		if (self) {
+			if (hwnd == self->GetHwnd(0)) {
+				PostQuitMessage(0);
+			}
+
+			if (auto* window = self->FindUrWindow(hwnd)) {
+				window->hwnd_ = nullptr;
+			}
 		}
 
 		return 0;
@@ -202,9 +205,10 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 
 void ManagementWindow::Release() {
 	for (auto& window : windows_) {
-		DestroyWindow(window.hwnd_);
+		if (window.hwnd_) {
+			DestroyWindow(window.hwnd_);
+		}
 	}
-
 }
 
 bool& ManagementWindow::GetResizePending(unsigned int i) {
