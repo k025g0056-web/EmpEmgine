@@ -28,7 +28,7 @@ void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Micr
 }
 
 void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources) {
-	rtvDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;//出力結果をSRGBに書き込む
+	rtvDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM;//出力結果をSRGBに書き込む
 	rtvDesc_.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;//2dテクスチャとして書き込む
 	//ディスクリプタを取得する
 	rtvStartHandle_ = rtvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();

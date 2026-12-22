@@ -102,8 +102,8 @@ void EmpSystems::Begin() {
 #endif // USE_IMGUI
 	drawManager_.SetCommandList(managementCommand_.GetCommandList());
 #ifdef USE_IMGUI
-	ImGui::Begin("Settings");
-
+	ImGui::Begin("Editor");
+	ImGui::DockSpace(ImGui::GetID("EditorDockSpace"));
 	ImGui::End();
 #endif // USE_IMGUI
 	managementWindow_.GUI();

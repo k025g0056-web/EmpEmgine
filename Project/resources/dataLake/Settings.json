@@ -1,4 +1,5 @@
 {
+    "GameSpeed": 1.0,
     "name": "GameSpeed",
     "value": 1.0
 }
