@@ -156,11 +156,12 @@ Vector3 operator*(float scalar, const Vector3& v) {
 	};
 }
 
-Vector3& operator*=(Vector3& v, float scalar) {
-	v.x *= scalar;
-	v.y *= scalar;
-	v.z *= scalar;
-	return v;
+Vector3 operator*(const Vector3& v, float scalar) {
+	return {
+		v.x * scalar,
+		v.y * scalar,
+		v.z * scalar,
+	};
 }
 
 Vector3 operator/(float scalar, const Vector3& v) {
@@ -169,4 +170,19 @@ Vector3 operator/(float scalar, const Vector3& v) {
 		v.y / scalar,
 		v.z / scalar,
 	};
+}
+
+Vector3 operator/(const Vector3& v, float scalar) {
+	return {
+		v.x / scalar,
+		v.y / scalar,
+		v.z / scalar,
+	};
+}
+
+Vector3& operator*=(Vector3& v, float scalar) {
+	v.x *= scalar;
+	v.y *= scalar;
+	v.z *= scalar;
+	return v;
 }

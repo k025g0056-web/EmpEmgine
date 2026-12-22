@@ -68,9 +68,13 @@ void ShaderCompiler::Compiling(const std::wstring& filePath, const wchar_t* prof
 }
 
 void ShaderCompiler::CheckingError(Microsoft::WRL::ComPtr<IDxcResult>& shaderResult, Microsoft::WRL::ComPtr<IDxcBlobUtf8>& shaderError) {
-	shaderResult->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&shaderError), nullptr);
+	HRESULT hr = shaderResult->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&shaderError), nullptr);
+
 	if (shaderError != nullptr && shaderError->GetStringLength() != 0) {
 		ManagementLog::Log(shaderError->GetStringPointer());
+	}
+
+	if (shaderResult->GetStatus(&hr)) {
 		assert(false);
 	}
 }

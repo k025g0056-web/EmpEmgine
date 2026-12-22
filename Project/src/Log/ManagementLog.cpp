@@ -1,6 +1,7 @@
 #include"ManagementLog.h"
 #include <locale>
 #include <codecvt>
+#include"externals/imgui/imgui.h"
 
 std::ofstream ManagementLog::logStream_;
 void ManagementLog::Initialize() {
@@ -23,7 +24,7 @@ void ManagementLog::Initialize() {
 	//ファイルを作って書き込み準備
 	logStream_.open(logFilePath);
 
-	Log("Log start");
+	Log("Log start\n");
 }
 
 void ManagementLog::Log(std::ofstream& os, const std::string& message) {
@@ -61,4 +62,15 @@ std::wstring ManagementLog::ConvertString(const std::string& str) {
 	std::wstring result(size - 1, L'\0');
 	MultiByteToWideChar(CP_ACP, 0, str.c_str(), -1, result.data(), size);
 	return result;
+}
+
+void Gui() {
+#ifdef USE_IMGUI
+	ImGui::Begin("Logs");
+
+
+
+	ImGui::End();
+#endif // USE_IMGUI
+
 }
