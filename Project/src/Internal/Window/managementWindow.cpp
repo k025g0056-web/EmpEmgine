@@ -71,6 +71,20 @@ void ManagementWindow::GenerateWindow(int windowWidth, int windowHeight) {
 		this
 	);
 
+	RECT clientRect{};
+	if (GetClientRect(window.hwnd_, &clientRect)) {
+		const UINT width =
+			static_cast<UINT>(clientRect.right - clientRect.left);
+		const UINT height =
+			static_cast<UINT>(clientRect.bottom - clientRect.top);
+
+		if (width > 0 && height > 0) {
+			window.pendingWidth_ = width;
+			window.pendingHeight_ = height;
+			window.resizePending_ = true;
+		}
+	}
+
 	ShowWindow(window.hwnd_, SW_SHOW);
 
 	windows_.push_back(window);
@@ -142,6 +156,8 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 		// OSに対してアプリの終了を伝える
 		if (self&&hwnd==self->GetHwnd(0)) {
 			PostQuitMessage(0);
+		}else {
+			hwnd = nullptr;
 		}
 
 		return 0;
