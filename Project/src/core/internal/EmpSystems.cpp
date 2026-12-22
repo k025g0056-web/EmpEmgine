@@ -101,6 +101,7 @@ void EmpSystems::Begin() {
 	renderTexture_.Begin(managementCommand_.GetCommandList(), managementDescriptHeap_.GetDsvHandle());
 #endif // USE_IMGUI
 	drawManager_.SetCommandList(managementCommand_.GetCommandList());
+	managementWindow_.GUI();
 	
 }
 

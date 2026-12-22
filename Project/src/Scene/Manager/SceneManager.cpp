@@ -30,6 +30,7 @@ void SceneManager::Update() {
 
 void SceneManager::Draw() {
 	scene_->Draw();
+	ManagementLog::Gui();
 }
 
 bool SceneManager::EndManagement() {
@@ -53,7 +54,7 @@ void SceneManager::SetScene() {
 	scene_->SetWindowHeight(windowHeight_);
 	scene_->Initialize();
 	EmpSystems::GetInstance()->RebindRenderTarget();
-	ManagementLog::Log("Online");
+	ManagementLog::Log("Online\n");
 }
 
 void SceneManager::SetWidth(int width) { 

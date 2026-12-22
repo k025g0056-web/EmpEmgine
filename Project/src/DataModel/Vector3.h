@@ -42,4 +42,5 @@ bool operator>(const Vector3& vec1, const Vector3& vec2);
 Vector3 operator*(float scalar, const Vector3& v);
 Vector3 operator*(const Vector3& v, float scalar);
 Vector3 operator/(float scalar, const Vector3& v);
+Vector3 operator/(const Vector3& v, float scalar);
 Vector3& operator*=(Vector3& v, float scalar);

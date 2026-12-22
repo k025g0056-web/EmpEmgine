@@ -2,8 +2,16 @@
 #include <locale>
 #include <codecvt>
 #include"externals/imgui/imgui.h"
+#include<chrono>
+#include<format>
+#include<filesystem>
+#include<cstdint>
+#include<iostream>
+#include<cstdarg>
+#include<cstdio>
 
-std::ofstream ManagementLog::logStream_;
+std::ofstream ManagementLog::logOutPut_;
+std::string ManagementLog::logPath_;
 void ManagementLog::Initialize() {
 	//もしディレクトリがないのであれば作成する
 	if (!std::filesystem::exists("logs")) {
@@ -21,9 +29,9 @@ void ManagementLog::Initialize() {
 	std::string dateString = std::format("{:%Y%m%d_%H%M%S}", localTime);
 	//時刻を使ってファイル名を決定
 	std::string logFilePath = std::string("logs/") + dateString + ".log";
+	logPath_ = logFilePath;
 	//ファイルを作って書き込み準備
-	logStream_.open(logFilePath);
-
+	logOutPut_.open(logPath_,std::ios::out|std::ios::binary);
 	Log("Log start\n");
 }
 
@@ -32,13 +40,43 @@ void ManagementLog::Log(std::ofstream& os, const std::string& message) {
 	OutputDebugStringA(message.c_str());
 }
 
+void ManagementLog::Log(std::string message,std::initializer_list<std::any>args) {
+	std::string result;
+	auto arg = args.begin();
+
+	for (size_t i = 0; i < message.size();++i) {
+		if (message[i]=='{'&&i+1<message.size()&&message[i+1]=='}') {
+			if (arg!=args.end()) {
+				if (arg->type() == typeid(int)) {
+					result += std::to_string(std::any_cast<int>(*arg));
+				}
+				else if (arg->type() == typeid(std::string)) {
+					result += std::any_cast<std::string>(*arg);
+				}
+				else if (arg->type() == typeid(const char*)) {
+					result += std::any_cast<const char*>(*arg);
+				}
+
+				++arg;
+			}
+			++i;
+		}else {
+			result += message[i];
+		}
+	}
+
+	std::string str = result.c_str();
+	logOutPut_ << str .c_str()<< std::endl;
+	OutputDebugStringA(result.c_str());
+}
+
 void ManagementLog::Log(const std::string& message) {
-	logStream_ << message << std::endl;
+	logOutPut_ << message << '\n';
 	OutputDebugStringA(message.c_str());
 }
 
 void ManagementLog::Log(const std::wstring& message) {
-	logStream_ << ConvertToUTF8(message) << '\n';
+	logOutPut_ << ConvertToUTF8(message) << '\n';
 	OutputDebugStringW(message.c_str());
 }
 
@@ -64,11 +102,15 @@ std::wstring ManagementLog::ConvertString(const std::string& str) {
 	return result;
 }
 
-void Gui() {
+void ManagementLog::Gui() {
 #ifdef USE_IMGUI
+	std::string line;
+	std::ifstream input(logPath_);
 	ImGui::Begin("Logs");
-
-
+	
+	while (std::getline(input, line)){
+		ImGui::Text("%s", line.c_str());
+	}
 
 	ImGui::End();
 #endif // USE_IMGUI

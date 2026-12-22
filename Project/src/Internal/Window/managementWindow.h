@@ -28,6 +28,7 @@ public:
 	void GenerateWindow(int kWindowWidth, int kWindowHeight);
 	void SetWindowSize(unsigned int index, int windowWidth, int windowHeight);
 	void Release();
+	void GUI();
 
 	HWND GetHwnd(unsigned int i);
 	RECT GetRect(unsigned int i);

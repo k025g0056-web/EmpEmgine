@@ -1,18 +1,19 @@
 #pragma once
 #include<Windows.h>
-#include<cstdint>
 #include<string>
-#include<format>
-#include<filesystem>
 #include<fstream>
-#include<chrono>
+#include<initializer_list>
+#include<any>
 
 class  ManagementLog{
-	static std::ofstream logStream_;
+	static std::string logPath_;
+	static std::ofstream logOutPut_;
 public:
 	static void Initialize();
+	static void Gui();
 	static void Log(std::ofstream& os, const std::string& message);
 	static void Log(const std::string& message);
+	static void Log(std::string message,std::initializer_list<std::any>args);
 	static void Log(const std::wstring& message);
 	static std::string ConvertToUTF8(const std::wstring& wstr);
 	static std::wstring ConvertString(const std::string& str);

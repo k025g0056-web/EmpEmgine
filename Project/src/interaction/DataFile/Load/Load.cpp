@@ -1,8 +1,11 @@
 #include "Load.h"
 #include<fstream>
 #include <filesystem>
+#include"Log/ManagementLog.h"
 
 bool Loader::txt(float& param, const std::string& filepath, const std::string& id) {
+	ManagementLog::Log("Load Start {}:{}", { filepath.c_str(), id.c_str() });
+
 	std::filesystem::path path =
 		std::filesystem::path("resources/dataLake") / (filepath + ".txt");
 
@@ -36,6 +39,7 @@ bool Loader::txt(float& param, const std::string& filepath, const std::string& i
 
 		try {
 			param = std::stof(value);
+			ManagementLog::Log("Load succes {},{}", { filepath.c_str(), id.c_str() });
 			return true;
 		}catch (...) {
 			return false;
@@ -46,6 +50,8 @@ bool Loader::txt(float& param, const std::string& filepath, const std::string& i
 }
 
 bool Loader::LoadValue(nlohmann::json& value,const std::string& filepath,const std::string& id) {
+	ManagementLog::Log("Load Start {}:{}", { filepath.c_str(), id.c_str() });
+
 	auto path = std::filesystem::path("resources/dataLake")
 		/ (filepath + ".json");
 
@@ -65,6 +71,8 @@ bool Loader::LoadValue(nlohmann::json& value,const std::string& filepath,const s
 		}
 
 		value = data.at(key);
+		ManagementLog::Log("Load succes {}:{}", { filepath.c_str(), id.c_str() });
+
 		return true;
 	}
 	catch (const nlohmann::json::exception&) {

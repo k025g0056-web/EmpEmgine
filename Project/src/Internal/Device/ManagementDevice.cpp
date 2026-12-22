@@ -1,6 +1,7 @@
 #include"ManagementDevice.h"
 #include<cassert>
 #include"Log/ManagementLog.h"
+#include<format>
 #pragma comment(lib,"d3d12.lib")
 #pragma comment(lib,"dxgi.lib")
 
@@ -25,7 +26,7 @@ void ManagementDevice::CreateDevice(IDXGIAdapter4* useAdaptor) {
 
 	//デバイスの生成が上手く行かなかったので起動できない
 	assert(device_ != nullptr);
-	ManagementLog::Log("Complete create D3D12Device!!!\n");
+	ManagementLog::Log(L"Complete create D3D12Device!!!\n");
 }
 
 void ManagementDevice::Release() {

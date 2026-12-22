@@ -10,20 +10,20 @@
 std::unique_ptr<Scene> SceneFactory::CreateScene(const std::string& sceneName) {
 
 	if (sceneName == "Title") {
-		ManagementLog::Log("Title");
+		ManagementLog::Log("Title\n");
 		return std::make_unique<Title>();
 	}else if (sceneName == "Play") {
-		ManagementLog::Log("Play");
+		ManagementLog::Log("Play\n");
 		return std::make_unique<GameManager>();
 	}else if (sceneName == "Clear") {
-		ManagementLog::Log("Clear");
+		ManagementLog::Log("Clear\n");
 		return std::make_unique<Clear>();
 	}else if (sceneName == "Over") {
-		ManagementLog::Log("Over");
+		ManagementLog::Log("Over\n");
 		return std::make_unique<Over>();
 	}
 
-	ManagementLog::Log("Scene null");
+	ManagementLog::Log("Scene null\n");
 	return nullptr;
 }
 

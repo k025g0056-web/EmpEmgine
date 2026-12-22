@@ -1,9 +1,10 @@
 #include "Saver.h"
 #include<fstream>
 #include <filesystem>
+#include"Log/ManagementLog.h"
 
 void Saver::txt(const float& param, const std::string& filepath, const std::string& id) {
-
+	ManagementLog::Log("Save Start {}:{}", { filepath.c_str(), id.c_str() });
 	std::filesystem::path path =
 		std::filesystem::path("resources/dataLake") / (filepath + ".txt");
 
@@ -59,11 +60,14 @@ void Saver::txt(const float& param, const std::string& filepath, const std::stri
 		output << save << '\n';
 	}
 
+	ManagementLog::Log("Save succes {}:{}", { filepath.c_str(), id.c_str() });
 }
 
 void Saver::SaveValue(const nlohmann::json& value,
 	const std::string& filepath,
 	const std::string& id) {
+	ManagementLog::Log("Save Start {}:{}", { filepath.c_str(), id.c_str() });
+
 	try {
 		auto path = std::filesystem::path("resources/dataLake")
 			/ (filepath + ".json");
@@ -94,6 +98,7 @@ void Saver::SaveValue(const nlohmann::json& value,
 		}
 
 		file << text;
+		ManagementLog::Log("Save succes {}:{}", { filepath.c_str(), id.c_str() });
 	}
 	catch (const nlohmann::json::exception&) {
 		return;

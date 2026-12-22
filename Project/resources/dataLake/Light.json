@@ -9,6 +9,12 @@
         "intensity": 0.0
     },
     "DirectionalLight": {
+        "color": {
+            "w": 1.0,
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+        },
         "intensity": 0.0
     },
     "PointLight": {
@@ -30,20 +36,20 @@
     "SpotLight": {
         "color": {
             "w": 1.0,
-            "x": 1.0,
-            "y": 1.0,
+            "x": 0.1599999964237213,
+            "y": 0.0,
             "z": 1.0
         },
-        "cosAngle": 0.8660254038,
-        "cosFallofSet": 0.9659258263,
+        "cosAngle": 0.8660253882408142,
+        "cosFallofSet": 0.9659258127212524,
         "decay": 2.0,
         "direction": {
             "x": 0.0,
             "y": -1.0,
             "z": 0.0
         },
-        "distance": 10.0,
-        "intensity": 4.0,
+        "distance": 8.380000114440918,
+        "intensity": 5.920000076293945,
         "position": {
             "x": 0.0,
             "y": 3.0,

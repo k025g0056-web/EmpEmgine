@@ -200,3 +200,15 @@ void ManagementWindow::SetWindowPendingWidth(UINT width) {
 void ManagementWindow::SetWindowPendingHeight(UINT height) { 
 	pendingHeight_ = height; 
 }
+
+void ManagementWindow::GUI() {
+#ifdef USE_IMGUI
+	ImGui::Begin("window");
+	if (ImGui::Button("more Window")) {
+		GenerateWindow(1280, 720);
+	}
+
+	ImGui::End();
+#endif // USE_IMGUI
+
+}
