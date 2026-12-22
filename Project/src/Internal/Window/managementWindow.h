@@ -6,6 +6,8 @@
 #include"externals/imgui/imgui_impl_dx12.h"
 #include"externals/imgui/imgui_impl_win32.h"
 
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wPram, LPARAM lParam);
+#endif // USE_IMGUI
 enum class WindowType {
 	Main,
 	Sub
@@ -22,8 +24,6 @@ struct WindowData {
 	bool resizePending_ = false;
 };
 
-extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wPram, LPARAM lParam);
-#endif // USE_IMGUI
 class ManagementWindow {
 
 	WNDCLASS wc_{};

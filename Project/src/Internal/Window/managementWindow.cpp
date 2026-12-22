@@ -154,7 +154,7 @@ LRESULT CALLBACK ManagementWindow::WindowProc(HWND hwnd, UINT msg, WPARAM wparam
 
 	case WM_SIZE:
 		// インスタンスポインタを取り出す
-		if (self && wparam != SIZE_MINIMIZED) {
+		if (self && wparam == SIZE_MINIMIZED) {
 			return 0;
 		}
 
