@@ -1,6 +1,7 @@
 #pragma once
 #include<Windows.h>
 #include<vector>
+#include<cstdint>
 #ifdef USE_IMGUI
 #include"externals/imgui/imgui.h"
 #include"externals/imgui/imgui_impl_dx12.h"
@@ -22,6 +23,8 @@ struct WindowData {
 	UINT pendingWidth_ = 0;
 	UINT pendingHeight_ = 0;
 	bool resizePending_ = false;
+
+	uint16_t id;
 };
 
 class ManagementWindow {

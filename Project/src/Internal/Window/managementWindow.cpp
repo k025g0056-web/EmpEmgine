@@ -86,7 +86,7 @@ void ManagementWindow::GenerateWindow(int windowWidth, int windowHeight) {
 	}
 
 	ShowWindow(window.hwnd_, SW_SHOW);
-
+	window.id = windows_.size();
 	windows_.push_back(window);
 }
 

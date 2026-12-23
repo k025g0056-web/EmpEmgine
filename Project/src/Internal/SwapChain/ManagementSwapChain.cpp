@@ -47,25 +47,31 @@ void ManagementSwapChain::PullTheSwapChain() {
 }
  
 void ManagementSwapChain::ReleaseSwapChainBuffers() {
-	if (swapChainResources_[0]) {
-		swapChainResources_[0].Reset();
-		swapChainResources_[0] = nullptr;
-	}
+	for (auto& swap:swapChains_) {
+		if (swap.second.buffer[0]) {
+			swap.second.buffer[0].Reset();
+			swap.second.buffer[0] = nullptr;
+		}
 
-	if (swapChainResources_[1]) {
-		swapChainResources_[1].Reset();
-		swapChainResources_[1] = nullptr;
+		if (swap.second.buffer[1]) {
+			swap.second.buffer[1].Reset();
+			swap.second.buffer[1] = nullptr;
+		}
 	}
 }
 
-IDXGISwapChain4* ManagementSwapChain::GetSwapChain() const { 
-	return swapChain_.Get();
+IDXGISwapChain4* ManagementSwapChain::GetSwapChain(int i) const { 
+	return swapChains_.find(swapChains_.begin(), swapChains_.end());
 }
 
-Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr() { 
-	return swapChain_;
+Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr(int i) { 
+	return swapChains_[i].swapChain_;
 }
 
 DXGI_SWAP_CHAIN_DESC1 ManagementSwapChain::GetSwapChainDesc() { 
 	return swapChainDesc_; 
+}
+
+const std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& ManagementSwapChain::GetSwapChainResources(int i) { 
+	return swapChains_[i].buffer;
 }
