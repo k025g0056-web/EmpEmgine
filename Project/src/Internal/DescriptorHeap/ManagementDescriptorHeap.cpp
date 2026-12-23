@@ -6,7 +6,7 @@
 
 void ManagementDescriptorHeap::Initialize(ID3D12Device* device, ID3D12Resource* depthStencilResource, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces) {
 	GenerateDescriptorHeap(device,rtvDescriptorHeap_,3,RTV);
-	GenerateRTV(device,swapChainResorces);
+	GenerateRTV(device,swapChainResorces,0);
 	GenerateSrvDescriptorHeap(device);
 	GenerateDsvDescriptorHeap(device);
 	GenerateDsvDesc(device, depthStencilResource);
@@ -27,19 +27,19 @@ void ManagementDescriptorHeap::GenerateDescriptorHeap(ID3D12Device* device, Micr
 
 }
 
-void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources) {
+void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources, int id) {
 	rtvDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM;//出力結果をSRGBに書き込む
 	rtvDesc_.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;//2dテクスチャとして書き込む
 	//ディスクリプタを取得する
 	rtvStartHandle_ = rtvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();
 	//まず一つ目を作る。一つ目は最初のところに作る。作る場所を指定してあげる必要がある
-	rtvHandles_[0] = rtvStartHandle_;
-	device->CreateRenderTargetView(swapChainResources[0].Get(), &rtvDesc_, rtvHandles_[0]);
+	GetRtvHandles(id)[0] = rtvStartHandle_;
+	device->CreateRenderTargetView(swapChainResources[0].Get(), &rtvDesc_, GetRtvHandles(id)[0]);
 	//二つ目のディスクリプタハンドルを得る（自力で）
-	rtvHandles_[1].ptr = rtvHandles_[0].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	GetRtvHandles(id)[1].ptr = GetRtvHandles(id)[0].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	//二つ目を作る
-	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, rtvHandles_[1]);
-	renderTextureRtvHandle_.ptr = rtvHandles_[1].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, GetRtvHandles(id)[1]);
+	renderTextureRtvHandle_.ptr = GetRtvHandles(id)[1].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	
 }
 
@@ -134,12 +134,12 @@ D3D12_GPU_DESCRIPTOR_HANDLE ManagementDescriptorHeap::GetGPUPtr(UINT index) {
 	return gpuHan;
 }
 
-void ManagementDescriptorHeap::RecreateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources) {
+void ManagementDescriptorHeap::RecreateRTV(ID3D12Device* device, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResources, int id) {
 	device->CreateRenderTargetView(
-		swapChainResources[0].Get(), &rtvDesc_, rtvHandles_[0]);
+		swapChainResources[0].Get(), &rtvDesc_, GetRtvHandles(id)[0]);
 
 	device->CreateRenderTargetView(
-		swapChainResources[1].Get(), &rtvDesc_, rtvHandles_[1]);
+		swapChainResources[1].Get(), &rtvDesc_, GetRtvHandles(id)[1]);
 }
 
 void ManagementDescriptorHeap::GrowSRVHeap(ID3D12Device* device) {
@@ -187,7 +187,7 @@ ID3D12DescriptorHeap* ManagementDescriptorHeap::GetDsvDescriptorHeap() {
 	return dsvDescriptorHeap_.Get(); 
 }
 
-std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> ManagementDescriptorHeap::GetRtvHandles() {
-	return rtvHandles_;
+std::array<D3D12_CPU_DESCRIPTOR_HANDLE, 2> ManagementDescriptorHeap::GetRtvHandles(int id) {
+	return rtvHandlesById_.at(id);
 }
 
