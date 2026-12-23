@@ -68,6 +68,7 @@ void ManagementSwapChain::PullTheSwapChain(int id) {
 void ManagementSwapChain::Release() {
 	ReleaseSwapChainBuffers();
 	ReleaseSwapChain();
+	swapChains_.clear();
 }
 
 void ManagementSwapChain::ReleaseSwapChainBuffers() {
@@ -130,12 +131,5 @@ DXGI_SWAP_CHAIN_DESC1& ManagementSwapChain::GetSwapChainDesc(int id) {
 }
 
 std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& ManagementSwapChain::GetSwapChainResources(int id) { 
-	auto it = swapChains_.find(id);
-
-	if (it == swapChains_.end()) {
-		std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> buf = {};
-		return buf;
-	}
-
-	return it->second.buffer;
+	return swapChains_.at(id).buffer;
 }
