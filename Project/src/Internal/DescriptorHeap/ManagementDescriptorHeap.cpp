@@ -40,9 +40,12 @@ void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Micr
 
 	handles[0] = rtvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();
 	handles[0].ptr += static_cast<SIZE_T>(index) * size;
+	device->CreateRenderTargetView(swapChainResources[0].Get(), &rtvDesc_, handles[0]);
 
 	handles[1] = handles[0];
 	handles[1].ptr += size;
+	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, handles[1]);
+
 	renderTextureRtvHandle_.ptr = handles[1].ptr + size;
 }
 
