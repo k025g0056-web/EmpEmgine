@@ -27,6 +27,7 @@ public:
 	void Release();
 	void ReleaseSwapChainBuffers();
 	void ReleaseSwapChain();
+	void ReleaseSwapChainBuffer(int id);
 
 	std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& GetSwapChainResources(int id);
 	IDXGISwapChain4* GetSwapChain(int id) const;

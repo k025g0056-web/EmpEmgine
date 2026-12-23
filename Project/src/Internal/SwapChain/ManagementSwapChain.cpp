@@ -5,13 +5,28 @@ void ManagementSwapChain::Initialize(int windowWidth, int windowHeight, ID3D12Co
 }
 
 void ManagementSwapChain::GenerateSwapChain(int windowWidth, int windowHeight, ID3D12CommandQueue* comanndQueue, HWND hwnd, IDXGIFactory7* dxgiFactory, int id) {
-	GenerateDesc(windowWidth, windowHeight, GetSwapChainDesc(id));
-	//コマンドキュー、ウィンドウハンドル、設定を渡して生成する
-	HRESULT hr = dxgiFactory->CreateSwapChainForHwnd(
-		comanndQueue, hwnd, &GetSwapChainDesc(id), nullptr,
-		nullptr, reinterpret_cast<IDXGISwapChain1**>(GetSwapChainComPtr(id).GetAddressOf()));
-	assert(SUCCEEDED(hr));
+	if (swapChains_.contains(id)) {
+		return;
+	}
 
+	SwapchainData data{};
+	GenerateDesc(windowWidth, windowHeight, data.desc_);
+
+	Microsoft::WRL::ComPtr<IDXGISwapChain1> chain;
+	HRESULT hr = dxgiFactory->CreateSwapChainForHwnd(
+		comanndQueue, hwnd, &data.desc_, nullptr, nullptr,
+		chain.GetAddressOf());
+
+	if (FAILED(hr)) {
+		return;
+	}
+
+	hr = chain.As(&data.swapChain_);
+	if (FAILED(hr)) {
+		return;
+	}
+
+	swapChains_.emplace(id, std::move(data));
 	PullTheSwapChain(id);
 }
 
@@ -69,6 +84,18 @@ void ManagementSwapChain::ReleaseSwapChainBuffers() {
 	}
 }
 
+void ManagementSwapChain::ReleaseSwapChainBuffer(int id) {
+	if (GetSwapChainResources(id)[0]) {
+		GetSwapChainResources(id)[0].Reset();
+		GetSwapChainResources(id)[0] = nullptr;
+	}
+
+	if (GetSwapChainResources(id)[1]) {
+		GetSwapChainResources(id)[1].Reset();
+		GetSwapChainResources(id)[1] = nullptr;
+	}
+}
+
 void ManagementSwapChain::ReleaseSwapChain() {
 	for (auto& swap:swapChains_) {
 		if (swap.second.swapChain_) {
@@ -99,15 +126,7 @@ Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr(
 }
 
 DXGI_SWAP_CHAIN_DESC1& ManagementSwapChain::GetSwapChainDesc(int id) { 
-	auto it = swapChains_.find(id);
-
-	if (it == swapChains_.end()) {
-		DXGI_SWAP_CHAIN_DESC1 desc;
-		GenerateDesc(1280, 720, desc);
-		return desc;
-	}
-
-	return it->second.desc_;
+	return swapChains_.at(id).desc_;
 }
 
 std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& ManagementSwapChain::GetSwapChainResources(int id) { 

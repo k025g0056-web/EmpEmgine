@@ -211,7 +211,7 @@ void EmpSystems::RebindRenderTarget() {
 		managementDescriptHeap_.GetDsvHandle());
 #else
 	// ImGui無効時はバックバッファへ直接描画してるので、現在のバックバッファを使う
-	UINT backBufferIndex = managementSwapChain_.GetSwapChain()->GetCurrentBackBufferIndex();
+	UINT backBufferIndex = managementSwapChain_.GetSwapChain(0)->GetCurrentBackBufferIndex();
 	managementCommand_.SetRenderTarget(
 		managementDescriptHeap_.GetRtvHandles(backBufferIndex),
 		managementDescriptHeap_.GetDsvHandle());
@@ -241,7 +241,7 @@ void EmpSystems::ResizeWindow() {
 
 	managementCommand_.WaitForGPU();
 
-	managementSwapChain_.ReleaseSwapChainBuffers();
+	managementSwapChain_.ReleaseSwapChainBuffer(0);
 	managementSwapChain_.Resize(width, height,0);
 	managementSwapChain_.PullTheSwapChain(0);
 	managementDescriptHeap_.RecreateRTV(managementDevice_.GetDevice(), managementSwapChain_.GetSwapChainResources(0));
