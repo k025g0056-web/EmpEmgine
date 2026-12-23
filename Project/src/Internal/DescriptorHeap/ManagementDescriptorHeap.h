@@ -35,6 +35,11 @@ class ManagementDescriptorHeap {
 	UINT srvDescriptorSize_ = 0;
 	bool growUp_ = false;
 
+	UINT rtvCapacity_ = 3;
+	UINT nextRtvIndex_ = 0;
+	std::unordered_map<uint32_t, UINT> rtvIndexById_;
+	std::vector<UINT> freeRtvIndices_;
+
 	void GenerateDescriptorHeap(ID3D12Device* device, Microsoft::WRL::ComPtr<ID3D12DescriptorHeap>& descriptorHeap,UINT heap, int view);
 	void GenerateSrvDescriptorHeap(ID3D12Device* device);
 	void GenerateDsvDescriptorHeap(ID3D12Device* device);

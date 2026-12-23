@@ -90,7 +90,7 @@ void EmpSystems::Begin() {
 	drawManager_.ResetUsedCount();
 	managementCommand_.LoadCommand(
 		managementSwapChain_.GetSwapChain(0), 
-		managementDescriptHeap_.GetRtvHandles(),
+		managementDescriptHeap_.GetRtvHandles(0),
 		managementSwapChain_.GetSwapChainResources(0),
 		managementDescriptHeap_.GetDsvDescriptorHeap());
 
@@ -117,7 +117,7 @@ void EmpSystems::End() {
 
 	UINT backBufferIndex = managementSwapChain_.GetSwapChain(0)->GetCurrentBackBufferIndex();
 	managementCommand_.SetRenderTarget(
-		managementDescriptHeap_.GetRtvHandles()[backBufferIndex],
+		managementDescriptHeap_.GetRtvHandles(0)[backBufferIndex],
 		managementDescriptHeap_.GetDsvHandle());
 	ImGuiViewport* viewport = ImGui::GetMainViewport();
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
@@ -213,7 +213,7 @@ void EmpSystems::RebindRenderTarget() {
 	// ImGui無効時はバックバッファへ直接描画してるので、現在のバックバッファを使う
 	UINT backBufferIndex = managementSwapChain_.GetSwapChain(0)->GetCurrentBackBufferIndex();
 	managementCommand_.SetRenderTarget(
-		managementDescriptHeap_.GetRtvHandles(backBufferIndex),
+		managementDescriptHeap_.GetRtvHandles(0)[backBufferIndex],
 		managementDescriptHeap_.GetDsvHandle());
 #endif
 }
@@ -244,7 +244,7 @@ void EmpSystems::ResizeWindow() {
 	managementSwapChain_.ReleaseSwapChainBuffer(0);
 	managementSwapChain_.Resize(width, height,0);
 	managementSwapChain_.PullTheSwapChain(0);
-	managementDescriptHeap_.RecreateRTV(managementDevice_.GetDevice(), managementSwapChain_.GetSwapChainResources(0));
+	managementDescriptHeap_.RecreateRTV(managementDevice_.GetDevice(), managementSwapChain_.GetSwapChainResources(0),0);
 	managementViewPort_.Resize(managementDevice_.GetDevice(), width, height);
 	managementDescriptHeap_.UpdateDsv(managementDevice_.GetDevice(),managementViewPort_.GetDepthStencilResource());
 	renderTexture_.Resize(managementDevice_.GetDevice(), width, height);

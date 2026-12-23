@@ -32,14 +32,15 @@ void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Micr
 	rtvDesc_.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2D;//2dテクスチャとして書き込む
 	//ディスクリプタを取得する
 	rtvStartHandle_ = rtvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();
+	auto& handles = rtvHandlesById_[id];
 	//まず一つ目を作る。一つ目は最初のところに作る。作る場所を指定してあげる必要がある
-	GetRtvHandles(id)[0] = rtvStartHandle_;
-	device->CreateRenderTargetView(swapChainResources[0].Get(), &rtvDesc_, GetRtvHandles(id)[0]);
+	handles[0] = rtvStartHandle_;
+	device->CreateRenderTargetView(swapChainResources[0].Get(), &rtvDesc_, handles[0]);
 	//二つ目のディスクリプタハンドルを得る（自力で）
-	GetRtvHandles(id)[1].ptr = GetRtvHandles(id)[0].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	handles[1].ptr = handles[0].ptr +device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	//二つ目を作る
-	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, GetRtvHandles(id)[1]);
-	renderTextureRtvHandle_.ptr = GetRtvHandles(id)[1].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, handles[1]);
+	renderTextureRtvHandle_.ptr = handles[1].ptr + device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 	
 }
 
