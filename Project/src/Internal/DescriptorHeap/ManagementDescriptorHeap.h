@@ -5,6 +5,7 @@
 #include<cstdint>
 #include<array>
 #include<unordered_map>
+#include<vector>
 
 struct SrvSlot{
 	UINT index;
