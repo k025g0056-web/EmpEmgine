@@ -11,21 +11,25 @@
 struct SwapchainData{
 	Microsoft::WRL::ComPtr<IDXGISwapChain4> swapChain_;
 	std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> buffer = { nullptr };
+	DXGI_SWAP_CHAIN_DESC1 desc_{};
 };
 
 class ManagementSwapChain {
-	DXGI_SWAP_CHAIN_DESC1 swapChainDesc_{};
 	std::unordered_map<uint32_t, SwapchainData> swapChains_;
 
+	void GenerateDesc(int windowWidth, int windowHeight,DXGI_SWAP_CHAIN_DESC1& desc);
 public:
 	void Initialize(int windowWidth,int windowHeight, ID3D12CommandQueue* comanndQueue,HWND hwnd, IDXGIFactory7* dxgiFactory);
+	void Resize(UINT width, UINT height,int id);
+	void PullTheSwapChain(int id);
+	void GenerateSwapChain(int windowWidth, int windowHeight, ID3D12CommandQueue* comanndQueue, HWND hwnd, IDXGIFactory7* dxgiFactory, int id);
+
 	void Release();
 	void ReleaseSwapChainBuffers();
-	void Resize(UINT width, UINT height);
-	void PullTheSwapChain();
+	void ReleaseSwapChain();
 
-	const std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& GetSwapChainResources(int i);
-	IDXGISwapChain4* GetSwapChain(int i) const;
-	Microsoft::WRL::ComPtr<IDXGISwapChain4>GetSwapChainComPtr(int i);
-	DXGI_SWAP_CHAIN_DESC1 GetSwapChainDesc();
+	std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& GetSwapChainResources(int id);
+	IDXGISwapChain4* GetSwapChain(int id) const;
+	Microsoft::WRL::ComPtr<IDXGISwapChain4>GetSwapChainComPtr(int id);
+	DXGI_SWAP_CHAIN_DESC1& GetSwapChainDesc(int id);
 };

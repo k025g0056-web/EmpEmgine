@@ -1,31 +1,35 @@
 #include"ManagementSwapChain.h"
 
 void ManagementSwapChain::Initialize(int windowWidth, int windowHeight, ID3D12CommandQueue* commandQueue, HWND hwnd, IDXGIFactory7* dxgiFactory ) {
-	swapChainDesc_ = {};
-	swapChainDesc_.Width = static_cast<UINT>(windowWidth);//画面の幅。ウィンドウのクライアント領域を同じ物にしておく
-	swapChainDesc_.Height = static_cast<UINT>(windowHeight);//画面の高さ。ウィンドウのクライアント領域を同じ物にしておく
-	swapChainDesc_.Format = DXGI_FORMAT_R8G8B8A8_UNORM;//色の形式
-	swapChainDesc_.SampleDesc.Count = 1;//マルチサンプルしない
-	swapChainDesc_.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;//描画のターゲットとして利用する
-	swapChainDesc_.BufferCount = 2;//ダブルバッファ
-	swapChainDesc_.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;//モニタに映したら中身を破棄
+	GenerateSwapChain(windowWidth, windowHeight, commandQueue, hwnd, dxgiFactory, 0);
+}
+
+void ManagementSwapChain::GenerateSwapChain(int windowWidth, int windowHeight, ID3D12CommandQueue* comanndQueue, HWND hwnd, IDXGIFactory7* dxgiFactory, int id) {
+	GenerateDesc(windowWidth, windowHeight, GetSwapChainDesc(id));
 	//コマンドキュー、ウィンドウハンドル、設定を渡して生成する
 	HRESULT hr = dxgiFactory->CreateSwapChainForHwnd(
-		commandQueue, hwnd, &swapChainDesc_, nullptr,
-		nullptr, reinterpret_cast<IDXGISwapChain1**>(swapChain_.GetAddressOf()));
+		comanndQueue, hwnd, &GetSwapChainDesc(id), nullptr,
+		nullptr, reinterpret_cast<IDXGISwapChain1**>(GetSwapChainComPtr(id).GetAddressOf()));
 	assert(SUCCEEDED(hr));
 
-	PullTheSwapChain();
+	PullTheSwapChain(id);
 }
 
-void ManagementSwapChain::Release() {
-	ReleaseSwapChainBuffers();
-	swapChain_.Reset();
-	swapChain_ = nullptr;
+void ManagementSwapChain::GenerateDesc(int windowWidth, int windowHeight,DXGI_SWAP_CHAIN_DESC1& desc) {
+	desc = {};
+	desc.Width = static_cast<UINT>(windowWidth);//画面の幅。ウィンドウのクライアント領域を同じ物にしておく
+	desc.Height = static_cast<UINT>(windowHeight);//画面の高さ。ウィンドウのクライアント領域を同じ物にしておく
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;//色の形式
+	desc.SampleDesc.Count = 1;//マルチサンプルしない
+	desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;//描画のターゲットとして利用する
+	desc.BufferCount = 2;//ダブルバッファ
+	desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;//モニタに映したら中身を破棄
+	//コマンドキュー、ウィンドウハンドル、設定を渡して生成する
+
 }
 
-void ManagementSwapChain::Resize(UINT width, UINT height) {
-	HRESULT hr = swapChain_->ResizeBuffers(
+void ManagementSwapChain::Resize(UINT width, UINT height, int id) {
+	HRESULT hr = GetSwapChain(id)->ResizeBuffers(
 		2,                          // バッファ数
 		width,
 		height,
@@ -34,18 +38,23 @@ void ManagementSwapChain::Resize(UINT width, UINT height) {
 
 	assert(SUCCEEDED(hr));
 
-	swapChainDesc_.Width = width;
-	swapChainDesc_.Height = height;
+	GetSwapChainDesc(id).Width = width;
+	GetSwapChainDesc(id).Height = height;
 }
 
-void ManagementSwapChain::PullTheSwapChain() {
-	HRESULT hr = swapChain_->GetBuffer(0, IID_PPV_ARGS(&swapChainResources_[0]));
+void ManagementSwapChain::PullTheSwapChain(int id) {
+	HRESULT hr = GetSwapChain(id)->GetBuffer(0, IID_PPV_ARGS(&GetSwapChainResources(id)[0]));
 	//上手く取得出来なければ起動できない
 	assert(SUCCEEDED(hr));
-	hr = swapChain_->GetBuffer(1, IID_PPV_ARGS(&swapChainResources_[1]));
+	hr = GetSwapChain(id)->GetBuffer(1, IID_PPV_ARGS(&GetSwapChainResources(id)[1]));
 	assert(SUCCEEDED(hr));
 }
- 
+
+void ManagementSwapChain::Release() {
+	ReleaseSwapChainBuffers();
+	ReleaseSwapChain();
+}
+
 void ManagementSwapChain::ReleaseSwapChainBuffers() {
 	for (auto& swap:swapChains_) {
 		if (swap.second.buffer[0]) {
@@ -60,18 +69,54 @@ void ManagementSwapChain::ReleaseSwapChainBuffers() {
 	}
 }
 
-IDXGISwapChain4* ManagementSwapChain::GetSwapChain(int i) const { 
-	return swapChains_.find(swapChains_.begin(), swapChains_.end());
+void ManagementSwapChain::ReleaseSwapChain() {
+	for (auto& swap:swapChains_) {
+		if (swap.second.swapChain_) {
+			swap.second.swapChain_.Reset();
+			swap.second.swapChain_ = nullptr;
+		}
+	}
 }
 
-Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr(int i) { 
-	return swapChains_[i].swapChain_;
+IDXGISwapChain4* ManagementSwapChain::GetSwapChain(int id) const { 
+	auto it = swapChains_.find(id);
+
+	if (it == swapChains_.end()) {
+		return nullptr;
+	}
+
+	return it->second.swapChain_.Get();
 }
 
-DXGI_SWAP_CHAIN_DESC1 ManagementSwapChain::GetSwapChainDesc() { 
-	return swapChainDesc_; 
+Microsoft::WRL::ComPtr<IDXGISwapChain4> ManagementSwapChain::GetSwapChainComPtr(int id) { 
+	auto it = swapChains_.find(id);
+
+	if (it == swapChains_.end()) {
+		return nullptr;
+	}
+
+	return it->second.swapChain_;
 }
 
-const std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& ManagementSwapChain::GetSwapChainResources(int i) { 
-	return swapChains_[i].buffer;
+DXGI_SWAP_CHAIN_DESC1& ManagementSwapChain::GetSwapChainDesc(int id) { 
+	auto it = swapChains_.find(id);
+
+	if (it == swapChains_.end()) {
+		DXGI_SWAP_CHAIN_DESC1 desc;
+		GenerateDesc(1280, 720, desc);
+		return desc;
+	}
+
+	return it->second.desc_;
+}
+
+std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2>& ManagementSwapChain::GetSwapChainResources(int id) { 
+	auto it = swapChains_.find(id);
+
+	if (it == swapChains_.end()) {
+		std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> buf = {};
+		return buf;
+	}
+
+	return it->second.buffer;
 }
