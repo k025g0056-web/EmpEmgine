@@ -7,7 +7,7 @@
 void ManagementDescriptorHeap::Initialize(ID3D12Device* device, ID3D12Resource* depthStencilResource, std::array<Microsoft::WRL::ComPtr<ID3D12Resource>, 2> swapChainResorces) {
 	GenerateDescriptorHeap(device,rtvDescriptorHeap_,3,RTV);
 	GenerateRTV(device,swapChainResorces,0);
-	nextRtvIndex_ = 3;
+	GenerateRenderTexture(device);
 	GenerateSrvDescriptorHeap(device);
 	GenerateDsvDescriptorHeap(device);
 	GenerateDsvDesc(device, depthStencilResource);
@@ -45,8 +45,16 @@ void ManagementDescriptorHeap::GenerateRTV(ID3D12Device* device, std::array<Micr
 	handles[1] = handles[0];
 	handles[1].ptr += size;
 	device->CreateRenderTargetView(swapChainResources[1].Get(), &rtvDesc_, handles[1]);
+}
 
-	renderTextureRtvHandle_.ptr = handles[1].ptr + size;
+void ManagementDescriptorHeap::GenerateRenderTexture(ID3D12Device* device) {
+	UINT size = device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+
+	renderTextureRtvHandle_ = rtvDescriptorHeap_->GetCPUDescriptorHandleForHeapStart();
+
+	renderTextureRtvHandle_.ptr += static_cast<SIZE_T>(nextRtvIndex_) * size;
+
+	++nextRtvIndex_;
 }
 
 void ManagementDescriptorHeap::Release() {
